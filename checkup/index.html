@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Check-up aziendale</title>
-<meta name="claude:search" content="Strumento di check-up aziendale per piccole e medie imprese: un questionario sulle aree dell'azienda, un archivio dei clienti per i coach, indicatori calcolati in automatico e un'analisi tecnica che individua i problemi da risolvere. Include il manuale del coach con domande di approfondimento e lo schema del report. Simile a una scheda di diagnosi o audit aziendale.">
+<meta name="claude:search" content="Strumento di check-up aziendale per piccole e medie imprese: un questionario che cambia in base al problema principale (utile, fatturato, costi, ricerca o gestione del personale, tempo del titolare), il caricamento di bilanci, annunci e organigrammi, un archivio dei clienti per i coach, indicatori calcolati in automatico e un'analisi tecnica che individua i problemi da risolvere. Include il manuale del coach con domande di approfondimento e lo schema del report. Simile a una scheda di diagnosi o audit aziendale.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
 <style>
@@ -49,8 +49,8 @@ textarea{min-height:92px;resize:vertical}
 .item{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:16px 4px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;border-radius:0;text-align:left;width:100%;min-height:0}
 .item:hover{background:var(--soft)}.item .m{color:var(--mut);font-size:14px;font-weight:400}
 .pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--soft)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:14px 0}
-.kpi{background:var(--bg);padding:14px}.kpi b{display:block;font-stretch:112%;font-size:clamp(22px,3vw,28px);white-space:nowrap}.kpi span{font-size:14px;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));margin:14px 0 14px 1px}
+.kpi{background:var(--bg);padding:14px;border:1px solid var(--line);margin:-1px 0 0 -1px}.kpi b{display:block;font-stretch:112%;font-size:clamp(22px,3vw,28px);white-space:nowrap}.kpi span{font-size:14px;color:var(--mut)}
 .flags li{margin:6px 0}.flag{color:var(--red);font-weight:650}
 .box{border:1.5px solid var(--line);border-radius:4px;padding:16px;margin:14px 0}
 .alert{background:var(--redsoft);border-left:5px solid var(--red);padding:12px 14px;margin:14px 0}
@@ -58,6 +58,7 @@ textarea{min-height:92px;resize:vertical}
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mut);font-weight:600}
 .ans dt{font-weight:650;margin-top:12px}.ans dd{margin:2px 0 0;white-space:pre-wrap}
 .status{font-size:14px;color:var(--mut)}
+.docs{padding-left:20px}.docs li{margin:6px 0}.upl{margin-top:12px}button.small,.btn.small{min-height:36px;padding:6px 12px;font-size:14px}
 .code{font-family:ui-monospace,monospace;font-size:12px;min-height:120px}
 details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:700}
 .scroll{overflow-x:auto}
@@ -75,107 +76,208 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 
 <script>
 {
-// ---------- Contenuti: sezioni, domande, manuale ----------
-const S = [
- {id:"azienda",t:"L'azienda",intro:"Partiamo dalle basi: chi siete e cosa fate.",
-  approf:["Come è nata l'azienda e cosa è cambiato negli ultimi 3 anni?","Chi decide le cose importanti oltre a te? Ci sono soci?","Qual è il momento in cui l'azienda è andata meglio? Cosa c'era di diverso?"],
-  allarmi:["Soci con visioni diverse non dichiarate","Settore in contrazione senza un piano"],
-  q:[["azienda","txt","Nome dell'azienda"],["referente","txt","Il tuo nome e il tuo ruolo"],["settore","area","Settore e cosa vendete, in una frase"],["anni","num","Da quanti anni è attiva l'azienda?","anni"],["persone","num","Quante persone lavorano in azienda, titolari compresi?","persone"],["clientiTipo","sel","I vostri clienti sono…",["Aziende (B2B)","Privati (B2C)","Entrambi","Pubblica amministrazione"]],["zona","sel","Dove vendete?",["Nella mia città","Nella mia regione","In tutta Italia","Anche all'estero"]]]},
- {id:"obiettivi",t:"Obiettivi",intro:"Dove vuoi arrivare e cosa ti ha fermato finora.",
-  approf:["Questo obiettivo è tuo o è un numero che 'si dovrebbe' raggiungere?","Cosa cambierebbe nella tua vita se lo raggiungessi?","Racconta l'ultima cosa che hai deciso di fare e non hai fatto: cosa è successo?"],
-  allarmi:["Obiettivo di utile non quantificato","Molti tentativi diversi, nessuno portato fino in fondo","Il blocco descritto è sempre esterno (mercato, dipendenti, tasse)"],
-  q:[["obUtile","eur","Quanto utile vuoi fare tra 12 mesi, prima delle tasse?"],["obFatt","eur","Quanto fatturato vuoi fare tra 12 mesi?"],["obPerche","area","Perché per te è importante raggiungerlo?"],["obProvato","area","Cosa hai già provato per aumentare gli utili? Con quali risultati?"],["obBlocco","area","Cosa ti ha impedito finora di mettere in pratica quello che sai o che hai imparato?"],["obUna","sel","Se quest'anno potessi risolvere una sola cosa, quale sceglieresti?",["Avere più clienti","Avere margini più alti","Ridurre i costi","Avere più tempo per me","Una squadra che va avanti senza di me","Avere più liquidità"]]]},
- {id:"numeri",t:"I numeri",intro:"Usa i dati dell'ultimo bilancio o una stima. Se non conosci un numero premi «Non lo so»: è un'informazione utile anche quella.",
-  approf:["Il bilancio rappresenta la realtà o ci sono costi e ricavi fuori bilancio?","Quanto prelevi davvero dall'azienda ogni mese per vivere?","Quali costi sono cresciuti di più negli ultimi 2 anni?","C'è un mese dell'anno in cui la cassa va in sofferenza?"],
-  allarmi:["Fatturato in crescita ma utile fermo o in calo","Margine lordo non conosciuto","Meno di 2 mesi di costi fissi in cassa","Incassi oltre 90 giorni","Il compenso del titolare è sotto quello di un dipendente con lo stesso ruolo"],
-  q:[["fatt1","eur","Fatturato dell'ultimo anno chiuso"],["fatt0","eur","Fatturato dell'anno precedente"],["utile1","eur","Utile prima delle tasse dell'ultimo anno"],["utile0","eur","Utile prima delle tasse dell'anno precedente"],["compenso","eur","Quanto prende il titolare in un anno (compenso più prelievi)?"],["costiFissi","eur","Costi fissi al mese (affitto, stipendi, utenze, leasing, consulenti…)"],["personale","eur","Costo totale del personale in un anno"],["margine","pct","Margine lordo medio su quello che vendi","Prezzo di vendita meno i costi diretti (materiali, merce, lavorazioni esterne), diviso il prezzo."],["cassa","eur","Liquidità disponibile oggi"],["debiti","eur","Debiti finanziari (mutui, finanziamenti, fidi utilizzati)"],["incasso","num","In media dopo quanti giorni incassi una vendita?","giorni"],["pareggio","sel","Sai quanto devi fatturare ogni mese per andare in pareggio?",["Sì, con precisione","Più o meno","No"]],["frequenza","sel","Ogni quanto guardi i numeri dell'azienda?",["Ogni settimana","Ogni mese","Ogni tre mesi","Solo a fine anno con il commercialista","Quasi mai"]],["contabilita","sel","Chi tiene i conti?",["Il commercialista","Un'amministrazione interna","Io personalmente","Nessuno in modo preciso"]]]},
- {id:"offerta",t:"Offerta e prezzi",intro:"Cosa vendi, a quanto e perché i clienti scelgono te.",
-  approf:["Se aumentassi i prezzi del 10% domani, quanti clienti perderesti davvero?","Quale prodotto smetteresti di vendere se guardassi solo il margine?","Cosa dicono i clienti quando ti scelgono? Usa le loro parole."],
-  allarmi:["Prezzi fermi da oltre 2 anni","Prezzi decisi guardando solo la concorrenza o a sensazione","Sconti frequenti per chiudere","Un cliente pesa più del 20% del fatturato","Non sa su quale prodotto guadagna di più"],
-  q:[["prodotti","area","Quali sono i 3 prodotti o servizi principali e quanto pesano sul fatturato, più o meno?"],["redditizio","area","Su quale prodotto o servizio guadagni di più? E su quale di meno?"],["aumento","sel","Quando hai aumentato i prezzi l'ultima volta?",["Negli ultimi 12 mesi","1–2 anni fa","Più di 2 anni fa","Mai"]],["comePrezzi","sel","Come decidi i prezzi?",["Costi più un ricarico","Guardo la concorrenza","In base al valore per il cliente","A sensazione"]],["sconti","scala","Quanto spesso fai sconti per chiudere una vendita?",["Mai","Quasi sempre"]],["concentrazione","sel","Quanto pesa il cliente più grande sul fatturato?",["Meno del 10%","10–20%","20–40%","Più del 40%"]],["differenza","area","Perché un cliente dovrebbe scegliere te invece di un concorrente?"]]},
- {id:"marketing",t:"Clienti e marketing",intro:"Da dove arrivano i clienti e quanto costano.",
-  approf:["Se il passaparola si fermasse domani, da dove arriverebbero i clienti?","Quale canale porta i clienti migliori, non solo i più numerosi?","Cosa succede a un contatto che non compra subito?"],
-  allarmi:["Clienti solo da passaparola, nessun canale controllabile","Costo di acquisizione non conosciuto","Nessun CRM o elenco dei contatti","Cliente ideale non definito"],
-  q:[["canali","multi","Da dove arrivano i nuovi clienti?",["Passaparola","Clienti che tornano","Social","Pubblicità online","Sito e Google","Agenti o rivenditori","Fiere ed eventi","Contatto diretto (telefono, visite)","Gare e bandi"]],["contatti","num","Quante nuove richieste o contatti ricevi in un mese?","al mese"],["spesaMkt","eur","Quanto spendi in marketing al mese?"],["cac","sel","Sai quanto ti costa acquisire un nuovo cliente?",["Sì","Più o meno","No"]],["ideale","area","Descrivi il tuo cliente ideale. I tuoi clienti di oggi sono così?"],["ricorrenti","pct","Che percentuale del fatturato arriva da clienti che riacquistano?"]]},
- {id:"vendite",t:"Vendite",intro:"Come un contatto diventa un cliente.",
-  approf:["Raccontami l'ultima vendita persa: perché è andata così?","Cosa succede dopo che mandi un preventivo?","Chi vende meglio in azienda e cosa fa di diverso?"],
-  allarmi:["Vende solo il titolare","Meno di 2 preventivi su 10 diventano vendite","Nessun richiamo sui preventivi non chiusi","Processo di vendita non scritto"],
-  q:[["chiVende","sel","Chi si occupa delle vendite?",["Solo io","Io e un venditore","Una squadra commerciale","Nessuno in modo dedicato"]],["preventivi","num","Quanti preventivi o proposte fate in un mese?","al mese"],["conversione","pct","Su 100 preventivi, quanti diventano vendite?"],["ticket","eur","Valore medio di una vendita"],["followup","scala","Quanto seguite i preventivi non chiusi (richiami, solleciti)?",["Mai","Sempre, con un metodo"]],["processo","sel","Il processo di vendita è scritto e uguale per tutti?",["Sì","In parte","No"]]]},
- {id:"team",t:"Squadra e organizzazione",intro:"Le persone e come lavorano insieme.",
-  approf:["Chi licenzieresti oggi se potessi? E chi assumeresti?","Quante volte al giorno ti chiamano per una decisione?","Cosa succede quando qualcuno sbaglia?"],
-  allarmi:["Ruoli non definiti","Quasi tutte le decisioni passano dal titolare","Nessuna riunione con obiettivi e numeri","Persone chiave senza sostituto"],
-  q:[["ruoli","sel","Ognuno sa esattamente di cosa è responsabile?",["Sì, è scritto","Più o meno","No"]],["decisioni","scala","Quante decisioni devono passare da te?",["Poche","Quasi tutte"]],["chiave","area","Chi sono le persone chiave? Cosa succede se una di loro se ne va?"],["incentivi","sel","Qualcuno ha premi o compensi legati ai risultati?",["Sì","Solo alcuni","No"]],["riunioni","sel","Fate riunioni periodiche con obiettivi e numeri?",["Ogni settimana","Ogni mese","Ogni tanto","Mai"]],["clima","scala","Come valuti il clima e la motivazione della squadra?",["Pessimo","Ottimo"]],["probTeam","area","Qual è oggi il problema principale con le persone?"]]},
- {id:"titolare",t:"Tu e il tuo tempo",intro:"Spesso il limite dell'azienda è il tempo di chi la guida.",
-  approf:["Com'è fatta la tua settimana tipo? Partiamo dal lunedì.","Quali attività fai tu ma potrebbe farle qualcun altro?","Cosa ti piace davvero del tuo lavoro?"],
-  allarmi:["Oltre 55 ore a settimana","Oltre il 70% del tempo nell'operatività","L'azienda si blocca senza il titolare","Energia bassa o segnali di stanchezza"],
-  q:[["ore","num","Quante ore lavori a settimana?","ore"],["operativo","pct","Che parte del tuo tempo va nel lavoro operativo (produrre, consegnare, rispondere, risolvere urgenze)?"],["assenza","sel","Se sparissi per un mese, l'azienda…",["Andrebbe avanti senza problemi","Rallenterebbe","Si bloccherebbe in parte","Si fermerebbe"]],["rubaTempo","area","Cosa ti ruba più tempo ogni settimana?"],["energia","scala","Come stai oggi, come energia e motivazione?",["A terra","Al massimo"]],["smettere","area","Cosa vorresti smettere di fare tu in prima persona?"]]},
- {id:"strumenti",t:"Processi e strumenti",intro:"Come lavorate ogni giorno e cosa misurate.",
-  approf:["Dove sono oggi i dati dei clienti e delle vendite?","Quale lavoro si rifà spesso perché è stato fatto male la prima volta?","Quale numero vorresti vedere ogni lunedì mattina?"],
-  allarmi:["Nessun gestionale o solo fogli sparsi","Nessuna procedura scritta","Nessun numero controllato regolarmente","Reclami o rilavorazioni frequenti"],
-  q:[["gestionale","sel","Usate un gestionale?",["Sì e lo usiamo bene","Sì ma poco","No, usiamo fogli Excel","No, niente"]],["crm","sel","Usate un CRM per contatti e trattative?",["Sì","In parte","No"]],["procedure","sel","Le attività principali hanno procedure scritte?",["Sì","Alcune","No"]],["kpi","multi","Quali numeri controllate regolarmente?",["Fatturato","Margini per prodotto","Incassi e liquidità","Nuovi contatti","Conversione dei preventivi","Costi","Produttività del personale","Soddisfazione dei clienti","Nessuno"]],["qualita","area","Ci sono problemi ricorrenti di qualità, ritardi, resi o reclami?"]]},
- {id:"chiusura",t:"Per finire",intro:"Il tuo punto di vista e cosa puoi condividere.",
-  approf:["Se tra un anno fossimo qui a festeggiare, cosa sarebbe successo?","Cosa ti serve da noi per non mollare dopo il primo mese?"],
-  allarmi:["Nessuna disponibilità a cambiare","Documenti non disponibili o non condivisi"],
-  q:[["tre","area","Secondo te, quali sono oggi i 3 problemi principali dell'azienda?"],["cambiare","area","Cosa sei disposto a cambiare da subito?"],["nonCambiare","area","C'è qualcosa che non vuoi assolutamente cambiare?"],["documenti","multi","Quali documenti puoi condividere?",["Bilanci degli ultimi 2 anni","Situazione contabile dell'anno in corso","Listino prezzi","Elenco dei clienti principali con il fatturato","Organigramma","Estratti conto degli ultimi 6 mesi"]],["altro","area","Vuoi aggiungere qualcosa?"]]},
+// ---------- Domande ----------
+const D=(id,k,t,o={})=>({id,k,t,...o});
+const SINO=["Sì","No"];
+const DOCHINT="Se sì, mandalo al coach insieme al codice che riceverai alla fine.";
+const PROBLEMI={"Scarsità di utile":"ce","Fatturato basso":"ce","Costi troppo alti":"ce","Ricerca del personale":"ri","Gestione del personale":"ge","Mancanza di tempo libero della proprietà":"te","Nessuno nello specifico":"tutto"};
+const NOMI_PERCORSO={ce:"Conto economico (utile, fatturato, costi)",ri:"Ricerca del personale",ge:"Gestione del personale",te:"Tempo della proprietà",tutto:"Questionario completo"};
+const QL=[
+ D("azienda","txt","Nome dell'azienda"),
+ D("referente","txt","Il tuo nome e il tuo ruolo"),
+ D("decisore","txt","Chi prende le decisioni in azienda?",{h:"Tu oppure un'altra persona: in quel caso scrivi nome e ruolo."}),
+ D("settore","area","Settore e cosa vendete, in una frase"),
+ D("anni","num","Da quanti anni è attiva l'azienda?",{u:"anni"}),
+ D("dipendenti","num","Quanti dipendenti avete?",{u:"dipendenti"}),
+ D("titolari","num","Quanti titolari o soci lavorano in azienda?",{u:"persone"}),
+ D("clientiTipo","sel","I vostri clienti sono…",{o:["Aziende (B2B)","Privati (B2C)","Entrambi","Pubblica amministrazione"]}),
+ D("zona","multi","Dove vendete?",{o:["Nella mia città","Nella mia regione","In tutta Italia","Anche all'estero","Online"],h:"Puoi scegliere più risposte."}),
+ D("problema","sel","Qual è il problema principale che vuoi risolvere?",{o:Object.keys(PROBLEMI),h:"Le domande successive dipendono da questa risposta."}),
+ D("problemaNote","area","Note sul problema (facoltativo)"),
+ D("quando","sel","Quando è emerso il problema?",{o:["Da 0 a 1 mese","Da 1 a 3 mesi","Da 3 a 6 mesi","Circa 1 anno","Più di 1 anno","Da sempre"],se:{id:"problema",non:"Nessuno nello specifico"}}),
+ D("provato","sel","Hai già provato a risolverlo?",{o:SINO,se:{id:"problema",non:"Nessuno nello specifico"}}),
+ D("provatoCome","area","Come hai provato a risolverlo e con quali risultati?",{se:{id:"provato",v:"Sì"}}),
+ D("fatt1","eur","Fatturato dell'ultimo anno chiuso"),
+ D("fatt0","eur","Fatturato dell'anno precedente"),
+ D("utile1","eur","Utile prima delle tasse dell'ultimo anno"),
+ D("utile0","eur","Utile prima delle tasse dell'anno precedente"),
+ D("obUtile","eur","Quanto utile vuoi fare tra 12 mesi, prima delle tasse?"),
+ D("obFatt","eur","Quanto fatturato vuoi fare tra 12 mesi?"),
+ D("obPerche","area","Perché per te è importante raggiungerlo?"),
+ D("obProvato","area","Cosa hai già provato per aumentare gli utili? Con quali risultati?"),
+ D("obBlocco","area","Cosa ti ha impedito finora di mettere in pratica quello che sai o che hai imparato?"),
+ D("obUna","sel","Se quest'anno potessi risolvere una sola cosa, quale sceglieresti?",{o:["Avere più clienti","Avere margini più alti","Ridurre i costi","Avere più tempo per me","Una squadra che va avanti senza di me","Avere più liquidità"]}),
+ D("compenso","eur","Quanto prende il titolare in un anno (compenso più prelievi)?"),
+ D("costiFissi","eur","Costi fissi al mese (affitto, stipendi, utenze, leasing, consulenti…)"),
+ D("personale","eur","Costo totale del personale in un anno"),
+ D("margine","pct","Margine lordo medio su quello che vendi",{h:"Prezzo di vendita meno i costi diretti (materiali, merce, lavorazioni esterne), diviso il prezzo."}),
+ D("cassa","eur","Liquidità disponibile oggi"),
+ D("debiti","eur","Debiti finanziari (mutui, finanziamenti, fidi utilizzati)"),
+ D("incasso","num","In media dopo quanti giorni incassi una vendita?",{u:"giorni"}),
+ D("pareggio","sel","Sai quanto devi fatturare ogni mese per andare in pareggio?",{o:["Sì, con precisione","Più o meno","No"]}),
+ D("frequenza","sel","Ogni quanto guardi i numeri dell'azienda?",{o:["Ogni settimana","Ogni mese","Ogni tre mesi","Solo a fine anno con il commercialista","Quasi mai"]}),
+ D("contabilita","sel","Chi tiene i conti?",{o:["Il commercialista","Un'amministrazione interna","Io personalmente","Nessuno in modo preciso"]}),
+ D("prodotti","area","Quali sono i 3 prodotti o servizi principali e quanto pesano sul fatturato, più o meno?"),
+ D("vociCosti","area","Quali sono le 5 voci di costo più grandi?"),
+ D("costiAumentati","area","Quali costi sono aumentati di più negli ultimi 2 anni?"),
+ D("bilancio","doc","Hai il bilancio o il conto economico consolidato degli ultimi due anni?",{n:"Bilancio o conto economico degli ultimi due anni",o:SINO,h:"Serve il documento più vicino possibile alla realtà. "+DOCHINT}),
+ D("miglior","area","Qual è il miglior risultato che avete avuto in merito a questo problema? Quando, e cosa c'era di diverso?"),
+ D("redditizio","area","Su quale prodotto o servizio guadagni di più? E su quale di meno?"),
+ D("aumento","sel","Quando hai aumentato i prezzi l'ultima volta?",{o:["Negli ultimi 12 mesi","1–2 anni fa","Più di 2 anni fa","Mai"]}),
+ D("comePrezzi","sel","Come decidi i prezzi?",{o:["Costi più un ricarico","Guardo la concorrenza","In base al valore per il cliente","A sensazione"]}),
+ D("sconti","scala","Quanto spesso fai sconti per chiudere una vendita?",{l:["Mai","Quasi sempre"]}),
+ D("concentrazione","sel","Quanto pesa il cliente più grande sul fatturato?",{o:["Meno del 10%","10–20%","20–40%","Più del 40%"]}),
+ D("differenza","area","Perché un cliente dovrebbe scegliere te invece di un concorrente?"),
+ D("canali","multi","Da dove arrivano i nuovi clienti?",{o:["Passaparola","Clienti che tornano","Social","Pubblicità online","Sito e Google","Agenti o rivenditori","Fiere ed eventi","Contatto diretto (telefono, visite)","Gare e bandi"]}),
+ D("contatti","num","Quante nuove richieste o contatti ricevi in un mese?",{u:"al mese"}),
+ D("spesaMkt","eur","Quanto spendi in marketing al mese?"),
+ D("cac","sel","Sai quanto ti costa acquisire un nuovo cliente?",{o:["Sì","Più o meno","No"]}),
+ D("ideale","area","Descrivi il tuo cliente ideale. I tuoi clienti di oggi sono così?"),
+ D("ricorrenti","pct","Che percentuale del fatturato arriva da clienti che riacquistano?"),
+ D("chiVende","sel","Chi si occupa delle vendite?",{o:["Solo io","Io e un venditore","Una squadra commerciale","Nessuno in modo dedicato"]}),
+ D("preventivi","num","Quanti preventivi o proposte fate in un mese?",{u:"al mese"}),
+ D("conversione","pct","Su 100 preventivi, quanti diventano vendite?"),
+ D("ticket","eur","Valore medio di una vendita"),
+ D("followup","scala","Quanto seguite i preventivi non chiusi (richiami, solleciti)?",{l:["Mai","Sempre, con un metodo"]}),
+ D("processo","sel","Il processo di vendita è scritto e uguale per tutti?",{o:["Sì","In parte","No"]}),
+ D("ruoli","sel","Ognuno sa esattamente di cosa è responsabile?",{o:["Sì, è scritto","Più o meno","No"]}),
+ D("decisioni","scala","Quante decisioni devono passare da te?",{l:["Poche","Quasi tutte"]}),
+ D("chiave","area","Chi sono le persone chiave? Cosa succede se una di loro se ne va?"),
+ D("incentivi","sel","Qualcuno ha premi o compensi legati ai risultati?",{o:["Sì","Solo alcuni","No"]}),
+ D("riunioni","sel","Fate riunioni periodiche con obiettivi e numeri?",{o:["Ogni settimana","Ogni mese","Ogni tanto","Mai"]}),
+ D("clima","scala","Come valuti il clima e la motivazione della squadra?",{l:["Pessimo","Ottimo"]}),
+ D("probTeam","area","Qual è oggi il problema principale con le persone?"),
+ D("rpQuante","num","Quante persone state cercando?",{u:"persone"}),
+ D("rpRuoli","area","Per quali ruoli? Indica quante persone per ogni ruolo."),
+ D("rpCanali","multi","Quali canali avete utilizzato per cercarle?",{o:["Passaparola","Annunci online (Indeed, InfoJobs, LinkedIn…)","Agenzie per il lavoro","Scuole, ITS, università","Social","Centro per l'impiego","Cartello o vetrina","Altro"]}),
+ D("rpRisultati","area","Con che risultato? Per ogni canale: quante candidature, quanti colloqui, quante assunzioni."),
+ D("rpAnnunci","doc","Hai i testi degli annunci che avete pubblicato?",{n:"Testi degli annunci pubblicati",o:SINO,h:DOCHINT}),
+ D("rpStatistiche","doc","Hai le statistiche degli annunci (visualizzazioni, candidature)?",{n:"Statistiche degli annunci (anche screenshot)",o:SINO,h:"Vanno bene anche gli screenshot. "+DOCHINT}),
+ D("gpDifficolta","area","Qual è la più grande difficoltà nella gestione del personale?"),
+ D("gpObiettivo","area","Qual è il tuo obiettivo? Cosa deve cambiare nella squadra, e entro quando?"),
+ D("gpChi","txt","Chi si occupa della formazione e della gestione delle persone?"),
+ D("gpCorsi","sel","Chi gestisce le persone ha fatto corsi su questo tema?",{o:SINO}),
+ D("gpCorsiQuali","area","Quali corsi?",{se:{id:"gpCorsi",v:"Sì"}}),
+ D("gpProcedure","sel","Esistono procedure scritte per ogni ruolo?",{o:["Sì, per tutti i ruoli","Solo per alcuni ruoli","No"]}),
+ D("gpDocProcedure","doc","Puoi condividere le procedure dei ruoli?",{n:"Procedure dei ruoli",o:SINO,h:DOCHINT,se:{id:"gpProcedure",in:["Sì, per tutti i ruoli","Solo per alcuni ruoli"]}}),
+ D("gpOrganigramma","doc","Hai un organigramma aziendale?",{n:"Organigramma aziendale",o:SINO,h:DOCHINT}),
+ D("oreObiettivo","num","Quante ore vorresti lavorare a settimana?",{u:"ore"}),
+ D("ore","num","Quante ore lavori a settimana?",{u:"ore"}),
+ D("operativo","pct","Che parte del tuo tempo va nel lavoro operativo (produrre, consegnare, rispondere, risolvere urgenze)?"),
+ D("assenza","sel","Se sparissi per un mese, l'azienda…",{o:["Andrebbe avanti senza problemi","Rallenterebbe","Si bloccherebbe in parte","Si fermerebbe"]}),
+ D("rubaTempo","area","Cosa ti ruba più tempo ogni settimana?"),
+ D("energia","scala","Come stai oggi, come energia e motivazione?",{l:["A terra","Al massimo"]}),
+ D("smettere","area","Cosa vorresti smettere di fare tu in prima persona?"),
+ D("gestionale","sel","Usate un gestionale?",{o:["Sì e lo usiamo bene","Sì ma poco","No, usiamo fogli Excel","No, niente"]}),
+ D("crm","sel","Usate un CRM per contatti e trattative?",{o:["Sì","In parte","No"]}),
+ D("procedure","sel","Le attività principali hanno procedure scritte?",{o:["Sì","Alcune","No"]}),
+ D("kpi","multi","Quali numeri controllate regolarmente?",{o:["Fatturato","Margini per prodotto","Incassi e liquidità","Nuovi contatti","Conversione dei preventivi","Costi","Produttività del personale","Soddisfazione dei clienti","Nessuno"]}),
+ D("qualita","area","Ci sono problemi ricorrenti di qualità, ritardi, resi o reclami?"),
+ D("tre","area","Secondo te, quali sono oggi i 3 problemi principali dell'azienda?"),
+ D("cambiare","area","Cosa sei disposto a cambiare da subito?"),
+ D("nonCambiare","area","C'è qualcosa che non vuoi assolutamente cambiare?"),
+ D("documenti","multi","Quali documenti puoi condividere?",{o:["Bilanci degli ultimi 2 anni","Situazione contabile dell'anno in corso","Listino prezzi","Elenco dei clienti principali con il fatturato","Organigramma","Estratti conto degli ultimi 6 mesi"]}),
+ D("altro","area","Vuoi aggiungere qualcosa?"),
 ];
-const Q = [];
-S.forEach((s,si)=>s.q.forEach(a=>{
-  const [id,k,t,x,h] = a; const q={id,k,t,s:si};
-  if(k==="sel"||k==="multi") q.o=x; else if(k==="scala") q.l=x; else if(k==="pct") {q.h=x;} else if(k==="num") q.u=x;
-  if(h) q.h=h; Q.push(q);
-}));
-const QI = Object.fromEntries(Q.map(q=>[q.id,q]));
+const QI=Object.fromEntries(QL.map(q=>[q.id,q]));
+
+// ---------- Aree: per = percorsi in cui compaiono ("tutti" = tronco comune) ----------
+const S=[
+ {id:"azienda",per:"tutti",t:"L'azienda",intro:"Partiamo dalle basi: chi siete, cosa fate e cosa vuoi risolvere.",q:["azienda","referente","decisore","settore","anni","dipendenti","titolari","clientiTipo","zona","problema","problemaNote","quando","provato","provatoCome"],
+  approf:["Come è nata l'azienda e cosa è cambiato negli ultimi 3 anni?","Se non decidi tu: la persona che decide sa che stai facendo questo check-up?","Il problema che hai indicato: da cosa te ne sei accorto?"],allarmi:["Chi decide non è chi risponde","Problema presente «da sempre»: probabilmente strutturale","Molti tentativi diversi, nessuno portato fino in fondo"]},
+ {id:"base",per:"tutti",t:"I numeri di base",intro:"Usa i dati dell'ultimo bilancio o una stima. Se non conosci un numero premi «Non lo so».",q:["fatt1","fatt0","utile1","utile0"],
+  approf:["Il bilancio rappresenta la realtà o ci sono costi e ricavi fuori bilancio?","Cosa è cambiato tra un anno e l'altro?"],allarmi:["Fatturato in crescita ma utile fermo o in calo","Il titolare non conosce fatturato o utile"]},
+ {id:"obiettivi",per:["tutto"],t:"Obiettivi",intro:"Dove vuoi arrivare e cosa ti ha fermato finora.",q:["obUtile","obFatt","obPerche","obProvato","obBlocco","obUna"],
+  approf:["Questo obiettivo è tuo o è un numero che 'si dovrebbe' raggiungere?","Racconta l'ultima cosa che hai deciso di fare e non hai fatto: cosa è successo?"],allarmi:["Obiettivo di utile non quantificato","Il blocco descritto è sempre esterno (mercato, dipendenti, tasse)"]},
+ {id:"obiettiviCe",per:["ce"],t:"Obiettivi",intro:"Dove vuoi arrivare nei prossimi 12 mesi.",q:["obUtile","obFatt"],
+  approf:["Cosa cambierebbe nella tua vita se raggiungessi questo utile?"],allarmi:["Obiettivo di fatturato alto con obiettivo di utile basso: si guarda il volume e non il margine"]},
+ {id:"numeri",per:["tutto","ce"],t:"Il conto economico",intro:"I numeri che spiegano da dove arriva l'utile. Se non conosci un numero premi «Non lo so»: è un'informazione utile anche quella.",q:["compenso","costiFissi","personale","margine","cassa","debiti","incasso","pareggio","frequenza","contabilita"],
+  approf:["Quanto prelevi davvero dall'azienda ogni mese per vivere?","Quali costi sono cresciuti di più negli ultimi 2 anni?","C'è un mese dell'anno in cui la cassa va in sofferenza?"],allarmi:["Margine lordo non conosciuto","Meno di 2 mesi di costi fissi in cassa","Incassi oltre 90 giorni","Il compenso del titolare è sotto quello di un dipendente con lo stesso ruolo"]},
+ {id:"ceExtra",per:["ce"],t:"Ricavi, costi e documenti",intro:"Dove si guadagna, dove si spende e il documento più vicino alla realtà.",q:["prodotti","vociCosti","costiAumentati","bilancio","miglior"],
+  approf:["Quale prodotto smetteresti di vendere se guardassi solo il margine?","Quando hai rinegoziato l'ultima volta con i fornitori principali?","Nel periodo del miglior risultato: prezzi, clienti, squadra, cosa era diverso?"],allarmi:["Bilancio non disponibile o lontano dalla realtà","Non sa su quale prodotto guadagna di più","Costi cresciuti senza aumento dei prezzi"]},
+ {id:"offerta",per:["tutto"],t:"Offerta e prezzi",intro:"Cosa vendi, a quanto e perché i clienti scelgono te.",q:["prodotti","redditizio","aumento","comePrezzi","sconti","concentrazione","differenza"],
+  approf:["Se aumentassi i prezzi del 10% domani, quanti clienti perderesti davvero?","Cosa dicono i clienti quando ti scelgono? Usa le loro parole."],allarmi:["Prezzi fermi da oltre 2 anni","Prezzi decisi guardando solo la concorrenza o a sensazione","Sconti frequenti per chiudere","Un cliente pesa più del 20% del fatturato"]},
+ {id:"marketing",per:["tutto"],t:"Clienti e marketing",intro:"Da dove arrivano i clienti e quanto costano.",q:["canali","contatti","spesaMkt","cac","ideale","ricorrenti"],
+  approf:["Se il passaparola si fermasse domani, da dove arriverebbero i clienti?","Cosa succede a un contatto che non compra subito?"],allarmi:["Clienti solo da passaparola","Costo di acquisizione non conosciuto","Cliente ideale non definito"]},
+ {id:"vendite",per:["tutto"],t:"Vendite",intro:"Come un contatto diventa un cliente.",q:["chiVende","preventivi","conversione","ticket","followup","processo"],
+  approf:["Raccontami l'ultima vendita persa: perché è andata così?","Chi vende meglio in azienda e cosa fa di diverso?"],allarmi:["Vende solo il titolare","Meno di 2 preventivi su 10 diventano vendite","Nessun richiamo sui preventivi non chiusi"]},
+ {id:"team",per:["tutto"],t:"Squadra e organizzazione",intro:"Le persone e come lavorano insieme.",q:["ruoli","decisioni","chiave","incentivi","riunioni","clima","probTeam"],
+  approf:["Quante volte al giorno ti chiamano per una decisione?","Cosa succede quando qualcuno sbaglia?"],allarmi:["Ruoli non definiti","Quasi tutte le decisioni passano dal titolare","Persone chiave senza sostituto"]},
+ {id:"ricerca",per:["ri"],t:"Ricerca del personale",intro:"Chi state cercando e come lo state cercando.",q:["rpQuante","rpRuoli","rpCanali","rpRisultati","rpAnnunci","rpStatistiche"],
+  approf:["Da quanto tempo cercate? Cosa succede in azienda mentre manca questa persona?","Perché i candidati rifiutano o se ne vanno dopo poco?","Lo stipendio che offrite è in linea con il mercato?","Quante persone sono uscite negli ultimi 12 mesi?"],allarmi:["Annunci generici, senza stipendio né vantaggi","Un solo canale di ricerca","Molte candidature ma nessuna adatta: annuncio o canale sbagliato","Poche candidature: offerta poco attraente","Persone che se ne vanno presto: il problema è tenerle, non trovarle"]},
+ {id:"gestione",per:["ge"],t:"Gestione del personale",intro:"Come vengono guidate, formate e organizzate le persone.",q:["gpDifficolta","gpObiettivo","gpChi","gpCorsi","gpCorsiQuali","gpProcedure","gpDocProcedure","gpOrganigramma"],
+  approf:["Raccontami l'ultimo episodio che ti ha fatto arrabbiare con un collaboratore.","C'è un responsabile tra te e i dipendenti?","Come valutate il lavoro delle persone?","Quante persone sono uscite negli ultimi 12 mesi e perché?"],allarmi:["Nessuno si occupa della formazione","Chi gestisce le persone non ha mai fatto formazione su questo","Nessuna procedura scritta per i ruoli","Organigramma assente o non rispettato"]},
+ {id:"tempoOb",per:["te"],t:"Obiettivi",intro:"Quanto tempo vuoi riprenderti.",q:["oreObiettivo"],
+  approf:["Cosa faresti con il tempo liberato?"],allarmi:["Obiettivo di ore non realistico senza deleghe"]},
+ {id:"titolare",per:["tutto","te"],t:"Tu e il tuo tempo",intro:"Spesso il limite dell'azienda è il tempo di chi la guida.",q:["ore","operativo","assenza","rubaTempo","energia","smettere"],
+  approf:["Com'è fatta la tua settimana tipo? Partiamo dal lunedì.","Quali attività fai tu ma potrebbe farle qualcun altro?"],allarmi:["Oltre 55 ore a settimana","Oltre il 70% del tempo nell'operatività","L'azienda si blocca senza il titolare","Energia bassa"]},
+ {id:"strumenti",per:["tutto"],t:"Processi e strumenti",intro:"Come lavorate ogni giorno e cosa misurate.",q:["gestionale","crm","procedure","kpi","qualita"],
+  approf:["Dove sono oggi i dati dei clienti e delle vendite?","Quale numero vorresti vedere ogni lunedì mattina?"],allarmi:["Nessun gestionale o solo fogli sparsi","Nessuna procedura scritta","Nessun numero controllato regolarmente"]},
+ {id:"chiusura",per:["tutto"],t:"Per finire",intro:"Il tuo punto di vista e cosa puoi condividere.",q:["tre","cambiare","nonCambiare","documenti","altro"],
+  approf:["Se tra un anno fossimo qui a festeggiare, cosa sarebbe successo?"],allarmi:["Nessuna disponibilità a cambiare","Documenti non disponibili"]},
+ {id:"chiusuraBreve",per:["ce","ri","ge","te"],t:"Per finire",intro:"Ultime due domande.",q:["cambiare","altro"],
+  approf:["Cosa ti serve da noi per non mollare dopo il primo mese?"],allarmi:["Nessuna disponibilità a cambiare"]},
+];
 
 // ---------- Utilità ----------
-const $ = s=>document.querySelector(s);
-const esc = v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const nf = new Intl.NumberFormat("it-IT",{maximumFractionDigits:1});
-const eur = n=>new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(n);
-const pct = n=>nf.format(n*100)+"%";
-const num = v=>typeof v==="number"&&isFinite(v)?v:null;
-const filled = v=>v!==undefined&&v!==null&&v!==""&&!(Array.isArray(v)&&!v.length);
-const quando = t=>t?new Date(t).toLocaleString("it-IT",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"—";
-const newId = ()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const completezza = r=>Math.round(Q.filter(q=>filled(r[q.id])).length/Q.length*100);
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf=new Intl.NumberFormat("it-IT",{maximumFractionDigits:1});
+const eur=n=>new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(n);
+const pct=n=>nf.format(n*100)+"%";
+const num=v=>typeof v==="number"&&isFinite(v)?v:null;
+const filled=v=>v!==undefined&&v!==null&&v!==""&&!(Array.isArray(v)&&!v.length);
+const quando=t=>t?new Date(t).toLocaleString("it-IT",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"—";
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const percorso=r=>PROBLEMI[r.problema]||null;
+const visibili=r=>{const p=percorso(r);return S.filter(s=>s.per==="tutti"||(p&&s.per.includes(p)));};
+const attiva=(q,r)=>{const c=q.se;if(!c)return true;const v=r[c.id];if(c.v!==undefined)return v===c.v;if(c.in)return c.in.includes(v);if(c.non!==undefined)return filled(v)&&v!==c.non;return true;};
+const domandeDi=(s,r)=>s.q.map(id=>QI[id]).filter(q=>attiva(q,r));
+const domandeVisibili=r=>[...new Set(visibili(r).flatMap(s=>domandeDi(s,r)))];
+const completezza=r=>{const d=domandeVisibili(r);return d.length?Math.round(d.filter(q=>filled(r[q.id])).length/d.length*100):0;};
+const DRIVER=new Set(QL.filter(q=>q.se).map(q=>q.se.id).concat("problema"));
 function testoRisposta(q,v){
-  if(!filled(v)) return "—";
-  if(v==="?") return "Non lo sa";
-  if(Array.isArray(v)) return v.join(", ");
-  if(q.k==="eur") return eur(v);
-  if(q.k==="pct") return nf.format(v)+"%";
-  if(q.k==="num") return nf.format(v)+(q.u?" "+q.u:"");
-  if(q.k==="scala") return v+"/5 ("+q.l[0]+" → "+q.l[1]+")";
+  if(!filled(v))return "—";
+  if(v==="?")return "Non lo sa";
+  if(Array.isArray(v))return v.join(", ");
+  if(q.k==="eur")return eur(v);
+  if(q.k==="pct")return nf.format(v)+"%";
+  if(q.k==="num")return nf.format(v)+(q.u?" "+q.u:"");
+  if(q.k==="scala")return v+"/5 ("+q.l[0]+" → "+q.l[1]+")";
   return String(v);
 }
 function parseNum(s){const t=String(s).replace(/[€%\s]/g,"").replace(/\./g,"").replace(",",".");if(t==="")return "";const n=Number(t);return isFinite(n)?n:"";}
 
 // ---------- Indicatori e segnali calcolati dal codice ----------
+function persone(r){const d=num(r.dipendenti),t=num(r.titolari);return d!==null||t!==null?(d||0)+(t||0):num(r.persone);}
 function indicatori(r){
-  const g=k=>num(r[k]); const out=[];
-  const f1=g("fatt1"),f0=g("fatt0"),u1=g("utile1"),u0=g("utile0"),cf=g("costiFissi"),m=g("margine"),cassa=g("cassa"),pers=g("personale"),np=g("persone"),obU=g("obUtile");
-  if(f1&&f0) out.push(["Crescita del fatturato",pct((f1-f0)/f0),"ultimo anno sul precedente"]);
-  if(f1&&u1!==null) out.push(["Utile sul fatturato",pct(u1/f1),"prima delle tasse"]);
-  if(u1!==null&&u0!==null) out.push(["Variazione dell'utile",(u1-u0>=0?"+":"")+eur(u1-u0),"ultimo anno sul precedente"]);
+  const g=k=>num(r[k]);const out=[];
+  const f1=g("fatt1"),f0=g("fatt0"),u1=g("utile1"),u0=g("utile0"),cf=g("costiFissi"),m=g("margine"),cassa=g("cassa"),pers=g("personale"),np=persone(r),obU=g("obUtile");
+  if(f1&&f0)out.push(["Crescita del fatturato",pct((f1-f0)/f0),"ultimo anno sul precedente"]);
+  if(f1&&u1!==null)out.push(["Utile sul fatturato",pct(u1/f1),"prima delle tasse"]);
+  if(u1!==null&&u0!==null)out.push(["Variazione dell'utile",(u1-u0>=0?"+":"")+eur(u1-u0),"ultimo anno sul precedente"]);
   if(cf&&m){const be=cf*12/(m/100);out.push(["Punto di pareggio",eur(be),"fatturato annuo ("+eur(be/12)+" al mese)"]);if(f1)out.push(["Margine di sicurezza",pct((f1-be)/f1),"quanto il fatturato supera il pareggio"]);}
-  if(cassa!==null&&cf) out.push(["Mesi di copertura",nf.format(cassa/cf),"mesi di costi fissi coperti dalla cassa"]);
+  if(cassa!==null&&cf)out.push(["Mesi di copertura",nf.format(cassa/cf),"mesi di costi fissi coperti dalla cassa"]);
   if(obU!==null&&u1!==null){out.push(["Utile da aggiungere",eur(obU-u1),"per arrivare all'obiettivo"]);if(m&&obU>u1)out.push(["Fatturato in più necessario",eur((obU-u1)/(m/100)),"a costi fissi invariati e margine attuale"]);}
-  if(pers&&f1) out.push(["Costo del personale",pct(pers/f1),"sul fatturato"]);
-  if(f1&&np) out.push(["Fatturato per persona",eur(f1/np),"all'anno"]);
+  if(pers&&f1)out.push(["Costo del personale",pct(pers/f1),"sul fatturato"]);
+  if(f1&&np)out.push(["Fatturato per persona",eur(f1/np),"all'anno"]);
+  if(g("ore")&&g("oreObiettivo")&&g("ore")>g("oreObiettivo"))out.push(["Ore da liberare",nf.format(g("ore")-g("oreObiettivo")),"a settimana"]);
   return out;
 }
 function segnali(r){
-  const g=k=>num(r[k]); const s=[]; const add=(c,t)=>{if(c)s.push(t);};
+  const g=k=>num(r[k]);const s=[];const add=(c,t)=>{if(c)s.push(t);};
   const f1=g("fatt1"),f0=g("fatt0"),u1=g("utile1"),u0=g("utile0"),cf=g("costiFissi"),cassa=g("cassa");
   add(f1&&f0&&u1!==null&&u0!==null&&f1>f0&&u1<=u0,"Fattura di più ma guadagna uguale o meno");
   add(u1!==null&&u0!==null&&u1<u0,"Utile in calo rispetto all'anno precedente");
   add(f1&&u1!==null&&u1/f1<0.05,"Utile sotto il 5% del fatturato");
   add(cf&&cassa!==null&&cassa/cf<2,"Cassa inferiore a 2 mesi di costi fissi");
   add(g("incasso")>90,"Incassa oltre 90 giorni dopo la vendita");
-  const nonSa=Q.filter(q=>S[q.s].id==="numeri"&&r[q.id]==="?").map(q=>q.t.toLowerCase());
+  const nonSa=["fatt1","fatt0","utile1","utile0","compenso","costiFissi","personale","margine","cassa","debiti"].filter(k=>r[k]==="?");
   add(nonSa.length>=3,"Non conosce "+nonSa.length+" numeri chiave dell'azienda");
   add(r.margine==="?","Non conosce il proprio margine lordo");
   add(r.pareggio==="No","Non conosce il punto di pareggio");
   add(["Solo a fine anno con il commercialista","Quasi mai"].includes(r.frequenza),"Guarda i numeri raramente");
+  add(r.bilancio==="No","Non ha un bilancio o un conto economico da condividere");
   add(["Più di 2 anni fa","Mai"].includes(r.aumento),"Prezzi fermi da oltre 2 anni");
   add(["Guardo la concorrenza","A sensazione"].includes(r.comePrezzi),"Prezzi non basati su costi e valore");
   add(g("sconti")>=4,"Fa sconti molto spesso per chiudere");
@@ -185,6 +287,11 @@ function segnali(r){
   add(g("conversione")!==null&&g("conversione")<20,"Converte meno del 20% dei preventivi");
   add(g("followup")!==null&&g("followup")<=2,"I preventivi non chiusi non vengono seguiti");
   add(r.chiVende==="Solo io","Vende solo il titolare");
+  add(Array.isArray(r.rpCanali)&&r.rpCanali.length===1,"Cerca personale con un solo canale");
+  add(r.rpAnnunci==="No","Non ha i testi degli annunci pubblicati");
+  add(r.gpCorsi==="No","Chi gestisce le persone non ha fatto formazione su questo");
+  add(r.gpProcedure==="No","Nessuna procedura scritta per i ruoli");
+  add(r.gpOrganigramma==="No","Nessun organigramma aziendale");
   add(r.ruoli==="No","Ruoli e responsabilità non definiti");
   add(g("decisioni")>=4,"Quasi tutte le decisioni passano dal titolare");
   add(["Ogni tanto","Mai"].includes(r.riunioni),"Nessuna riunione regolare su obiettivi e numeri");
@@ -195,49 +302,68 @@ function segnali(r){
   add(r.procedure==="No","Nessuna procedura scritta");
   add(r.crm==="No","Nessun CRM per contatti e trattative");
   add(Array.isArray(r.kpi)&&r.kpi.includes("Nessuno"),"Nessun numero controllato regolarmente");
+  add(r.quando==="Da sempre","Il problema c'è da sempre: probabilmente è strutturale");
   return s;
 }
 
 // ---------- Rendering del questionario ----------
-function campo(q,v,edit){
-  const n=q.id, dis=edit?"":" disabled";
+function campo(q,v,edit,coach){
+  const n=q.id,dis=edit?"":" disabled";
   let h=`<div class="q" data-q="${n}"><span class="ql" id="l-${n}">${esc(q.t)}</span>`+(q.h?`<p class="hint">${esc(q.h)}</p>`:"");
-  if(q.k==="txt") h+=`<input type="text" aria-labelledby="l-${n}" data-f="${n}" value="${esc(v??"")}"${dis}>`;
-  else if(q.k==="area") h+=`<textarea aria-labelledby="l-${n}" data-f="${n}"${dis}>${esc(v??"")}</textarea>`;
+  if(q.k==="txt")h+=`<input type="text" aria-labelledby="l-${n}" data-f="${n}" value="${esc(v??"")}"${dis}>`;
+  else if(q.k==="area")h+=`<textarea aria-labelledby="l-${n}" data-f="${n}"${dis}>${esc(v??"")}</textarea>`;
   else if(["num","eur","pct"].includes(q.k)){const unk=v==="?";h+=`<div class="numrow"><input type="text" inputmode="decimal" aria-labelledby="l-${n}" data-f="${n}" value="${unk||!filled(v)?"":esc(String(v).replace(".",","))}"${dis||unk?" disabled":""}><span class="unit">${q.k==="eur"?"€":q.k==="pct"?"%":esc(q.u||"")}</span><button type="button" class="unk ghost" data-unk="${n}" aria-pressed="${unk}"${dis}>Non lo so</button></div>`;}
-  else if(q.k==="sel"||q.k==="multi") h+=`<div class="opts" role="group" aria-labelledby="l-${n}">`+q.o.map(o=>`<button type="button" data-o="${n}" data-v="${esc(o)}" aria-pressed="${q.k==="multi"?Array.isArray(v)&&v.includes(o):v===o}"${dis}>${esc(o)}</button>`).join("")+`</div>`;
-  else if(q.k==="scala") h+=`<div class="scale" role="group" aria-labelledby="l-${n}">`+[1,2,3,4,5].map(i=>`<button type="button" data-o="${n}" data-v="${i}" aria-pressed="${v===i}"${dis}>${i}</button>`).join("")+`</div><div class="scalel"><span>1 = ${esc(q.l[0])}</span><span>5 = ${esc(q.l[1])}</span></div>`;
+  else if(["sel","multi","doc"].includes(q.k))h+=`<div class="opts" role="group" aria-labelledby="l-${n}">`+q.o.map(o=>`<button type="button" data-o="${n}" data-v="${esc(o)}" aria-pressed="${q.k==="multi"?Array.isArray(v)&&v.includes(o):v===o}"${dis}>${esc(o)}</button>`).join("")+`</div>`;
+  else if(q.k==="scala")h+=`<div class="scale" role="group" aria-labelledby="l-${n}">`+[1,2,3,4,5].map(i=>`<button type="button" data-o="${n}" data-v="${i}" aria-pressed="${v===i}"${dis}>${i}</button>`).join("")+`</div><div class="scalel"><span>1 = ${esc(q.l[0])}</span><span>5 = ${esc(q.l[1])}</span></div>`;
+  if(q.k==="doc"&&coach)h+=`<div class="upl" data-upl="${n}"></div>`;
   return h+"</div>";
 }
-function sezioneHTML(si,r,edit){
-  const s=S[si];
-  return `<section class="sec" id="sec-${s.id}"><div class="sechead"><span class="secn">${si+1}</span><h2>${esc(s.t)}</h2><p class="intro">${esc(s.intro)}</p></div>`+s.q.map(a=>campo(QI[a[0]],r[a[0]],edit)).join("")+`</section>`;
+function sezioneHTML(s,num,r,edit,coach){
+  return `<section class="sec" id="sec-${s.id}"><div class="sechead"><span class="secn">${num}</span><h2>${esc(s.t)}</h2><p class="intro">${esc(s.intro)}</p></div>`+domandeDi(s,r).map(q=>campo(q,r[q.id],edit,coach)).join("")+`</section>`;
 }
-// Collega gli eventi di un contenitore modulo: onChange(id, valore)
+// Eventi di un contenitore modulo: onChange(id)
 function collega(el,r,onChange){
-  el.addEventListener("input",e=>{const f=e.target.dataset.f;if(!f)return;const q=QI[f];r[f]=["num","eur","pct"].includes(q.k)?parseNum(e.target.value):e.target.value;onChange();});
+  el.addEventListener("input",e=>{const f=e.target.dataset.f;if(!f)return;const q=QI[f];r[f]=["num","eur","pct"].includes(q.k)?parseNum(e.target.value):e.target.value;onChange(f);});
   el.addEventListener("click",e=>{
     const b=e.target.closest("button");if(!b||b.disabled)return;
-    if(b.dataset.unk){const id=b.dataset.unk,inp=el.querySelector(`[data-f="${id}"]`);const on=r[id]!=="?";r[id]=on?"?":"";b.setAttribute("aria-pressed",on);inp.disabled=on;if(on)inp.value="";else inp.focus();onChange();return;}
-    if(b.dataset.o){const id=b.dataset.o,q=QI[id];let v=q.k==="scala"?Number(b.dataset.v):b.dataset.v;
+    if(b.dataset.unk){const id=b.dataset.unk,inp=el.querySelector(`[data-f="${id}"]`);const on=r[id]!=="?";r[id]=on?"?":"";b.setAttribute("aria-pressed",on);inp.disabled=on;if(on)inp.value="";else inp.focus();onChange(id);return;}
+    if(b.dataset.o){const id=b.dataset.o,q=QI[id];const v=q.k==="scala"?Number(b.dataset.v):b.dataset.v;
       if(q.k==="multi"){const a=Array.isArray(r[id])?[...r[id]]:[];const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);r[id]=a;b.setAttribute("aria-pressed",i<0);}
-      else{r[id]=r[id]===v?"":v;b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b&&r[id]!=="" ));}
-      onChange();}
+      else{r[id]=r[id]===v?"":v;b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b&&r[id]!==""));}
+      onChange(id);}
   });
 }
 
+// ---------- Librerie per leggere i documenti (caricate solo quando servono) ----------
+const caricati={};
+function script(src){return caricati[src]||(caricati[src]=new Promise((ok,ko)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>{delete caricati[src];ko(new Error("libreria"));};document.head.appendChild(s);}));}
+const PDFJS="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+async function testoPdf(file){
+  await script(PDFJS+"pdf.worker.min.js");await script(PDFJS+"pdf.min.js");
+  pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+"pdf.worker.min.js";
+  const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+  const out=[];for(let i=1;i<=Math.min(pdf.numPages,80);i++){const p=await pdf.getPage(i);const c=await p.getTextContent();out.push(c.items.map(x=>x.str).join(" "));}
+  return out.join("\n\n").replace(/[ \t]+/g," ").trim();
+}
+async function testoFoglio(file){
+  await script("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js");
+  const wb=XLSX.read(new Uint8Array(await file.arrayBuffer()),{type:"array"});
+  return wb.SheetNames.map(n=>"## "+n+"\n"+XLSX.utils.sheet_to_csv(wb.Sheets[n])).join("\n\n");
+}
+const MAXTESTO=80000;
+
 // ---------- Stato dell'app ----------
-let db=null,user=null,sample=null,uid=null,coach=false;
+let db=null,user=null,sample=null,assets=null,uid=null,coach=false,limiti=null;
 let clienti=[],listaStato="caricamento",unsubLista=null;
 const app=$("#app"),nav=$("#nav");
-const coda={}; // una scrittura alla volta per documento
+const coda={};
 function scrivi(path,fn){coda[path]=(coda[path]||Promise.resolve()).then(fn,fn);return coda[path];}
 
 function route(){
   const h=location.hash.slice(1);
-  if(!coach||h==="cliente") return vistaCliente();
-  if(h==="manuale") return vistaManuale();
-  if(h.startsWith("c-")) return vistaScheda(h.slice(2));
+  if(!coach||h==="cliente")return vistaCliente();
+  if(h==="manuale")return vistaManuale();
+  if(h.startsWith("c-"))return vistaScheda(h.slice(2));
   return vistaLista();
 }
 function disegnaNav(){
@@ -248,31 +374,37 @@ function disegnaNav(){
 }
 addEventListener("hashchange",()=>{disegnaNav();route();scrollTo(0,0);});
 
-// ---------- Vista cliente: compilazione guidata ----------
+// ---------- Vista cliente ----------
 const BOZZA="checkup-bozza-v1";
 function vistaCliente(){
   let r={};try{r=JSON.parse(localStorage.getItem(BOZZA)||"{}")||{};}catch(e){}
   let passo=-1;
   const salvaBozza=()=>{try{localStorage.setItem(BOZZA,JSON.stringify(r));}catch(e){}};
   function disegna(){
+    const vis=visibili(r);
     if(passo<0){
       app.innerHTML=`<h1 style="margin-top:28px">Il check-up della tua azienda</h1>
-      <p style="font-size:18px">Rispondi alle domande su ${S.length} aree della tua azienda. Ci vogliono circa 25 minuti. Non esistono risposte giuste: più sei sincero, più il check-up sarà utile.</p>
-      <p class="muted">Le risposte restano salvate su questo dispositivo mentre compili, così puoi interrompere e riprendere. Alla fine riceverai un codice da mandare al tuo coach.</p>
+      <p style="font-size:18px">Rispondi alle domande sulla tua azienda. Le domande cambiano in base al problema che vuoi risolvere. Non esistono risposte giuste: più sei sincero, più il check-up sarà utile.</p>
+      <p class="muted">Le risposte restano salvate su questo dispositivo mentre compili, così puoi interrompere e riprendere. Alla fine riceverai un codice da mandare al tuo coach, insieme agli eventuali documenti.</p>
       <div class="row" style="margin-top:20px"><button class="pri" id="via">${completezza(r)>0?"Riprendi da dove eri rimasto":"Inizia il check-up"}</button>${completezza(r)>0?`<span class="muted small">Completato al ${completezza(r)}%</span>`:""}</div>`;
       $("#via").onclick=()=>{passo=0;disegna();};return;
     }
-    if(passo>=S.length) return fine();
-    app.innerHTML=`<div class="bar" aria-hidden="true"><i style="width:${Math.round(passo/S.length*100)}%"></i></div><p class="status">Area ${passo+1} di ${S.length}</p><div id="form">`+sezioneHTML(passo,r,true)+
-      `</div><div class="row" style="margin-top:24px"><button id="ind">Indietro</button><span class="sp"></span><button class="pri" id="av">${passo===S.length-1?"Ho finito":"Avanti"}</button></div>`;
-    collega($("#form"),r,salvaBozza);
+    if(passo>=vis.length)return fine();
+    const s=vis[passo],ultimo=passo===vis.length-1&&percorso(r);
+    app.innerHTML=`<div class="bar" aria-hidden="true"><i style="width:${Math.round(passo/Math.max(vis.length,3)*100)}%"></i></div><p class="status">Area ${passo+1}${percorso(r)?" di "+vis.length:""}</p><div id="form">`+sezioneHTML(s,passo+1,r,true,false)+
+      `</div><p class="alert" id="msg" hidden></p><div class="row" style="margin-top:24px"><button id="ind">Indietro</button><span class="sp"></span><button class="pri" id="av">${ultimo?"Ho finito":"Avanti"}</button></div>`;
+    collega($("#form"),r,id=>{salvaBozza();if(DRIVER.has(id)){const y=scrollY;const f=$("#form");f.innerHTML=sezioneHTML(s,passo+1,r,true,false);scrollTo(0,y);}});
     $("#ind").onclick=()=>{passo--;disegna();scrollTo(0,0);};
-    $("#av").onclick=()=>{passo++;disegna();scrollTo(0,0);};
+    $("#av").onclick=()=>{
+      if(s.q.includes("problema")&&!percorso(r)){const m=$("#msg");m.hidden=false;m.textContent="Scegli il problema principale: le domande successive dipendono da questa risposta.";document.querySelector('[data-q="problema"]').scrollIntoView({behavior:"smooth",block:"center"});return;}
+      passo++;disegna();scrollTo(0,0);};
   }
   function fine(){
-    const code="CHECKUP1:"+btoa(unescape(encodeURIComponent(JSON.stringify({v:1,r,t:Date.now()}))));
+    const code="CHECKUP1:"+btoa(unescape(encodeURIComponent(JSON.stringify({v:2,r,t:Date.now()}))));
+    const docs=domandeVisibili(r).filter(q=>q.k==="doc"&&r[q.id]==="Sì");
     app.innerHTML=`<h1 style="margin-top:28px">Grazie, hai finito.</h1>
     <p style="font-size:18px">Ultimo passo: copia il codice qui sotto e mandalo al tuo coach su WhatsApp o per email. Contiene tutte le tue risposte.</p>
+    ${docs.length?`<div class="alert"><strong>Allega anche questi documenti al messaggio:</strong><ul>${docs.map(q=>`<li>${esc(q.n)}</li>`).join("")}</ul>Vanno bene PDF, Excel o immagini. Se hai un file Word, salvalo in PDF.</div>`:""}
     <p class="muted">Hai risposto al ${completezza(r)}% delle domande.</p>
     <div class="row"><button class="pri" id="cp">Copia il codice</button><span class="status" id="cps"></span></div>
     <textarea class="code" id="cd" readonly aria-label="Codice con le tue risposte">${esc(code)}</textarea>
@@ -286,22 +418,23 @@ function vistaCliente(){
 // ---------- Vista coach: elenco clienti ----------
 function avviaLista(){
   if(unsubLista||!db)return;
-  const timer=setTimeout(()=>{if(listaStato==="caricamento"){listaStato="lento";if(location.hash===""||location.hash==="#")vistaLista();}},10000);
+  const home=()=>!location.hash||location.hash==="#";
+  const timer=setTimeout(()=>{if(listaStato==="caricamento"){listaStato="lento";if(home())vistaLista();}},10000);
   unsubLista=db.collection("clienti").onSnapshot(snap=>{
     clienti=snap.docs.map(d=>({id:d.id,...d.data()}));
     if(!snap.metadata.fromCache){listaStato="ok";clearTimeout(timer);}
-    if(!location.hash||location.hash==="#")vistaLista();
-  },err=>{clearTimeout(timer);listaStato="errore";if(!location.hash||location.hash==="#")vistaLista();});
+    if(home())vistaLista();
+  },()=>{clearTimeout(timer);listaStato="errore";if(home())vistaLista();});
 }
 function vistaLista(){
   const ord=[...clienti].sort((a,b)=>(b.aggiornato||0)-(a.aggiornato||0));
   app.innerHTML=`<h1 style="margin-top:28px">Clienti</h1>
-  <p class="muted">Ogni check-up resta registrato qui con le risposte, gli indicatori, il report e le note del coach.</p>
+  <p class="muted">Ogni check-up resta registrato qui con le risposte, i documenti, gli indicatori, il report e le note del coach.</p>
   <div class="row" style="margin-top:16px"><button class="pri" id="nuovo">Nuovo check-up in intervista</button><button id="imp">Importa le risposte di un cliente</button></div>
   <div id="impbox"></div>
   ${listaStato==="lento"?'<p class="alert">I dati non rispondono ancora: l\'elenco potrebbe non essere aggiornato.</p>':""}
   ${listaStato==="errore"?'<p class="alert">Non riesco a leggere l\'archivio dei clienti. Ricarica la pagina più tardi.</p>':""}
-  <div class="list">${listaStato==="caricamento"&&!ord.length?'<p class="muted">Caricamento dei clienti…</p>':ord.length?ord.map(c=>`<button class="item" data-id="${esc(c.id)}"><span><strong>${esc(c.risposte?.azienda||"Azienda senza nome")}</strong><br><span class="m">${esc(c.risposte?.referente||"")} ${c.risposte?.referente?"· ":""}${c.fonte==="cliente"?"Compilato dal cliente":"Intervista del coach"} · aggiornato ${esc(quando(c.aggiornato))}</span></span><span class="pill">${completezza(c.risposte||{})}% completo${c.haReport?" · report":""}</span></button>`).join(""):'<p class="muted" style="padding:16px 0">Nessun check-up ancora. Inizia un\'intervista o importa le risposte mandate da un cliente.</p>'}</div>`;
+  <div class="list">${listaStato==="caricamento"&&!ord.length?'<p class="muted">Caricamento dei clienti…</p>':ord.length?ord.map(c=>{const r=c.risposte||{};return `<button class="item" data-id="${esc(c.id)}"><span><strong>${esc(r.azienda||"Azienda senza nome")}</strong><br><span class="m">${esc(r.referente||"")}${r.referente?" · ":""}${c.fonte==="cliente"?"Compilato dal cliente":"Intervista del coach"} · aggiornato ${esc(quando(c.aggiornato))}</span></span><span><span class="pill">${esc(r.problema||"Problema non indicato")}</span> <span class="pill">${completezza(r)}%${c.haReport?" · report":""}</span></span></button>`;}).join(""):'<p class="muted" style="padding:16px 0">Nessun check-up ancora. Inizia un\'intervista o importa le risposte mandate da un cliente.</p>'}</div>`;
   app.querySelectorAll(".item").forEach(b=>b.onclick=()=>location.hash="c-"+b.dataset.id);
   $("#nuovo").onclick=async e=>{
     e.target.disabled=true;const id=newId();
@@ -311,13 +444,13 @@ function vistaLista(){
   $("#imp").onclick=()=>{
     $("#impbox").innerHTML=`<div class="box"><label class="ql" for="impc">Incolla qui il codice che ti ha mandato il cliente</label><textarea id="impc" class="code" placeholder="CHECKUP1:…"></textarea><div class="row" style="margin-top:10px"><button class="pri" id="impok">Importa</button><span class="status" id="imps"></span></div></div>`;
     $("#impok").onclick=async()=>{
-      const raw=$("#impc").value.trim(),m=raw.match(/CHECKUP1:([A-Za-z0-9+/=]+)/);
+      const m=$("#impc").value.trim().match(/CHECKUP1:([A-Za-z0-9+/=]+)/);
       let data=null;try{data=JSON.parse(decodeURIComponent(escape(atob(m[1]))));}catch(e){}
       if(!data||typeof data.r!=="object"){$("#imps").textContent="Codice non valido: controlla di averlo copiato tutto.";return;}
-      const r={};for(const q of Q){const v=data.r[q.id];if(v===undefined)continue;
+      const r={};for(const q of QL){const v=data.r[q.id];if(v===undefined)continue;
         if(q.k==="multi"){if(Array.isArray(v))r[q.id]=v.filter(x=>q.o.includes(x));}
         else if(["num","eur","pct","scala"].includes(q.k)){if(v==="?"||typeof v==="number")r[q.id]=v;}
-        else if(q.k==="sel"){if(q.o.includes(v))r[q.id]=v;}
+        else if(q.k==="sel"||q.k==="doc"){if(q.o.includes(v))r[q.id]=v;}
         else if(typeof v==="string")r[q.id]=v.slice(0,5000);}
       const id=newId();$("#impok").disabled=true;
       try{await db.collection("clienti").doc(id).set({creato:Date.now(),aggiornato:Date.now(),fonte:"cliente",compilato:num(data.t)||null,importatoDa:uid||"",risposte:r});location.hash="c-"+id;}
@@ -325,51 +458,90 @@ function vistaLista(){
     };
   };
 }
-function alertBox(err){const p=document.createElement("p");p.className="alert";p.textContent=err?.code==="quota_exceeded"?"L'archivio è pieno: elimina qualche check-up vecchio.":"Salvataggio non riuscito. Riprova tra poco.";app.prepend(p);}
+function alertBox(err,msg){const p=document.createElement("p");p.className="alert";p.textContent=msg||(err?.code==="quota_exceeded"?"L'archivio è pieno: elimina qualche check-up vecchio.":"Salvataggio non riuscito. Riprova tra poco.");app.prepend(p);scrollTo(0,0);}
 
 // ---------- Vista coach: scheda cliente ----------
 async function vistaScheda(id){
   app.innerHTML='<p class="muted" style="margin-top:28px">Apertura della scheda…</p>';
   const ref=db.collection("clienti").doc(id),rref=db.collection("report").doc(id);
-  let snap,rsnap;
-  try{[snap,rsnap]=await Promise.race([Promise.all([ref.get(),rref.get()]),new Promise((_,j)=>setTimeout(()=>j({code:"timeout"}),10000))]);}
+  let snap,rsnap,dsnap;
+  try{[snap,rsnap,dsnap]=await Promise.race([Promise.all([ref.get(),rref.get(),db.collection("documenti").where("cliente","==",id).get()]),new Promise((_,j)=>setTimeout(()=>j({code:"timeout"}),10000))]);}
   catch(e){app.innerHTML='<p class="alert" style="margin-top:28px">Non riesco ad aprire la scheda adesso. Riprova tra poco.</p><a href="#">← Torna ai clienti</a>';return;}
   if(!snap.exists){app.innerHTML='<p style="margin-top:28px">Questo check-up non esiste più.</p><a href="#">← Torna ai clienti</a>';return;}
   const doc={...snap.data()};const r={...(doc.risposte||{})};
   let rep=rsnap.exists?{...rsnap.data()}:{};
+  let docs=dsnap.docs.map(d=>({_id:d.id,...d.data()})).sort((a,b)=>(a.caricato||0)-(b.caricato||0));
   const reportLetto=!rsnap.metadata?.fromCache||rsnap.exists;
   let tab="report";
   function disegna(){
     app.innerHTML=`<p style="margin-top:22px"><a href="#">← Clienti</a></p>
     <h1>${esc(r.azienda||"Azienda senza nome")}</h1>
     <p class="muted">${esc(r.referente||"")}${r.referente?" · ":""}${doc.fonte==="cliente"?"Compilato dal cliente"+(doc.compilato?" il "+esc(quando(doc.compilato)):""):"Intervista del coach"} · creato ${esc(quando(doc.creato))} · ${completezza(r)}% completo</p>
+    <p><span class="pill">Problema: ${esc(r.problema||"non indicato")}</span> ${percorso(r)?`<span class="pill">Percorso: ${esc(NOMI_PERCORSO[percorso(r)])}</span>`:""}</p>
     <div class="row" style="margin:18px 0 6px"><button class="tab" data-t="report" ${tab==="report"?'aria-current="page"':""}>Analisi e report</button><button class="tab" data-t="risposte" ${tab==="risposte"?'aria-current="page"':""}>Questionario</button><span class="sp"></span><span class="status" id="st"></span></div>
     <div id="corpo"></div>
-    <details style="margin-top:40px"><summary>Elimina questo check-up</summary><p class="muted">Cancella risposte, report e note. Non si può annullare.</p><button class="red" id="del">Elimina definitivamente</button></details>`;
+    <details style="margin-top:40px"><summary>Elimina questo check-up</summary><p class="muted">Cancella risposte, documenti, report e note. Non si può annullare.</p><button class="red" id="del">Elimina definitivamente</button></details>`;
     app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;disegna();});
-    $("#del").onclick=async e=>{e.target.disabled=true;try{await scrivi(ref.path,()=>ref.delete());await scrivi(rref.path,()=>rref.delete());location.hash="";}catch(err){e.target.disabled=false;alertBox(err);}};
+    $("#del").onclick=async e=>{e.target.disabled=true;try{
+      for(const d of docs){if(assets)await assets.delete(d.assetId).catch(()=>{});await db.collection("documenti").doc(d._id).delete();}
+      await scrivi(ref.path,()=>ref.delete());await scrivi(rref.path,()=>rref.delete());location.hash="";}catch(err){e.target.disabled=false;alertBox(err);}};
     tab==="risposte"?corpoRisposte():corpoReport();
   }
   let t=null;
   function salvaRisposte(){
-    $("#st").textContent="Modifiche non salvate…";clearTimeout(t);
+    const st=$("#st");if(st)st.textContent="Modifiche non salvate…";clearTimeout(t);
     t=setTimeout(()=>{const copia=JSON.parse(JSON.stringify(r));
       scrivi(ref.path,()=>ref.update({risposte:copia,aggiornato:Date.now()})).then(()=>{const s=$("#st");if(s)s.textContent="Salvato";},()=>{const s=$("#st");if(s)s.textContent="Salvataggio non riuscito";});},1200);
   }
+  // Documenti: elenco e caricamento
+  function elencoDoc(lista){
+    return lista.length?`<ul class="docs">${lista.map(d=>`<li><a href="/_blob/${esc(d.assetId)}" target="_blank" rel="noopener">${esc(d.nome)}</a> <span class="muted small">· ${esc(tipoDoc(d))}</span> <button type="button" class="ghost small" data-deldoc="${esc(d._id)}">Rimuovi</button></li>`).join("")}</ul>`:"";
+  }
+  function tipoDoc(d){if(d.tipo==="immagine")return "immagine: l'analisi tecnica la guarda";if(d.testo&&d.testo.trim().length>30)return "testo letto ("+nf.format(d.testo.length)+" caratteri)";if(d.tipo==="pdf")return "PDF senza testo leggibile (forse una scansione): caricalo come immagini";return "nessun testo letto";}
+  function uploader(dom){
+    if(!assets)return `<p class="muted small">Il caricamento dei documenti è riservato agli Editor.</p>`;
+    return elencoDoc(docs.filter(d=>d.domanda===dom))+`<label class="btn ghost small" style="position:relative;display:inline-flex;align-items:center;gap:6px;cursor:pointer">Carica documento<input type="file" data-file="${esc(dom)}" multiple accept=".pdf,.xlsx,.xls,.ods,.csv,.txt,image/*" style="position:absolute;width:1px;height:1px;opacity:0"></label> <span class="status" data-fst="${esc(dom)}"></span>`;
+  }
+  function riempiUpl(c){c.querySelectorAll("[data-upl]").forEach(el=>{el.innerHTML=uploader(el.dataset.upl);});}
+  async function caricaFile(file,dom,st){
+    const ext=(file.name.split(".").pop()||"").toLowerCase();let blob=file,nome=file.name,tipo,testo="";
+    if(ext==="pdf"||file.type==="application/pdf"){tipo="pdf";try{testo=await testoPdf(file);}catch(e){testo="";}}
+    else if(["xlsx","xls","ods"].includes(ext)){tipo="foglio";testo=await testoFoglio(file);blob=new Blob([testo],{type:"text/csv"});nome=nome.replace(/\.[^.]+$/,"")+".csv";}
+    else if(["csv","txt","md","json"].includes(ext)||file.type.startsWith("text/")){tipo="testo";testo=await file.text();}
+    else if(file.type.startsWith("image/")){tipo="immagine";}
+    else throw{msg:"Formato non supportato: "+file.name+". Salvalo in PDF."};
+    st.textContent="Caricamento di "+nome+"…";
+    const a=await assets.upload(blob);
+    const d={cliente:id,domanda:dom,nome,tipo,assetId:a.id,testo:testo.slice(0,MAXTESTO),troncato:testo.length>MAXTESTO,caricato:Date.now(),caricatoDa:uid||""};
+    const did=newId();await db.collection("documenti").doc(did).set(d);docs.push({_id:did,...d});
+  }
+  function collegaDoc(c,ridisegna){
+    c.addEventListener("change",async e=>{const inp=e.target;if(!inp.dataset.file)return;const dom=inp.dataset.file;const st=c.querySelector(`[data-fst="${dom}"]`);
+      for(const f of inp.files){try{st.textContent="Lettura di "+f.name+"…";await caricaFile(f,dom,st);}catch(err){alertBox(err,err?.msg||(err?.code==="quota_exceeded"?"Spazio esaurito per i documenti.":"Caricamento di "+f.name+" non riuscito."));}}
+      ridisegna();});
+    c.addEventListener("click",async e=>{const b=e.target.closest("[data-deldoc]");if(!b)return;
+      if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Conferma rimozione";return;}
+      const d=docs.find(x=>x._id===b.dataset.deldoc);if(!d)return;b.disabled=true;
+      try{if(assets)await assets.delete(d.assetId).catch(()=>{});await db.collection("documenti").doc(d._id).delete();docs=docs.filter(x=>x!==d);ridisegna();}catch(err){b.disabled=false;alertBox(err);}});
+  }
   function corpoRisposte(){
-    const c=$("#corpo");
-    c.innerHTML=`<div class="scroll row small" style="gap:6px;margin-top:8px">${S.map((s,i)=>`<a class="pill" href="#c-${esc(id)}" data-go="${s.id}" style="text-decoration:none;color:inherit">${i+1}. ${esc(s.t)}</a>`).join("")}</div>`+
-      `<p class="muted small" style="margin-top:12px">Durante l'intervista scrivi qui le risposte: ogni modifica si salva da sola. Le domande di approfondimento per ogni area sono nel manuale del coach.</p>`+
-      S.map((s,i)=>sezioneHTML(i,r,true)+`<details><summary>Domande di approfondimento: ${esc(s.t)}</summary><ul>${s.approf.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></details>`).join("");
+    const c=$("#corpo");const vis=visibili(r);
+    c.innerHTML=`<div class="scroll row small" style="gap:6px;margin-top:8px">${vis.map((s,i)=>`<a class="pill" href="#c-${esc(id)}" data-go="${s.id}" style="text-decoration:none;color:inherit">${i+1}. ${esc(s.t)}</a>`).join("")}</div>`+
+      `<p class="muted small" style="margin-top:12px">Durante l'intervista scrivi qui le risposte: ogni modifica si salva da sola. Le aree successive compaiono quando scegli il problema principale.</p><div id="form">`+
+      vis.map((s,i)=>sezioneHTML(s,i+1,r,true,true)+`<details><summary>Domande di approfondimento: ${esc(s.t)}</summary><ul>${s.approf.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></details>`).join("")+`</div>`;
     c.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById("sec-"+a.dataset.go).scrollIntoView({behavior:"smooth"});});
-    collega(c,r,salvaRisposte);
+    const f=$("#form");riempiUpl(f);
+    collega(f,r,qid=>{salvaRisposte();if(DRIVER.has(qid)){const y=scrollY;corpoRisposte();scrollTo(0,y);}});
+    collegaDoc(f,()=>{const y=scrollY;corpoRisposte();scrollTo(0,y);});
   }
   function corpoReport(){
-    const c=$("#corpo"),ind=indicatori(r),seg=segnali(r),ai=rep.ai;
+    const c=$("#corpo"),ind=indicatori(r),seg=segnali(r);
     c.innerHTML=`<h2 style="margin-top:24px">Indicatori</h2><p class="muted small">Calcolati dal codice a partire dalle risposte.</p>
-    ${ind.length?`<div class="kpis">${ind.map(([l,v,n])=>`<div class="kpi"><span>${esc(l)}</span><b>${esc(v)}</b><span>${esc(n)}</span></div>`).join("")}</div>`:'<p class="muted">Servono i numeri dell\'area 3 per calcolare gli indicatori.</p>'}
+    ${ind.length?`<div class="kpis">${ind.map(([l,v,n])=>`<div class="kpi"><span>${esc(l)}</span><b>${esc(v)}</b><span>${esc(n)}</span></div>`).join("")}</div>`:'<p class="muted">Servono fatturato, utile e i numeri del conto economico per calcolare gli indicatori.</p>'}
     <h2 style="margin-top:28px">Segnali d'allarme</h2>
     ${seg.length?`<ul class="flags">${seg.map(s=>`<li class="flag">${esc(s)}</li>`).join("")}</ul>`:'<p class="muted">Nessun segnale automatico dalle risposte date finora.</p>'}
+    <h2 style="margin-top:28px">Documenti</h2><p class="muted small">Quelli caricati alle domande del questionario, più gli altri che vuoi aggiungere. L'analisi tecnica li legge.</p>
+    <div id="dz">${elencoDoc(docs.filter(d=>d.domanda!=="altro"))}<h3 style="margin-top:14px">Altri documenti</h3>${uploader("altro")}</div>
     <h2 style="margin-top:28px">Analisi tecnica</h2>
     <div id="aiz"></div>
     <h2 style="margin-top:32px">Note del coach</h2>
@@ -377,24 +549,27 @@ async function vistaScheda(id){
     <textarea id="note" style="min-height:160px" ${reportLetto?"":"disabled"}>${esc(rep.note||"")}</textarea>
     <div class="row" style="margin-top:8px"><button id="sn" ${reportLetto?"":"disabled"}>Salva le note</button><span class="status" id="sns">${rep.noteAggiornate?"Ultimo salvataggio: "+esc(quando(rep.noteAggiornate)):""}</span><span class="sp"></span><button id="cprep">Copia tutto il report</button><span class="status" id="cps"></span></div>`;
     $("#sn").onclick=()=>salvaReport({note:$("#note").value,noteAggiornate:Date.now()},$("#sns"));
-    $("#cprep").onclick=async()=>{try{await navigator.clipboard.writeText(testoReport(r,rep));$("#cps").textContent="Copiato";}catch(e){$("#cps").textContent="Copia non consentita in questa vista";}};
+    $("#cprep").onclick=async()=>{try{await navigator.clipboard.writeText(testoReport(r,rep,docs));$("#cps").textContent="Copiato";}catch(e){$("#cps").textContent="Copia non consentita in questa vista";}};
+    collegaDoc($("#dz"),()=>{const y=scrollY;corpoReport();scrollTo(0,y);});
     disegnaAI();
   }
   function disegnaAI(stato){
     const z=$("#aiz");if(!z)return;const ai=rep.ai;
-    const ctrl=`<div class="box"><label class="ql" for="ctx">Contesto per l'analisi tecnica (facoltativo)</label><p class="hint">Cosa sai del cliente che non è nelle risposte: storia, impressioni, documenti visti.</p><textarea id="ctx">${esc(rep.contesto||"")}</textarea>
-    <div class="row" style="margin-top:10px"><button class="pri" id="gen" ${!sample||!reportLetto||stato==="lavoro"?"disabled":""}>${ai?"Rigenera l'analisi tecnica":"Genera l'analisi tecnica"}</button><span class="status">${stato==="lavoro"?"Analisi in corso, può richiedere un minuto…":stato||(!sample?"L'analisi tecnica non è disponibile in questa vista.":ai?"Generata il "+esc(quando(rep.generato)):"")}</span></div></div>`;
-    z.innerHTML=ctrl+(ai?htmlAI(ai):"");
+    z.innerHTML=`<div class="box"><label class="ql" for="ctx">Contesto per l'analisi tecnica (facoltativo)</label><p class="hint">Cosa sai del cliente che non è nelle risposte: storia, impressioni, documenti visti.</p><textarea id="ctx">${esc(rep.contesto||"")}</textarea>
+    <div class="row" style="margin-top:10px"><button class="pri" id="gen" ${!sample||!reportLetto||stato==="lavoro"?"disabled":""}>${ai?"Rigenera l'analisi tecnica":"Genera l'analisi tecnica"}</button><span class="status">${stato==="lavoro"?"Analisi in corso, può richiedere qualche minuto…":stato||(!sample?"L'analisi tecnica non è disponibile in questa vista.":ai?"Generata il "+esc(quando(rep.generato)):"")}</span></div></div>`+(ai?htmlAI(ai):"");
     const g=$("#gen");if(g)g.onclick=genera;
   }
   async function genera(){
     rep.contesto=$("#ctx").value;disegnaAI("lavoro");
     try{
-      const out=await sample.json(promptAI(r,rep.contesto),{modelTier:"complex"});
+      const imgs=[];const max=limiti?.images?.maxCount||0;
+      for(const d of docs.filter(d=>d.tipo==="immagine").slice(0,max)){try{const b=await (await fetch("/_blob/"+d.assetId)).blob();imgs.push(b);}catch(e){}}
+      const opts={modelTier:"complex",cache:false};if(imgs.length)opts.images=imgs;
+      const out=await sample.json(promptAI(r,rep.contesto,docs,imgs.length),opts);
       const ai=normalizza(out);if(!ai)throw{code:"formato"};
       await salvaReport({ai,generato:Date.now(),contesto:rep.contesto,generatoDa:uid||""});
       disegnaAI();
-    }catch(e){disegnaAI(e?.code==="not_granted"?"L'analisi tecnica non è stata autorizzata.":e?.code==="rate_limited"?"Troppe richieste: riprova tra qualche minuto.":"Analisi tecnica non riuscita. Riprova.");}
+    }catch(e){disegnaAI(e?.code==="not_granted"?"L'analisi tecnica non è stata autorizzata.":e?.code==="rate_limited"?"Troppe richieste: riprova tra qualche minuto.":e?.code==="prompt_too_large"?"Documenti troppo lunghi: rimuovine qualcuno e riprova.":"Analisi tecnica non riuscita. Riprova.");}
   }
   async function salvaReport(campi,el){
     rep={...rep,...campi};const copia=JSON.parse(JSON.stringify(rep));
@@ -405,19 +580,27 @@ async function vistaScheda(id){
   disegna();
 }
 
-// ---------- AI ----------
-function promptAI(r,ctx){
-  const righe=S.map((s,i)=>`## ${i+1}. ${s.t}\n`+s.q.map(a=>`- ${QI[a[0]].t}: ${testoRisposta(QI[a[0]],r[a[0]])}`).join("\n")).join("\n\n");
+// ---------- Analisi tecnica ----------
+function promptAI(r,ctx,docs,nImg){
+  const vis=visibili(r);
+  const righe=vis.map((s,i)=>`## ${i+1}. ${s.t}\n`+domandeDi(s,r).map(q=>`- ${q.t}: ${testoRisposta(q,r[q.id])}`).join("\n")).join("\n\n");
   const ind=indicatori(r).map(([l,v,n])=>`- ${l}: ${v} (${n})`).join("\n")||"- nessuno (numeri mancanti)";
   const seg=segnali(r).map(s=>"- "+s).join("\n")||"- nessuno";
-  return `Sei un consulente aziendale esperto di piccole e medie imprese italiane. Un coach ti passa il check-up di un'azienda. Il tuo compito è interpretare le risposte per capire quali problemi impediscono all'azienda di raggiungere i suoi obiettivi, soprattutto di aumentare l'utile.
+  let budget=150000;
+  const testi=docs.filter(d=>d.testo).map(d=>{if(budget<=0)return null;const t=d.testo.slice(0,budget);budget-=t.length;return `### Documento: ${d.nome} (domanda: ${QI[d.domanda]?.t||"altro documento"})\n${t}${t.length<d.testo.length||d.troncato?"\n[testo tagliato]":""}`;}).filter(Boolean).join("\n\n");
+  const p=percorso(r);
+  return `Sei un consulente aziendale esperto di piccole e medie imprese italiane. Un coach ti passa il check-up di un'azienda. Il tuo compito è produrre un'analisi tecnica che individui i problemi da risolvere per raggiungere gli obiettivi.
+
+Problema principale dichiarato dal cliente: ${r.problema||"non indicato"}${p?" (percorso: "+NOMI_PERCORSO[p]+")":""}.
+${p&&p!=="tutto"?"Concentrati su questo problema e sul suo obiettivo. Se le risposte, i numeri o i documenti indicano che la causa vera è un'altra, dillo chiaramente nella sintesi.":"Il cliente non ha indicato un problema specifico: analizza tutte le aree e ordina i problemi per impatto sull'utile."}
 
 Regole:
 - Scrivi in italiano semplice e diretto, frasi brevi.
-- Basati solo sui dati qui sotto. Non inventare numeri. Se un dato manca, dillo.
-- Distingui le evidenze (cosa ha risposto) dalle tue ipotesi.
+- Basati solo sui dati qui sotto e sui documenti. Non inventare numeri. Se un dato manca, dillo.
+- Se un documento contraddice una risposta, segnalalo e dai più peso al documento.
+- Distingui le evidenze dalle tue ipotesi.
 - "Non lo sa" su un numero è un segnale da considerare.
-- Ordina i problemi per impatto sull'utile. Massimo 5 problemi.
+- Ordina i problemi per impatto. Massimo 5 problemi.
 - Il piano deve contenere azioni concrete, misurabili, fattibili in 90 giorni.
 
 RISPOSTE DEL QUESTIONARIO
@@ -429,15 +612,18 @@ ${ind}
 SEGNALI AUTOMATICI
 ${seg}
 
+DOCUMENTI CARICATI
+${testi||"nessun documento con testo"}${nImg?`\n(Ci sono anche ${nImg} immagini allegate: sono documenti del cliente, per esempio statistiche degli annunci o organigrammi. Leggile.)`:""}
+
 CONTESTO DEL COACH
 ${ctx||"nessuno"}
 
 Rispondi SOLO con un oggetto JSON con questa forma:
 {"sintesi":"3-5 frasi sulla situazione e sul problema di fondo",
 "obiettivo":{"dichiarato":"","situazione":"","distanza":""},
-"problemi":[{"titolo":"","area":"una delle aree del questionario","causa":"causa probabile","evidenze":["risposte o numeri che lo mostrano"],"impatto":"effetto sull'utile, quantificato se i dati lo permettono","priorita":"alta|media|bassa"}],
+"problemi":[{"titolo":"","area":"una delle aree del questionario","causa":"causa probabile","evidenze":["risposte, numeri o documenti che lo mostrano"],"impatto":"effetto sull'azienda, quantificato se i dati lo permettono","priorita":"alta|media|bassa"}],
 "puntiForza":[""],
-"datiMancanti":["dati da chiedere per confermare la diagnosi"],
+"datiMancanti":["dati o documenti da chiedere per confermare la diagnosi"],
 "domande":["domande da fare al cliente nella sessione"],
 "piano":[{"azione":"","responsabile":"","indicatore":"come misuriamo il risultato","entro":"es. 30 giorni"}],
 "kpi":[{"nome":"","attuale":"","obiettivo":""}]}`;
@@ -466,58 +652,63 @@ function htmlAI(a){
   <h3 style="margin-top:22px">Domande per la sessione</h3>${lista(a.domande)}
   <h3 style="margin-top:22px">Dati da chiedere</h3>${lista(a.datiMancanti)}`;
 }
-function testoReport(r,rep){
-  const L=[`CHECK-UP AZIENDALE — ${r.azienda||"Azienda"}`,r.referente||"",""];
+function testoReport(r,rep,docs){
+  const L=[`CHECK-UP AZIENDALE — ${r.azienda||"Azienda"}`,r.referente||"",`Problema principale: ${r.problema||"non indicato"}`,""];
   L.push("INDICATORI",...indicatori(r).map(([l,v,n])=>`- ${l}: ${v} (${n})`),"","SEGNALI D'ALLARME",...segnali(r).map(s=>"- "+s),"");
+  if(docs.length)L.push("DOCUMENTI",...docs.map(d=>"- "+d.nome),"");
   const a=rep.ai;
-  if(a){L.push("SINTESI",a.sintesi,"",`Obiettivo: ${a.obiettivo.dichiarato}`,`Situazione: ${a.obiettivo.situazione}`,`Distanza: ${a.obiettivo.distanza}`,"","PROBLEMI DA RISOLVERE");
+  if(a){L.push("ANALISI TECNICA","",a.sintesi,"",`Obiettivo: ${a.obiettivo.dichiarato}`,`Situazione: ${a.obiettivo.situazione}`,`Distanza: ${a.obiettivo.distanza}`,"","PROBLEMI DA RISOLVERE");
     a.problemi.forEach((p,i)=>L.push(`${i+1}. ${p.titolo} (priorità ${p.priorita}, ${p.area})`,`   Causa: ${p.causa}`,`   Impatto: ${p.impatto}`,`   Evidenze: ${p.evidenze.join("; ")}`));
     L.push("","PUNTI DI FORZA",...a.puntiForza.map(x=>"- "+x),"","PIANO 90 GIORNI",...a.piano.map(p=>`- ${p.azione} | ${p.responsabile} | ${p.indicatore} | entro ${p.entro}`),"","NUMERI DA MONITORARE",...a.kpi.map(k=>`- ${k.nome}: oggi ${k.attuale}, obiettivo ${k.obiettivo}`),"","DOMANDE PER LA SESSIONE",...a.domande.map(x=>"- "+x),"","DATI DA CHIEDERE",...a.datiMancanti.map(x=>"- "+x),"");}
   if(rep.note)L.push("NOTE DEL COACH",rep.note,"");
-  L.push("RISPOSTE");S.forEach((s,i)=>{L.push("",`${i+1}. ${s.t.toUpperCase()}`);s.q.forEach(a=>L.push(`- ${QI[a[0]].t}: ${testoRisposta(QI[a[0]],r[a[0]])}`));});
+  L.push("RISPOSTE");visibili(r).forEach((s,i)=>{L.push("",`${i+1}. ${s.t.toUpperCase()}`);domandeDi(s,r).forEach(q=>L.push(`- ${q.t}: ${testoRisposta(q,r[q.id])}`));});
   return L.join("\n");
 }
 
 // ---------- Manuale del coach ----------
 function vistaManuale(){
+  const perc=s=>s.per==="tutti"?"Tutti i percorsi":s.per.map(p=>NOMI_PERCORSO[p]).join(" · ");
   app.innerHTML=`<h1 style="margin-top:28px">Manuale del coach</h1>
   <p style="font-size:18px">Come si conduce un check-up, cosa chiedere in ogni area, quali segnali cercare e come si scrive il report. Lo stesso metodo per ogni cliente, così i risultati non dipendono da chi lo segue.</p>
-  <div class="scroll row small" style="gap:6px;margin:14px 0"><a class="pill" href="#manuale" data-go="m-fasi">Le fasi</a><a class="pill" href="#manuale" data-go="m-aree">Le aree</a><a class="pill" href="#manuale" data-go="m-report">Il report</a><a class="pill" href="#manuale" data-go="m-formule">Formule</a></div>
-  <section class="sec" id="m-fasi"><div class="sechead"><span class="secn">A</span><h2>Le fasi del check-up</h2></div>
+  <div class="scroll row small" style="gap:6px;margin:14px 0"><a class="pill" href="#manuale" data-go="m-perc">I percorsi</a><a class="pill" href="#manuale" data-go="m-fasi">Le fasi</a><a class="pill" href="#manuale" data-go="m-aree">Le aree</a><a class="pill" href="#manuale" data-go="m-report">Il report</a><a class="pill" href="#manuale" data-go="m-formule">Formule</a></div>
+  <section class="sec" id="m-perc"><div class="sechead"><span class="secn">A</span><h2>I percorsi</h2></div>
+  <p>Tutti rispondono alle aree «L'azienda» e «I numeri di base». Poi le domande cambiano in base al problema principale.</p>
+  <table class="stack"><thead><tr><th>Problema principale</th><th>Aree del percorso</th></tr></thead><tbody>${Object.entries(PROBLEMI).map(([pr,p])=>`<tr><td>${esc(pr)}</td><td>${esc(S.filter(s=>s.per!=="tutti"&&s.per.includes(p)).map(s=>s.t).join(" · "))}</td></tr>`).join("")}</tbody></table></section>
+  <section class="sec" id="m-fasi"><div class="sechead"><span class="secn">B</span><h2>Le fasi del check-up</h2></div>
   <table class="stack"><thead><tr><th>Fase</th><th>Cosa fare</th><th>Tempo</th></tr></thead><tbody>
-  <tr><td>1. Prima della call</td><td>Manda al cliente il link del questionario. Chiedi i documenti indicati nell'area 10. Importa il codice delle risposte, genera l'analisi tecnica e leggi i segnali d'allarme.</td><td>30 min</td></tr>
-  <tr><td>2. Apertura</td><td>Riprendi l'obiettivo in 12 mesi e il perché. Fai dire al cliente con le sue parole cosa lo blocca.</td><td>10 min</td></tr>
-  <tr><td>3. I numeri</td><td>Verifica fatturato, utile, margine e costi fissi. Correggi le stime con i documenti. Ogni «non lo so» diventa un compito.</td><td>25 min</td></tr>
-  <tr><td>4. Le aree critiche</td><td>Approfondisci solo le 2–3 aree con più segnali. Usa le domande di approfondimento e cerca la causa, non il sintomo.</td><td>30 min</td></tr>
+  <tr><td>1. Prima della call</td><td>Manda al cliente il link del questionario. Importa il codice delle risposte, carica i documenti che ti manda, genera l'analisi tecnica e leggi i segnali d'allarme.</td><td>30 min</td></tr>
+  <tr><td>2. Apertura</td><td>Riprendi il problema principale e l'obiettivo. Fai dire al cliente con le sue parole cosa lo blocca.</td><td>10 min</td></tr>
+  <tr><td>3. I numeri</td><td>Verifica i numeri con i documenti. Ogni «non lo so» diventa un compito.</td><td>20 min</td></tr>
+  <tr><td>4. Il problema</td><td>Approfondisci le aree del percorso con le domande di approfondimento. Cerca la causa, non il sintomo: verifica se il problema dichiarato è la causa vera.</td><td>35 min</td></tr>
   <tr><td>5. Le priorità</td><td>Concorda con il cliente i 3 problemi da affrontare per primi e le prime azioni.</td><td>15 min</td></tr>
   <tr><td>6. Chiusura</td><td>Fissa la data della prossima sessione e chi fa cosa entro quando.</td><td>10 min</td></tr>
   <tr><td>7. Dopo la call</td><td>Aggiorna le risposte, scrivi le note, rigenera l'analisi tecnica con il contesto e manda il report entro 48 ore.</td><td>45 min</td></tr>
   </tbody></table>
   <div class="alert"><strong>Regole d'oro.</strong> Prima i numeri, poi le opinioni. Una causa vale più di dieci sintomi. Non dare soluzioni prima di aver capito il problema. Ogni azione ha un responsabile, un numero per misurarla e una scadenza.</div></section>
-  <section class="sec" id="m-aree"><div class="sechead"><span class="secn">B</span><h2>Le aree: cosa chiedere e cosa cercare</h2></div>
-  ${S.map((s,i)=>`<details><summary>${i+1}. ${esc(s.t)}</summary><p class="muted">${esc(s.intro)}</p><h3 style="margin-top:12px">Domande di approfondimento</h3><ul>${s.approf.map(a=>`<li>${esc(a)}</li>`).join("")}</ul><h3>Segnali d'allarme</h3><ul>${s.allarmi.map(a=>`<li class="flag">${esc(a)}</li>`).join("")}</ul></details>`).join("")}</section>
-  <section class="sec" id="m-report"><div class="sechead"><span class="secn">C</span><h2>Lo schema del report</h2></div>
+  <section class="sec" id="m-aree"><div class="sechead"><span class="secn">C</span><h2>Le aree: cosa chiedere e cosa cercare</h2></div>
+  ${S.map(s=>`<details><summary>${esc(s.t)} <span class="muted small">· ${esc(perc(s))}</span></summary><p class="muted">${esc(s.intro)}</p><h3 style="margin-top:12px">Domande di approfondimento</h3><ul>${s.approf.map(a=>`<li>${esc(a)}</li>`).join("")}</ul><h3>Segnali d'allarme</h3><ul>${s.allarmi.map(a=>`<li class="flag">${esc(a)}</li>`).join("")}</ul></details>`).join("")}</section>
+  <section class="sec" id="m-report"><div class="sechead"><span class="secn">D</span><h2>Lo schema del report</h2></div>
   <p>Ogni report ha sempre le stesse parti, nello stesso ordine. L'analisi tecnica le prepara; il coach le controlla, le corregge con quello che è emerso in call e aggiunge le sue note.</p>
   <table class="stack"><thead><tr><th>Parte</th><th>Cosa contiene</th></tr></thead><tbody>
   <tr><td>1. Sintesi</td><td>La situazione in 3–5 frasi e il problema di fondo.</td></tr>
-  <tr><td>2. Obiettivo e distanza</td><td>Obiettivo dichiarato, situazione attuale, quanto manca in euro.</td></tr>
-  <tr><td>3. Problemi da risolvere</td><td>Massimo 5, ordinati per impatto sull'utile: causa, evidenze, impatto e priorità.</td></tr>
+  <tr><td>2. Obiettivo e distanza</td><td>Obiettivo dichiarato, situazione attuale, quanto manca.</td></tr>
+  <tr><td>3. Problemi da risolvere</td><td>Massimo 5, ordinati per impatto: causa, evidenze, impatto e priorità.</td></tr>
   <tr><td>4. Punti di forza</td><td>Su cosa si può costruire.</td></tr>
   <tr><td>5. Piano dei 90 giorni</td><td>Azione, responsabile, come si misura, scadenza.</td></tr>
   <tr><td>6. Numeri da monitorare</td><td>3–6 indicatori con il valore di oggi e l'obiettivo.</td></tr>
   <tr><td>7. Domande e dati mancanti</td><td>Cosa chiedere nella prossima sessione per confermare la diagnosi.</td></tr>
   <tr><td>8. Note del coach</td><td>Impressioni, ipotesi, accordi presi con il cliente.</td></tr>
   </tbody></table></section>
-  <section class="sec" id="m-formule"><div class="sechead"><span class="secn">D</span><h2>Formule utili</h2></div>
+  <section class="sec" id="m-formule"><div class="sechead"><span class="secn">E</span><h2>Formule utili</h2></div>
   <table class="stack"><thead><tr><th>Indicatore</th><th>Formula</th><th>Cosa ti dice</th></tr></thead><tbody>
   <tr><td>Margine lordo</td><td>(prezzo − costi diretti) ÷ prezzo</td><td>Quanto resta di ogni euro venduto per pagare i costi fissi e fare utile.</td></tr>
   <tr><td>Punto di pareggio</td><td>costi fissi annui ÷ margine lordo %</td><td>Il fatturato minimo per non perdere soldi.</td></tr>
   <tr><td>Margine di sicurezza</td><td>(fatturato − pareggio) ÷ fatturato</td><td>Quanto può calare il fatturato prima di andare in perdita.</td></tr>
   <tr><td>Fatturato necessario</td><td>utile da aggiungere ÷ margine lordo %</td><td>Quanto vendere in più per l'obiettivo, a costi fissi invariati.</td></tr>
-  <tr><td>Effetto prezzo</td><td>aumento prezzi × fatturato</td><td>Un aumento del 5% a parità di volumi va quasi tutto in utile.</td></tr>
   <tr><td>Mesi di copertura</td><td>liquidità ÷ costi fissi mensili</td><td>Quanti mesi l'azienda resiste senza incassare.</td></tr>
   <tr><td>Costo di acquisizione</td><td>spesa marketing e vendite ÷ nuovi clienti</td><td>Quanto costa ogni cliente nuovo.</td></tr>
   <tr><td>Conversione</td><td>vendite ÷ preventivi</td><td>Quanto funziona la vendita.</td></tr>
+  <tr><td>Resa di un canale di ricerca</td><td>assunzioni ÷ candidature</td><td>Quale canale porta persone adatte, non solo curriculum.</td></tr>
   </tbody></table></section>`;
   app.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.go).scrollIntoView({behavior:"smooth"});});
 }
@@ -530,8 +721,10 @@ vistaCliente();
   if(coach){
     try{db=await claude.use("db");}catch(e){}
     try{sample=await claude.use("sample");}catch(e){}
+    try{assets=await claude.use("assets");}catch(e){}
+    try{limiti=sample?await sample.limits():null;}catch(e){}
     try{uid=await user.id();}catch(e){}
-    if(!db){coach=false;}else avviaLista();
+    if(!db)coach=false;else avviaLista();
   }
   disegnaNav();
   if(coach)route();
