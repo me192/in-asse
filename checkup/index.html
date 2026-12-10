@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Check-up aziendale</title>
-<meta name="claude:search" content="Strumento di check-up aziendale per piccole e medie imprese: un questionario sulle aree dell'azienda, un archivio dei clienti per i coach, indicatori calcolati in automatico e un'interpretazione AI che individua i problemi da risolvere. Include il manuale del coach con domande di approfondimento e lo schema del report. Simile a una scheda di diagnosi o audit aziendale.">
+<meta name="claude:search" content="Strumento di check-up aziendale per piccole e medie imprese: un questionario sulle aree dell'azienda, un archivio dei clienti per i coach, indicatori calcolati in automatico e un'analisi tecnica che individua i problemi da risolvere. Include il manuale del coach con domande di approfondimento e lo schema del report. Simile a una scheda di diagnosi o audit aziendale.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
 <style>
@@ -370,7 +370,7 @@ async function vistaScheda(id){
     ${ind.length?`<div class="kpis">${ind.map(([l,v,n])=>`<div class="kpi"><span>${esc(l)}</span><b>${esc(v)}</b><span>${esc(n)}</span></div>`).join("")}</div>`:'<p class="muted">Servono i numeri dell\'area 3 per calcolare gli indicatori.</p>'}
     <h2 style="margin-top:28px">Segnali d'allarme</h2>
     ${seg.length?`<ul class="flags">${seg.map(s=>`<li class="flag">${esc(s)}</li>`).join("")}</ul>`:'<p class="muted">Nessun segnale automatico dalle risposte date finora.</p>'}
-    <h2 style="margin-top:28px">Interpretazione AI</h2>
+    <h2 style="margin-top:28px">Analisi tecnica</h2>
     <div id="aiz"></div>
     <h2 style="margin-top:32px">Note del coach</h2>
     <p class="muted small">Quello che emerge in call, le tue ipotesi e le decisioni prese con il cliente.</p>
@@ -382,8 +382,8 @@ async function vistaScheda(id){
   }
   function disegnaAI(stato){
     const z=$("#aiz");if(!z)return;const ai=rep.ai;
-    const ctrl=`<div class="box"><label class="ql" for="ctx">Contesto per l'AI (facoltativo)</label><p class="hint">Cosa sai del cliente che non è nelle risposte: storia, impressioni, documenti visti.</p><textarea id="ctx">${esc(rep.contesto||"")}</textarea>
-    <div class="row" style="margin-top:10px"><button class="pri" id="gen" ${!sample||!reportLetto||stato==="lavoro"?"disabled":""}>${ai?"Rigenera l'interpretazione":"Genera l'interpretazione"}</button><span class="status">${stato==="lavoro"?"Analisi in corso, può richiedere un minuto…":stato||(!sample?"L'AI non è disponibile in questa vista.":ai?"Generata il "+esc(quando(rep.generato)):"")}</span></div></div>`;
+    const ctrl=`<div class="box"><label class="ql" for="ctx">Contesto per l'analisi tecnica (facoltativo)</label><p class="hint">Cosa sai del cliente che non è nelle risposte: storia, impressioni, documenti visti.</p><textarea id="ctx">${esc(rep.contesto||"")}</textarea>
+    <div class="row" style="margin-top:10px"><button class="pri" id="gen" ${!sample||!reportLetto||stato==="lavoro"?"disabled":""}>${ai?"Rigenera l'analisi tecnica":"Genera l'analisi tecnica"}</button><span class="status">${stato==="lavoro"?"Analisi in corso, può richiedere un minuto…":stato||(!sample?"L'analisi tecnica non è disponibile in questa vista.":ai?"Generata il "+esc(quando(rep.generato)):"")}</span></div></div>`;
     z.innerHTML=ctrl+(ai?htmlAI(ai):"");
     const g=$("#gen");if(g)g.onclick=genera;
   }
@@ -394,7 +394,7 @@ async function vistaScheda(id){
       const ai=normalizza(out);if(!ai)throw{code:"formato"};
       await salvaReport({ai,generato:Date.now(),contesto:rep.contesto,generatoDa:uid||""});
       disegnaAI();
-    }catch(e){disegnaAI(e?.code==="not_granted"?"L'uso dell'AI non è stato autorizzato.":e?.code==="rate_limited"?"Troppe richieste: riprova tra qualche minuto.":"Interpretazione non riuscita. Riprova.");}
+    }catch(e){disegnaAI(e?.code==="not_granted"?"L'analisi tecnica non è stata autorizzata.":e?.code==="rate_limited"?"Troppe richieste: riprova tra qualche minuto.":"Analisi tecnica non riuscita. Riprova.");}
   }
   async function salvaReport(campi,el){
     rep={...rep,...campi};const copia=JSON.parse(JSON.stringify(rep));
@@ -485,19 +485,19 @@ function vistaManuale(){
   <div class="scroll row small" style="gap:6px;margin:14px 0"><a class="pill" href="#manuale" data-go="m-fasi">Le fasi</a><a class="pill" href="#manuale" data-go="m-aree">Le aree</a><a class="pill" href="#manuale" data-go="m-report">Il report</a><a class="pill" href="#manuale" data-go="m-formule">Formule</a></div>
   <section class="sec" id="m-fasi"><div class="sechead"><span class="secn">A</span><h2>Le fasi del check-up</h2></div>
   <table class="stack"><thead><tr><th>Fase</th><th>Cosa fare</th><th>Tempo</th></tr></thead><tbody>
-  <tr><td>1. Prima della call</td><td>Manda al cliente il link del questionario. Chiedi i documenti indicati nell'area 10. Importa il codice delle risposte, genera l'interpretazione AI e leggi i segnali d'allarme.</td><td>30 min</td></tr>
+  <tr><td>1. Prima della call</td><td>Manda al cliente il link del questionario. Chiedi i documenti indicati nell'area 10. Importa il codice delle risposte, genera l'analisi tecnica e leggi i segnali d'allarme.</td><td>30 min</td></tr>
   <tr><td>2. Apertura</td><td>Riprendi l'obiettivo in 12 mesi e il perché. Fai dire al cliente con le sue parole cosa lo blocca.</td><td>10 min</td></tr>
   <tr><td>3. I numeri</td><td>Verifica fatturato, utile, margine e costi fissi. Correggi le stime con i documenti. Ogni «non lo so» diventa un compito.</td><td>25 min</td></tr>
   <tr><td>4. Le aree critiche</td><td>Approfondisci solo le 2–3 aree con più segnali. Usa le domande di approfondimento e cerca la causa, non il sintomo.</td><td>30 min</td></tr>
   <tr><td>5. Le priorità</td><td>Concorda con il cliente i 3 problemi da affrontare per primi e le prime azioni.</td><td>15 min</td></tr>
   <tr><td>6. Chiusura</td><td>Fissa la data della prossima sessione e chi fa cosa entro quando.</td><td>10 min</td></tr>
-  <tr><td>7. Dopo la call</td><td>Aggiorna le risposte, scrivi le note, rigenera l'interpretazione con il contesto e manda il report entro 48 ore.</td><td>45 min</td></tr>
+  <tr><td>7. Dopo la call</td><td>Aggiorna le risposte, scrivi le note, rigenera l'analisi tecnica con il contesto e manda il report entro 48 ore.</td><td>45 min</td></tr>
   </tbody></table>
   <div class="alert"><strong>Regole d'oro.</strong> Prima i numeri, poi le opinioni. Una causa vale più di dieci sintomi. Non dare soluzioni prima di aver capito il problema. Ogni azione ha un responsabile, un numero per misurarla e una scadenza.</div></section>
   <section class="sec" id="m-aree"><div class="sechead"><span class="secn">B</span><h2>Le aree: cosa chiedere e cosa cercare</h2></div>
   ${S.map((s,i)=>`<details><summary>${i+1}. ${esc(s.t)}</summary><p class="muted">${esc(s.intro)}</p><h3 style="margin-top:12px">Domande di approfondimento</h3><ul>${s.approf.map(a=>`<li>${esc(a)}</li>`).join("")}</ul><h3>Segnali d'allarme</h3><ul>${s.allarmi.map(a=>`<li class="flag">${esc(a)}</li>`).join("")}</ul></details>`).join("")}</section>
   <section class="sec" id="m-report"><div class="sechead"><span class="secn">C</span><h2>Lo schema del report</h2></div>
-  <p>Ogni report ha sempre le stesse parti, nello stesso ordine. L'interpretazione AI le prepara; il coach le controlla, le corregge con quello che è emerso in call e aggiunge le sue note.</p>
+  <p>Ogni report ha sempre le stesse parti, nello stesso ordine. L'analisi tecnica le prepara; il coach le controlla, le corregge con quello che è emerso in call e aggiunge le sue note.</p>
   <table class="stack"><thead><tr><th>Parte</th><th>Cosa contiene</th></tr></thead><tbody>
   <tr><td>1. Sintesi</td><td>La situazione in 3–5 frasi e il problema di fondo.</td></tr>
   <tr><td>2. Obiettivo e distanza</td><td>Obiettivo dichiarato, situazione attuale, quanto manca in euro.</td></tr>
