@@ -386,6 +386,812 @@
    "type": "long_text"
   },
   {
+   "id": "A4ojCnokVrCr",
+   "title": "Secondo te, dove si perde l'utile?",
+   "ref": "p1_1",
+   "properties": {
+    "description": "Puoi scegliere più risposte.",
+    "randomize": false,
+    "allow_multiple_selection": true,
+    "allow_other_choice": false,
+    "none_of_the_above": false,
+    "vertical_alignment": true,
+    "choices": [
+     {
+      "id": "EflAYK1cOk8e",
+      "ref": "p1_1_1",
+      "label": "Prezzi troppo bassi"
+     },
+     {
+      "id": "BRs5IwAChS6x",
+      "ref": "p1_1_2",
+      "label": "Costi di acquisto o materie prime"
+     },
+     {
+      "id": "RMjqb8YgRSBA",
+      "ref": "p1_1_3",
+      "label": "Costo del personale"
+     },
+     {
+      "id": "AmImRWu1B4yr",
+      "ref": "p1_1_4",
+      "label": "Costi fissi (affitto, utenze, leasing)"
+     },
+     {
+      "id": "OrE78XhCe2Ee",
+      "ref": "p1_1_5",
+      "label": "Sconti e promozioni"
+     },
+     {
+      "id": "F55U0OAN4d7F",
+      "ref": "p1_1_6",
+      "label": "Sprechi, scarti o resi"
+     },
+     {
+      "id": "MuM8MnyimSCe",
+      "ref": "p1_1_7",
+      "label": "Prodotti o servizi che non rendono"
+     },
+     {
+      "id": "XdyaSS8QKcvM",
+      "ref": "p1_1_8",
+      "label": "Non lo so"
+     }
+    ]
+   },
+   "validations": {
+    "required": false
+   },
+   "type": "multiple_choice"
+  },
+  {
+   "id": "Sqf87TMOIs7V",
+   "title": "Qual è stato l'anno migliore come utile, e quanto avete fatto?",
+   "ref": "p1_2",
+   "properties": {
+    "description": "Anno e importo in euro, oppure «non lo so»."
+   },
+   "validations": {
+    "required": false
+   },
+   "type": "short_text"
+  },
+  {
+   "id": "3AmrKV5PbtPK",
+   "title": "Cosa c'era di diverso in quell'anno?",
+   "ref": "p1_3",
+   "properties": {},
+   "validations": {
+    "required": false
+   },
+   "type": "long_text"
+  },
+  {
+   "id": "CpSGHYlCfn69",
+   "title": "Sai quanto guadagni su ogni prodotto o servizio?",
+   "ref": "p1_4",
+   "properties": {
+    "randomize": false,
+    "allow_multiple_selection": false,
+    "allow_other_choice": false,
+    "none_of_the_above": false,
+    "vertical_alignment": true,
+    "choices": [
+     {
+      "id": "Nqi9L4qN3o0m",
+      "ref": "p1_4_1",
+      "label": "Sì, per ognuno"
+     },
+     {
+      "id": "Qq84meyKswi7",
+      "ref": "p1_4_2",
+      "label": "Solo per alcuni"
+     },
+     {
+      "id": "QhMlDmr2gJb5",
+      "ref": "p1_4_3",
+      "label": "No"
+     }
+    ]
+   },
+   "validations": {
+    "required": false
+   },
+   "type": "multiple_choice"
+  },
+  {
+   "id": "H6BneDcXx3nS",
+   "title": "Negli ultimi 12 mesi avete aumentato i prezzi?",
+   "ref": "p1_5",
+   "properties": {
+    "randomize": false,
+    "allow_multiple_selection": false,
+    "allow_other_choice": false,
+    "none_of_the_above": false,
+    "vertical_alignment": true,
+    "choices": [
+     {
+      "id": "hFJyS00LKeZl",
+      "ref": "p1_5_1",
+      "label": "Sì, più dell'aumento dei costi"
+     },
+     {
+      "id": "Ppvy9bl7RAb8",
+      "ref": "p1_5_2",
+      "label": "Sì, ma meno dell'aumento dei costi"
+     },
+     {
+      "id": "zM62XbPX8mS7",
+      "ref": "p1_5_3",
+      "label": "No"
+     }
+    ]
+   },
+   "validations": {
+    "required": false
+   },
+   "type": "multiple_choice"
+  },
+  {
+   "id": "Ok1nDOa0gLs6",
+   "title": "Secondo te, perché il fatturato è basso o è calato?",
+   "ref": "p2_1",
+   "properties": {
+    "description": "Puoi scegliere più risposte.",
+    "randomize": false,
+    "allow_multiple_selection": true,
+    "allow_other_choice": false,
+    "none_of_the_above": false,
+    "vertical_alignment": true,
+    "choices": [
+     {
+      "id": "RkNE5jTZaAfS",
+      "ref": "p2_1_1",
+      "label": "Pochi clienti nuovi"
+     },
+     {
+      "id": "CigdQlJWThde",
+      "ref": "p2_1_2",
+      "label": "I clienti comprano meno di prima"
+     },
+     {
+      "id": "fgE89MlJ4LWT",
+      "ref": "p2_1_3",
+      "label": "I clienti non tornano"
+     },
+     {
+      "id": "1w8KxPohVPaE",
+      "ref": "p2_1_4",
+      "label": "Prezzi più alti della concorrenza"
+     },
+     {
+      "id": "WMxwIZnqGJ1t",
+      "ref": "p2_1_5",
+      "label": "Concorrenza nuova o più forte"
+     },
+     {
+      "id": "X7RFh1JqrevE",
+      "ref": "p2_1_6",
+      "label": "Mercato in calo"
+     },
+     {
+      "id": "XEVkwjUb0epp",
+      "ref": "p2_1_7",
+      "label": "Siamo al massimo: non riusciamo a servire più clienti"
+     },
+     {
+      "id": "jy7qb1nYffHb",
+      "ref": "p2_1_8",
+      "label": "Non lo so"
+     }
+    ]
+   },
+   "validations": {
+    "required": false
+   },
+   "type": "multiple_choice"
+  },
+  {
+   "id": "OB0L9slXgUYg",
+   "title": "Quanti clienti avete avuto nell'ultimo anno, più o meno?",
+   "ref": "p2_2",
+   "properties": {},
+   "validations": {
+    "required": false
+   },
+   "type": "short_text"
+  },
+  {
+   "id": "wt579EnVAKbr",
+   "title": "Quanto spende in media un cliente ogni volta che compra?",
+   "ref": "p2_3",
+   "properties": {
+    "description": "In euro. Scrivi il numero, oppure «non lo so»."
+   },
+   "validations": {
+    "required": false
+   },
+   "type": "short_text"
+  },
+  {
+   "id": "6wK0N6sSvCEG",
+   "title": "Da dove arrivano oggi i clienti nuovi?",
+   "ref": "p2_4",
+   "properties": {
+    "description": "Puoi scegliere più risposte.",
+    "randomize": false,
+    "allow_multiple_selection": true,
+    "allow_other_choice": false,
+    "none_of_the_above": false,
+    "vertical_alignment": true,
+    "choices": [
+     {
+      "id": "6cpjMGXYJmTK",
+      "ref": "p2_4_1",
+      "label": "Passaparola"
+     },
+     {
+      "id": "3mmfat2eAphQ",
+      "ref": "p2_4_2",
+      "label": "Pubblicità online"
+     },
+     {
+      "id": "CyU274wn49Vd",
+      "ref": "p2_4_3",
+      "label": "Social"
+     },
+     {
+      "id": "PixeixXzpM4s",
+      "ref": "p2_4_4",
+      "label": "Sito o Google"
+     },
+     {
+      "id": "3HJGP9HOUpby",
+      "ref": "p2_4_5",
+      "label": "Venditori o agenti"
+     },
+     {
+      "id": "f79DDf2DLSoe",
+      "ref": "p2_4_6",
+      "label": "Posizione o passaggio"
+     },
+     {
+      "id": "TqL6KAghqcVQ",
+      "ref": "p2_4_7",
+      "label": "Rivenditori o partner"
+     },
+     {
+      "id": "BfBQx1ZGk1K0",
+      "ref": "p2_4_8",
+      "label": "Altro"
+     }
+    ]
+   },
+   "validations": {
+    "required": false
+   },
+   "type": "multiple_choice"
+  },
+  {
+   "id": "3BCwfriLyslY",
+   "title": "Quanto spendete in un anno in marketing e pubblicità?",
+   "ref": "p2_5",
+   "properties": {
+    "description": "In euro. Scrivi il numero, oppure «non lo so»."
+   },
+   "validations": {
+    "required": false
+   },
+   "type": "short_text"
+  },
+  {
+   "id": "w48ZwlG90W64",
+   "title": "Quali costi pesano di più?",
+   "ref": "p3_1",
+   "properties": {
+    "description": "Puoi scegliere più risposte.",
+    "randomize": false,
+    "allow_multiple_selection": true,
+    "allow_other_choice": false,
+    "none_of_the_above": false,
+    "vertical_alignment": true,
+    "choices": [
+     {
+      "id": "8CkB0GExjtT6",
+      "ref": "p3_1_1",
+      "label": "Acquisti di merce o materie prime"
+     },
+     {
+      "id": "Wt0AIwf9mgGi",
+      "ref": "p3_1_2",
+      "label": "Personale"
+     },
+     {
+      "id": "6EdX28Xf3PGj",
+      "ref": "p3_1_3",
+      "label": "Affitto e spese della sede"
+     },
+     {
+      "id": "b72KV5leKLiU",
+      "ref": "p3_1_4",
+      "label": "Energia e utenze"
+     },
+     {
+      "id": "A3Rq4zYka3Se",
+      "ref": "p3_1_5",
+      "label": "Fornitori e lavorazioni esterne"
+     },
+     {
+      "id": "Zj407msZQCOo",
+      "ref": "p3_1_6",
+      "label": "Consulenti e servizi"
+     },
+     {
+      "id": "iuLQkcY2CVgS",
+      "ref": "p3_1_7",
+      "label": "Interessi e rate"
+     },
+     {
+      "id": "73uaHAGC5MKN",
+      "ref": "p3_1_8",
+      "label": "Altro"
+     }
+    ]
+   },
+   "validations": {
+    "required": false
+   },
+   "type": "multiple_choice"
+  },
+  {
+   "id": "XxE5JeqAsMKs",
+   "title": "Quali costi sono aumentati di più negli ultimi 2 anni, e di quanto?",
+   "ref": "p3_2",
+   "properties": {},
+   "validations": {
+    "required": false
+   },
+   "type": "long_text"
+  },
+  {
+   "id": "HC3yAeJdSqic",
+   "title": "Quando avete rinegoziato l'ultima volta con i fornitori principali?",
+   "ref": "p3_3",
+   "properties": {
+    "randomize": false,
+    "allow_multiple_selection": false,
+    "allow_other_choice": false,
+    "none_of_the_above": false,
+    "vertical_alignment": true,
+    "choices": [
+     {
+      "id": "KfVqiQkNYPwH",
+      "ref": "p3_3_1",
+      "label": "Negli ultimi 12 mesi"
+     },
+     {
+      "id": "mQtyEytEDQXn",
+      "ref": "p3_3_2",
+      "label": "1–2 anni fa"
+     },
+     {
+      "id": "9rMSoNsoQTzs",
+      "ref": "p3_3_3",
+      "label": "Più di 2 anni fa"
+     },
+     {
+      "id": "52n5eUALnSR6",
+      "ref": "p3_3_4",
+      "label": "Mai"
+     }
+    ]
+   },
+   "validations": {
+    "required": false
+   },
+   "type": "multiple_choice"
+  },
+  {
+   "id": "tUZsVAP4vnmN",
+   "title": "Sapete quali costi cambiano con le vendite e quali restano fissi?",
+   "ref": "p3_4",
+   "properties": {
+    "randomize": false,
+    "allow_multiple_selection": false,
+    "allow_other_choice": false,
+    "none_of_the_above": false,
+    "vertical_alignment": true,
+    "choices": [
+     {
+      "id": "3DlQfjB8zjmI",
+      "ref": "p3_4_1",
+      "label": "Sì, con precisione"
+     },
+     {
+      "id": "fTjdQHs2O27l",
+      "ref": "p3_4_2",
+      "label": "Più o meno"
+     },
+     {
+      "id": "DN44ORfAoBvx",
+      "ref": "p3_4_3",
+      "label": "No"
+     }
+    ]
+   },
+   "validations": {
+    "required": false
+   },
+   "type": "multiple_choice"
+  },
+  {
+   "id": "hcBJfyLsLx4h",
+   "title": "Ci sono costi che secondo te si potrebbero tagliare subito? Quali?",
+   "ref": "p3_5",
+   "properties": {},
+   "validations": {
+    "required": false
+   },
+   "type": "long_text"
+  },
+  {
+   "id": "UPHEAGFjsiNO",
+   "title": "Quali ruoli state cercando, e quante persone?",
+   "ref": "p4_1",
+   "properties": {},
+   "validations": {
+    "required": false
+   },
+   "type": "short_text"
+  },
+  {
+   "id": "ru8ZIMI0yVnP",
+   "title": "Da quanto tempo cercate?",
+   "ref": "p4_2",
+   "properties": {
+    "randomize": false,
+    "allow_multiple_selection": false,
+    "allow_other_choice": false,
+    "none_of_the_above": false,
+    "vertical_alignment": true,
+    "choices": [
+     {
+      "id": "aHtQpntxGUoH",
+      "ref": "p4_2_1",
+      "label": "Meno di 1 mese"
+     },
+     {
+      "id": "hvt6i9kGcVX8",
+      "ref": "p4_2_2",
+      "label": "1–3 mesi"
+     },
+     {
+      "id": "EYgyT0kGohKg",
+      "ref": "p4_2_3",
+      "label": "3–6 mesi"
+     },
+     {
+      "id": "4LWxkjcxyAx7",
+      "ref": "p4_2_4",
+      "label": "Più di 6 mesi"
+     }
+    ]
+   },
+   "validations": {
+    "required": false
+   },
+   "type": "multiple_choice"
+  },
+  {
+   "id": "K5zVyu6m3M6O",
+   "title": "Come cercate?",
+   "ref": "p4_3",
+   "properties": {
+    "description": "Puoi scegliere più risposte.",
+    "randomize": false,
+    "allow_multiple_selection": true,
+    "allow_other_choice": false,
+    "none_of_the_above": false,
+    "vertical_alignment": true,
+    "choices": [
+     {
+      "id": "kicJJchigDgE",
+      "ref": "p4_3_1",
+      "label": "Passaparola"
+     },
+     {
+      "id": "aCO7ZmV2NBa6",
+      "ref": "p4_3_2",
+      "label": "Annunci online"
+     },
+     {
+      "id": "is6wQGRIqmCP",
+      "ref": "p4_3_3",
+      "label": "Agenzie per il lavoro"
+     },
+     {
+      "id": "Qpw9XK7RH9e6",
+      "ref": "p4_3_4",
+      "label": "Social"
+     },
+     {
+      "id": "Ac6CP5ARPmwH",
+      "ref": "p4_3_5",
+      "label": "Scuole o università"
+     },
+     {
+      "id": "99YPPejLRe1T",
+      "ref": "p4_3_6",
+      "label": "Altro"
+     }
+    ]
+   },
+   "validations": {
+    "required": false
+   },
+   "type": "multiple_choice"
+  },
+  {
+   "id": "pRtTbcetbu3W",
+   "title": "Quanto costa all'azienda in un anno una persona in quel ruolo (lordo più contributi)?",
+   "ref": "p4_4",
+   "properties": {
+    "description": "In euro. Scrivi il numero, oppure «non lo so»."
+   },
+   "validations": {
+    "required": false
+   },
+   "type": "short_text"
+  },
+  {
+   "id": "04Y1JoTeWngO",
+   "title": "Cosa succede mentre manca questa persona? Quanto fatturato perdete o rifiutate?",
+   "ref": "p4_5",
+   "properties": {},
+   "validations": {
+    "required": false
+   },
+   "type": "long_text"
+  },
+  {
+   "id": "euSls4QvYO1n",
+   "title": "Qual è il problema principale con le persone?",
+   "ref": "p5_1",
+   "properties": {
+    "description": "Puoi scegliere più risposte.",
+    "randomize": false,
+    "allow_multiple_selection": true,
+    "allow_other_choice": false,
+    "none_of_the_above": false,
+    "vertical_alignment": true,
+    "choices": [
+     {
+      "id": "fYV0cAr0NMTv",
+      "ref": "p5_1_1",
+      "label": "Poca produttività"
+     },
+     {
+      "id": "kg01gP1AznUn",
+      "ref": "p5_1_2",
+      "label": "Errori e lavoro da rifare"
+     },
+     {
+      "id": "0XS7prjJDmR7",
+      "ref": "p5_1_3",
+      "label": "Assenze"
+     },
+     {
+      "id": "zWFiBuxpHYKN",
+      "ref": "p5_1_4",
+      "label": "Persone che se ne vanno"
+     },
+     {
+      "id": "eG2CT0GSbUyA",
+      "ref": "p5_1_5",
+      "label": "Poca responsabilità"
+     },
+     {
+      "id": "bhhnlRzA8ASf",
+      "ref": "p5_1_6",
+      "label": "Conflitti"
+     },
+     {
+      "id": "zpcN0j7lHR35",
+      "ref": "p5_1_7",
+      "label": "Tutto passa dal titolare"
+     },
+     {
+      "id": "nifDLhr0KTgf",
+      "ref": "p5_1_8",
+      "label": "Altro"
+     }
+    ]
+   },
+   "validations": {
+    "required": false
+   },
+   "type": "multiple_choice"
+  },
+  {
+   "id": "algxTh11Uok2",
+   "title": "Quante persone sono uscite negli ultimi 12 mesi?",
+   "ref": "p5_2",
+   "properties": {},
+   "validations": {
+    "required": false
+   },
+   "type": "short_text"
+  },
+  {
+   "id": "0PuBylZhxEO3",
+   "title": "Ognuno ha compiti e obiettivi scritti e misurabili?",
+   "ref": "p5_3",
+   "properties": {
+    "randomize": false,
+    "allow_multiple_selection": false,
+    "allow_other_choice": false,
+    "none_of_the_above": false,
+    "vertical_alignment": true,
+    "choices": [
+     {
+      "id": "OWGTI1yZeIBv",
+      "ref": "p5_3_1",
+      "label": "Sì, per tutti"
+     },
+     {
+      "id": "HwrmqjFC0bqX",
+      "ref": "p5_3_2",
+      "label": "Solo per alcuni"
+     },
+     {
+      "id": "ohZVdA0GJnxu",
+      "ref": "p5_3_3",
+      "label": "No"
+     }
+    ]
+   },
+   "validations": {
+    "required": false
+   },
+   "type": "multiple_choice"
+  },
+  {
+   "id": "UmkTZ2UYtWAv",
+   "title": "Avete premi o incentivi legati ai risultati?",
+   "ref": "p5_4",
+   "properties": {
+    "randomize": false,
+    "allow_multiple_selection": false,
+    "allow_other_choice": false,
+    "none_of_the_above": false,
+    "vertical_alignment": true,
+    "choices": [
+     {
+      "id": "cxIhv3Gar93z",
+      "ref": "p5_4_1",
+      "label": "Sì"
+     },
+     {
+      "id": "lmhIz6AVfi6a",
+      "ref": "p5_4_2",
+      "label": "No"
+     }
+    ]
+   },
+   "validations": {
+    "required": false
+   },
+   "type": "multiple_choice"
+  },
+  {
+   "id": "DKuAi77w6bqO",
+   "title": "Quanto vi costa questo problema in un anno, secondo te? (straordinari, errori, persone da sostituire, clienti persi)",
+   "ref": "p5_5",
+   "properties": {},
+   "validations": {
+    "required": false
+   },
+   "type": "long_text"
+  },
+  {
+   "id": "7bMf5QdfNlyR",
+   "title": "Quante ore lavori in una settimana normale?",
+   "ref": "p6_1",
+   "properties": {},
+   "validations": {
+    "required": false
+   },
+   "type": "short_text"
+  },
+  {
+   "id": "x84BpEHdHpJ6",
+   "title": "Quali attività fai tu che potrebbe fare qualcun altro?",
+   "ref": "p6_2",
+   "properties": {},
+   "validations": {
+    "required": false
+   },
+   "type": "long_text"
+  },
+  {
+   "id": "3wEzpIEk5idE",
+   "title": "Se manchi per due settimane, l'azienda va avanti?",
+   "ref": "p6_3",
+   "properties": {
+    "randomize": false,
+    "allow_multiple_selection": false,
+    "allow_other_choice": false,
+    "none_of_the_above": false,
+    "vertical_alignment": true,
+    "choices": [
+     {
+      "id": "VYUCzrK8am2w",
+      "ref": "p6_3_1",
+      "label": "Sì, senza problemi"
+     },
+     {
+      "id": "JbI4GOpnxeh2",
+      "ref": "p6_3_2",
+      "label": "Con qualche difficoltà"
+     },
+     {
+      "id": "M5GeswN3mlLF",
+      "ref": "p6_3_3",
+      "label": "No, si ferma"
+     }
+    ]
+   },
+   "validations": {
+    "required": false
+   },
+   "type": "multiple_choice"
+  },
+  {
+   "id": "enS4QKoESEtn",
+   "title": "C'è qualcuno che può prendere decisioni al posto tuo?",
+   "ref": "p6_4",
+   "properties": {
+    "randomize": false,
+    "allow_multiple_selection": false,
+    "allow_other_choice": false,
+    "none_of_the_above": false,
+    "vertical_alignment": true,
+    "choices": [
+     {
+      "id": "uUILJfLkvAPG",
+      "ref": "p6_4_1",
+      "label": "Sì"
+     },
+     {
+      "id": "XTl42ZdIyNpJ",
+      "ref": "p6_4_2",
+      "label": "In parte"
+     },
+     {
+      "id": "Ontw4RCjG0VE",
+      "ref": "p6_4_3",
+      "label": "No"
+     }
+    ]
+   },
+   "validations": {
+    "required": false
+   },
+   "type": "multiple_choice"
+  },
+  {
+   "id": "ruczKEIxjajI",
+   "title": "Quanto costerebbe in un anno una persona che faccia parte del tuo lavoro?",
+   "ref": "p6_5",
+   "properties": {
+    "description": "In euro. Scrivi il numero, oppure «non lo so»."
+   },
+   "validations": {
+    "required": false
+   },
+   "type": "short_text"
+  },
+  {
    "id": "rPgVWAwCzrfO",
    "title": "2. Obiettivi",
    "ref": "c_s2",
@@ -9649,7 +10455,253 @@
      "details": {
       "to": {
        "type": "field",
-       "value": "c_s2"
+       "value": "p1_1"
+      }
+     },
+     "condition": {
+      "op": "and",
+      "vars": [
+       {
+        "op": "is",
+        "vars": [
+         {
+          "type": "field",
+          "value": "provato"
+         },
+         {
+          "type": "choice",
+          "value": "provato_2"
+         }
+        ]
+       },
+       {
+        "op": "is",
+        "vars": [
+         {
+          "type": "field",
+          "value": "problema"
+         },
+         {
+          "type": "choice",
+          "value": "problema_1"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "action": "jump",
+     "details": {
+      "to": {
+       "type": "field",
+       "value": "p2_1"
+      }
+     },
+     "condition": {
+      "op": "and",
+      "vars": [
+       {
+        "op": "is",
+        "vars": [
+         {
+          "type": "field",
+          "value": "provato"
+         },
+         {
+          "type": "choice",
+          "value": "provato_2"
+         }
+        ]
+       },
+       {
+        "op": "is",
+        "vars": [
+         {
+          "type": "field",
+          "value": "problema"
+         },
+         {
+          "type": "choice",
+          "value": "problema_2"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "action": "jump",
+     "details": {
+      "to": {
+       "type": "field",
+       "value": "p3_1"
+      }
+     },
+     "condition": {
+      "op": "and",
+      "vars": [
+       {
+        "op": "is",
+        "vars": [
+         {
+          "type": "field",
+          "value": "provato"
+         },
+         {
+          "type": "choice",
+          "value": "provato_2"
+         }
+        ]
+       },
+       {
+        "op": "is",
+        "vars": [
+         {
+          "type": "field",
+          "value": "problema"
+         },
+         {
+          "type": "choice",
+          "value": "problema_3"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "action": "jump",
+     "details": {
+      "to": {
+       "type": "field",
+       "value": "p4_1"
+      }
+     },
+     "condition": {
+      "op": "and",
+      "vars": [
+       {
+        "op": "is",
+        "vars": [
+         {
+          "type": "field",
+          "value": "provato"
+         },
+         {
+          "type": "choice",
+          "value": "provato_2"
+         }
+        ]
+       },
+       {
+        "op": "is",
+        "vars": [
+         {
+          "type": "field",
+          "value": "problema"
+         },
+         {
+          "type": "choice",
+          "value": "problema_4"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "action": "jump",
+     "details": {
+      "to": {
+       "type": "field",
+       "value": "p5_1"
+      }
+     },
+     "condition": {
+      "op": "and",
+      "vars": [
+       {
+        "op": "is",
+        "vars": [
+         {
+          "type": "field",
+          "value": "provato"
+         },
+         {
+          "type": "choice",
+          "value": "provato_2"
+         }
+        ]
+       },
+       {
+        "op": "is",
+        "vars": [
+         {
+          "type": "field",
+          "value": "problema"
+         },
+         {
+          "type": "choice",
+          "value": "problema_5"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "action": "jump",
+     "details": {
+      "to": {
+       "type": "field",
+       "value": "p6_1"
+      }
+     },
+     "condition": {
+      "op": "and",
+      "vars": [
+       {
+        "op": "is",
+        "vars": [
+         {
+          "type": "field",
+          "value": "provato"
+         },
+         {
+          "type": "choice",
+          "value": "provato_2"
+         }
+        ]
+       },
+       {
+        "op": "is",
+        "vars": [
+         {
+          "type": "field",
+          "value": "problema"
+         },
+         {
+          "type": "choice",
+          "value": "problema_6"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "field",
+   "ref": "provatoCome",
+   "actions": [
+    {
+     "action": "jump",
+     "details": {
+      "to": {
+       "type": "field",
+       "value": "p1_1"
       }
      },
      "condition": {
@@ -9657,20 +10709,257 @@
       "vars": [
        {
         "type": "field",
-        "value": "provato"
+        "value": "problema"
        },
        {
         "type": "choice",
-        "value": "provato_2"
+        "value": "problema_1"
        }
       ]
+     }
+    },
+    {
+     "action": "jump",
+     "details": {
+      "to": {
+       "type": "field",
+       "value": "p2_1"
+      }
+     },
+     "condition": {
+      "op": "is",
+      "vars": [
+       {
+        "type": "field",
+        "value": "problema"
+       },
+       {
+        "type": "choice",
+        "value": "problema_2"
+       }
+      ]
+     }
+    },
+    {
+     "action": "jump",
+     "details": {
+      "to": {
+       "type": "field",
+       "value": "p3_1"
+      }
+     },
+     "condition": {
+      "op": "is",
+      "vars": [
+       {
+        "type": "field",
+        "value": "problema"
+       },
+       {
+        "type": "choice",
+        "value": "problema_3"
+       }
+      ]
+     }
+    },
+    {
+     "action": "jump",
+     "details": {
+      "to": {
+       "type": "field",
+       "value": "p4_1"
+      }
+     },
+     "condition": {
+      "op": "is",
+      "vars": [
+       {
+        "type": "field",
+        "value": "problema"
+       },
+       {
+        "type": "choice",
+        "value": "problema_4"
+       }
+      ]
+     }
+    },
+    {
+     "action": "jump",
+     "details": {
+      "to": {
+       "type": "field",
+       "value": "p5_1"
+      }
+     },
+     "condition": {
+      "op": "is",
+      "vars": [
+       {
+        "type": "field",
+        "value": "problema"
+       },
+       {
+        "type": "choice",
+        "value": "problema_5"
+       }
+      ]
+     }
+    },
+    {
+     "action": "jump",
+     "details": {
+      "to": {
+       "type": "field",
+       "value": "p6_1"
+      }
+     },
+     "condition": {
+      "op": "is",
+      "vars": [
+       {
+        "type": "field",
+        "value": "problema"
+       },
+       {
+        "type": "choice",
+        "value": "problema_6"
+       }
+      ]
+     }
+    },
+    {
+     "action": "jump",
+     "details": {
+      "to": {
+       "type": "field",
+       "value": "c_s2"
+      }
+     },
+     "condition": {
+      "op": "always",
+      "vars": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "field",
+   "ref": "p1_5",
+   "actions": [
+    {
+     "action": "jump",
+     "details": {
+      "to": {
+       "type": "field",
+       "value": "c_s2"
+      }
+     },
+     "condition": {
+      "op": "always",
+      "vars": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "field",
+   "ref": "p2_5",
+   "actions": [
+    {
+     "action": "jump",
+     "details": {
+      "to": {
+       "type": "field",
+       "value": "c_s2"
+      }
+     },
+     "condition": {
+      "op": "always",
+      "vars": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "field",
+   "ref": "p3_5",
+   "actions": [
+    {
+     "action": "jump",
+     "details": {
+      "to": {
+       "type": "field",
+       "value": "c_s2"
+      }
+     },
+     "condition": {
+      "op": "always",
+      "vars": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "field",
+   "ref": "p4_5",
+   "actions": [
+    {
+     "action": "jump",
+     "details": {
+      "to": {
+       "type": "field",
+       "value": "c_s2"
+      }
+     },
+     "condition": {
+      "op": "always",
+      "vars": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "field",
+   "ref": "p5_5",
+   "actions": [
+    {
+     "action": "jump",
+     "details": {
+      "to": {
+       "type": "field",
+       "value": "c_s2"
+      }
+     },
+     "condition": {
+      "op": "always",
+      "vars": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "field",
+   "ref": "p6_5",
+   "actions": [
+    {
+     "action": "jump",
+     "details": {
+      "to": {
+       "type": "field",
+       "value": "c_s2"
+      }
+     },
+     "condition": {
+      "op": "always",
+      "vars": []
      }
     }
    ]
   }
  ],
  "created_at": "2026-12-10T17:18:55+00:00",
- "last_updated_at": "2026-12-10T19:17:31+00:00",
+ "last_updated_at": "2026-12-10T19:21:11+00:00",
  "published_at": "2026-12-10T17:18:55+00:00",
  "_links": {
   "display": "https://vuz0i8ym5ue.typeform.com/to/oVz9RL4v",

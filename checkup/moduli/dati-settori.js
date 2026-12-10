@@ -237,10 +237,50 @@ const SETTORI=[
   T("Su 100 ore pagate, quante sono produttive o fatturate?",{h:NUM})]))]}
 ];
 
+// Domande in più in base al problema principale (dopo la sezione 1)
+const PROBLEMI=[
+ {scelta:"Scarsità di utile",q:[
+  C("Secondo te, dove si perde l'utile?",["Prezzi troppo bassi","Costi di acquisto o materie prime","Costo del personale","Costi fissi (affitto, utenze, leasing)","Sconti e promozioni","Sprechi, scarti o resi","Prodotti o servizi che non rendono","Non lo so"],{h:"Puoi scegliere più risposte."}),
+  T("Qual è stato l'anno migliore come utile, e quanto avete fatto?",{h:"Anno e importo in euro, oppure «non lo so»."}),
+  A("Cosa c'era di diverso in quell'anno?"),
+  M("Sai quanto guadagni su ogni prodotto o servizio?",["Sì, per ognuno","Solo per alcuni","No"]),
+  M("Negli ultimi 12 mesi avete aumentato i prezzi?",["Sì, più dell'aumento dei costi","Sì, ma meno dell'aumento dei costi","No"])]},
+ {scelta:"Fatturato basso",q:[
+  C("Secondo te, perché il fatturato è basso o è calato?",["Pochi clienti nuovi","I clienti comprano meno di prima","I clienti non tornano","Prezzi più alti della concorrenza","Concorrenza nuova o più forte","Mercato in calo","Siamo al massimo: non riusciamo a servire più clienti","Non lo so"],{h:"Puoi scegliere più risposte."}),
+  T("Quanti clienti avete avuto nell'ultimo anno, più o meno?"),
+  T("Quanto spende in media un cliente ogni volta che compra?",{h:EUR}),
+  C("Da dove arrivano oggi i clienti nuovi?",["Passaparola","Pubblicità online","Social","Sito o Google","Venditori o agenti","Posizione o passaggio","Rivenditori o partner","Altro"],{h:"Puoi scegliere più risposte."}),
+  T("Quanto spendete in un anno in marketing e pubblicità?",{h:EUR})]},
+ {scelta:"Costi troppo alti",q:[
+  C("Quali costi pesano di più?",["Acquisti di merce o materie prime","Personale","Affitto e spese della sede","Energia e utenze","Fornitori e lavorazioni esterne","Consulenti e servizi","Interessi e rate","Altro"],{h:"Puoi scegliere più risposte."}),
+  A("Quali costi sono aumentati di più negli ultimi 2 anni, e di quanto?"),
+  M("Quando avete rinegoziato l'ultima volta con i fornitori principali?",["Negli ultimi 12 mesi","1–2 anni fa","Più di 2 anni fa","Mai"]),
+  M("Sapete quali costi cambiano con le vendite e quali restano fissi?",["Sì, con precisione","Più o meno","No"]),
+  A("Ci sono costi che secondo te si potrebbero tagliare subito? Quali?")]},
+ {scelta:"Ricerca del personale",q:[
+  T("Quali ruoli state cercando, e quante persone?"),
+  M("Da quanto tempo cercate?",["Meno di 1 mese","1–3 mesi","3–6 mesi","Più di 6 mesi"]),
+  C("Come cercate?",["Passaparola","Annunci online","Agenzie per il lavoro","Social","Scuole o università","Altro"],{h:"Puoi scegliere più risposte."}),
+  T("Quanto costa all'azienda in un anno una persona in quel ruolo (lordo più contributi)?",{h:EUR}),
+  A("Cosa succede mentre manca questa persona? Quanto fatturato perdete o rifiutate?")]},
+ {scelta:"Gestione del personale",q:[
+  C("Qual è il problema principale con le persone?",["Poca produttività","Errori e lavoro da rifare","Assenze","Persone che se ne vanno","Poca responsabilità","Conflitti","Tutto passa dal titolare","Altro"],{h:"Puoi scegliere più risposte."}),
+  T("Quante persone sono uscite negli ultimi 12 mesi?"),
+  M("Ognuno ha compiti e obiettivi scritti e misurabili?",["Sì, per tutti","Solo per alcuni","No"]),
+  M("Avete premi o incentivi legati ai risultati?",["Sì","No"]),
+  A("Quanto vi costa questo problema in un anno, secondo te? (straordinari, errori, persone da sostituire, clienti persi)")]},
+ {scelta:"Mancanza di tempo libero della proprietà",q:[
+  T("Quante ore lavori in una settimana normale?"),
+  A("Quali attività fai tu che potrebbe fare qualcun altro?"),
+  M("Se manchi per due settimane, l'azienda va avanti?",["Sì, senza problemi","Con qualche difficoltà","No, si ferma"]),
+  M("C'è qualcuno che può prendere decisioni al posto tuo?",["Sì","In parte","No"]),
+  T("Quanto costerebbe in un anno una persona che faccia parte del tuo lavoro?",{h:EUR})]}];
+
 module.exports={
 titolo:"Check-up aziendale",
 descrizione:"Un check-up dell'azienda per migliorare processi e risultati.",
 settori:SETTORI,
+problemi:PROBLEMI,
 inizio:[
  S("L'azienda","Partiamo dalle basi.",[
   T("Nome dell'azienda",{r:1}),T("Il tuo nome e il tuo ruolo",{r:1}),T("Email o telefono per ricontattarti",{r:1}),
@@ -249,7 +289,7 @@ inizio:[
   M("Qual è il problema principale che vuoi risolvere?",["Scarsità di utile","Fatturato basso","Costi troppo alti","Ricerca del personale","Gestione del personale","Mancanza di tempo libero della proprietà","Nessuno nello specifico"],{r:1,id:"problema",salta:["Nessuno nello specifico"]}),
   A("Note sul problema (facoltativo)",{id:"problemaNote"}),
   M("Quando è emerso il problema?",["Da 0 a 1 mese","Da 1 a 3 mesi","Da 3 a 6 mesi","Circa 1 anno","Più di 1 anno","Da sempre"],{id:"quando"}),
-  M("Hai già provato a risolverlo?",["Sì","No"],{id:"provato",salta:["No"]}),
+  M("Hai già provato a risolverlo?",["Sì","No"],{id:"provato"}),
   A("Come hai provato a risolverlo e con quali risultati?",{id:"provatoCome"})]),
  S("Obiettivi","Dove vuoi arrivare nei prossimi 12 mesi.",[
   T("Quanto utile vuoi fare tra 12 mesi, prima delle tasse?",{h:EUR}),T("Quanto fatturato vuoi fare tra 12 mesi?",{h:EUR}),T("Quanto vuoi prendere tu dall'azienda in un anno?",{h:EUR})]),
