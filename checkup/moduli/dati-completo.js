@@ -1,0 +1,132 @@
+// Check-up aziendale completo (Typeform). Le sezioni con "solo" compaiono solo per quel problema principale.
+const NUM="Scrivi il numero, oppure «non lo so».";
+const EUR="In euro. Scrivi il numero, oppure «non lo so».";
+const DOC="Se sì, mandalo al tuo coach per email o WhatsApp dopo aver inviato il questionario.";
+const T=(t,o={})=>({k:"testo",t,...o}),A=(t,o={})=>({k:"para",t,...o}),M=(t,c,o={})=>({k:"scelta",t,c,...o}),C=(t,c,o={})=>({k:"multi",t,c,...o}),SC=(t,a,b,o={})=>({k:"scala",t,a,b,...o});
+const SINO=["Sì","No"];
+const PROBLEMI=["Scarsità di utile","Fatturato basso","Costi troppo alti","Ricerca del personale","Gestione del personale","Mancanza di tempo libero della proprietà","Nessuno nello specifico"];
+module.exports={
+titolo:"Check-up aziendale",
+descrizione:"Questo questionario serve a fotografare la tua azienda e capire cosa frena i risultati. Ci vogliono circa 40 minuti. Usa i dati dell'ultimo bilancio o una stima: se non conosci un numero scrivi «non lo so», è un'informazione utile anche quella. Le risposte sono riservate e le legge solo il tuo coach.",
+problemi:PROBLEMI,
+sezioni:[
+{t:"L'azienda",d:"Partiamo dalle basi: chi siete, cosa fate e cosa vuoi risolvere.",q:[
+ T("Nome dell'azienda",{r:1}),T("Il tuo nome e il tuo ruolo",{r:1}),T("Email o telefono per ricontattarti",{r:1}),
+ T("Chi prende le decisioni in azienda?",{h:"Tu oppure un'altra persona: in quel caso scrivi nome e ruolo."}),
+ A("Settore e cosa vendete, in una frase"),T("Da quanti anni è attiva l'azienda?"),T("Quanti dipendenti avete?"),T("Quanti titolari o soci lavorano in azienda?"),
+ M("I vostri clienti sono…",["Aziende (B2B)","Privati (B2C)","Entrambi","Pubblica amministrazione"]),
+ C("Dove vendete?",["Nella mia città","Nella mia regione","In tutta Italia","Anche all'estero","Online"]),
+ M("Qual è il problema principale che vuoi risolvere?",PROBLEMI,{r:1,id:"problema"}),
+ A("Note sul problema (facoltativo)"),
+ M("Quando è emerso il problema?",["Da 0 a 1 mese","Da 1 a 3 mesi","Da 3 a 6 mesi","Circa 1 anno","Più di 1 anno","Da sempre"]),
+ M("Hai già provato a risolverlo?",SINO),A("Se sì: come, e con quali risultati?")]},
+{t:"Obiettivi",d:"Dove vuoi arrivare e cosa ti ha fermato finora.",q:[
+ T("Quanto utile vuoi fare tra 12 mesi, prima delle tasse?",{h:EUR}),T("Quanto fatturato vuoi fare tra 12 mesi?",{h:EUR}),
+ A("Perché per te è importante raggiungerlo?"),A("Cosa hai già provato per aumentare gli utili? Con quali risultati?"),
+ A("Cosa ti ha impedito finora di mettere in pratica quello che sai o che hai imparato?"),
+ M("Se quest'anno potessi risolvere una sola cosa, quale sceglieresti?",["Avere più clienti","Avere margini più alti","Ridurre i costi","Avere più tempo per me","Una squadra che va avanti senza di me","Avere più liquidità"])]},
+{t:"I numeri degli ultimi anni",d:"Usa il bilancio o il conto economico. Scrivi le perdite con il segno meno (per esempio -50.000).",q:[
+ T("Fatturato dell'ultimo anno chiuso",{h:EUR}),T("Fatturato dell'anno precedente",{h:EUR}),T("Fatturato di due anni fa",{h:EUR}),
+ T("Risultato prima delle tasse dell'ultimo anno (utile o perdita)",{h:EUR}),T("Risultato prima delle tasse dell'anno precedente",{h:EUR}),T("Risultato prima delle tasse di due anni fa",{h:EUR}),
+ T("Fatturato previsto per quest'anno",{h:EUR}),T("Risultato previsto per quest'anno",{h:EUR}),
+ T("Quanto prende il titolare in un anno (compenso più prelievi)?",{h:EUR}),
+ T("Quanto pagate di interessi e commissioni bancarie in un anno?",{h:EUR}),
+ T("Debiti finanziari totali (mutui, finanziamenti, fidi utilizzati)",{h:EUR}),T("Liquidità disponibile oggi",{h:EUR}),
+ T("Crediti da incassare dai clienti oggi",{h:EUR}),T("Di questi, quanti sono già scaduti?",{h:EUR}),
+ T("In media dopo quanti giorni incassate una vendita?",{h:NUM}),T("In media dopo quanti giorni pagate i fornitori?",{h:NUM}),
+ T("Valore del magazzino (se lo avete)",{h:EUR}),
+ M("Avete il bilancio o il conto economico degli ultimi due anni?",SINO,{h:"Serve il documento più vicino possibile alla realtà. "+DOC})]},
+{t:"I margini",d:"Quanto resta su ogni vendita.",q:[
+ T("Margine lordo medio su quello che vendete (%)",{h:"Prezzo di vendita meno i costi diretti (materiali, merce, lavorazioni esterne, manodopera diretta), diviso il prezzo. "+NUM}),
+ M("Sai quanto guadagni o perdi su ogni prodotto o servizio?",["Sì, per tutti","Solo per alcuni","No"]),
+ A("Quali sono i 3–5 prodotti o servizi principali e quanto pesano sul fatturato, più o meno?"),
+ A("Su quale prodotto o servizio guadagni di più? E su quale di meno?"),
+ A("Ci sono prodotti o servizi su cui pensi di perdere soldi? Quali?"),
+ M("Sai quanto guadagni su ogni cliente importante?",["Sì","Solo per alcuni","No"]),
+ A("Ci sono clienti su cui pensi di perdere soldi? Perché?"),
+ M("Negli ultimi 2 anni il costo di materiali e merce rispetto al fatturato è…",["Aumentato molto","Aumentato poco","Rimasto uguale","Diminuito","Non lo so"])]},
+{t:"Offerta e prezzi",d:"Cosa vendete, a quanto e perché i clienti scelgono voi.",q:[
+ M("Quando avete aumentato i prezzi l'ultima volta?",["Negli ultimi 12 mesi","1–2 anni fa","Più di 2 anni fa","Mai"]),
+ M("Come decidete i prezzi?",["Costi più un ricarico","Guardiamo la concorrenza","In base al valore per il cliente","A sensazione"]),
+ M("Prima di fare un preventivo calcolate i costi?",["Sempre, con un calcolo preciso","A occhio","No"]),
+ SC("Quanto spesso fate sconti per chiudere una vendita?","Mai","Quasi sempre"),
+ T("Sconto medio concesso (%)",{h:NUM}),
+ M("Chi può concedere sconti?",["Solo io","Anche i venditori, entro un limite","Chiunque, senza limiti"]),
+ SC("Quanto spesso un lavoro o una commessa finisce per costare più del previsto?","Mai","Quasi sempre"),
+ M("Quanto pesa il cliente più grande sul fatturato?",["Meno del 10%","10–20%","20–40%","Più del 40%"]),
+ M("Avete contratti a prezzo bloccato con clienti importanti?",["Sì","No","Non lo so"]),
+ A("Perché un cliente dovrebbe scegliere voi invece di un concorrente?")]},
+{t:"I costi",d:"Dove vanno i soldi.",q:[
+ A("Quali sono le 5 voci di costo più grandi?"),
+ T("Costi fissi al mese (affitto, stipendi, utenze, leasing, consulenti…)",{h:EUR}),
+ T("Costo totale del personale in un anno",{h:EUR}),
+ A("Quali costi sono aumentati di più negli ultimi 2 anni?"),
+ M("Quando avete rinegoziato l'ultima volta con i fornitori principali?",["Nell'ultimo anno","1–3 anni fa","Mai"]),
+ A("Ci sono costi che pagate per abitudine e che non portano risultati?"),
+ SC("Quanto pesano sprechi, scarti e lavori da rifare?","Per niente","Moltissimo"),
+ A("Ci sono sedi, mezzi o macchinari usati poco?")]},
+{t:"Clienti e marketing",d:"Da dove arrivano i clienti e quanto costano.",q:[
+ C("Da dove arrivano i nuovi clienti?",["Passaparola","Clienti che tornano","Social","Pubblicità online","Sito e Google","Agenti o rivenditori","Fiere ed eventi","Contatto diretto (telefono, visite)","Gare e bandi"]),
+ T("Quante nuove richieste o contatti ricevete in un mese?",{h:NUM}),
+ T("Quanto spendete in marketing al mese?",{h:EUR}),
+ M("Sai quanto vi costa acquisire un nuovo cliente?",["Sì","Più o meno","No"]),
+ A("Descrivi il vostro cliente ideale. I clienti di oggi sono così?"),
+ T("Che percentuale del fatturato arriva da clienti che riacquistano?",{h:NUM}),
+ SC("Quanto spesso i clienti pagano in ritardo?","Mai","Sempre"),
+ A("Ci sono clienti che non conviene più servire? Perché li tenete?")]},
+{t:"Vendite",d:"Come un contatto diventa un cliente.",q:[
+ M("Chi si occupa delle vendite?",["Solo io","Io e un venditore","Una squadra commerciale","Nessuno in modo dedicato"]),
+ M("Gli obiettivi di chi vende sono sul fatturato o sul margine?",["Sul fatturato","Sul margine","Su tutti e due","Non ci sono obiettivi"]),
+ T("Quanti preventivi o proposte fate in un mese?",{h:NUM}),
+ T("Su 100 preventivi, quanti diventano vendite?",{h:NUM}),
+ T("Valore medio di una vendita",{h:EUR}),
+ SC("Quanto seguite i preventivi non chiusi (richiami, solleciti)?","Mai","Sempre, con un metodo"),
+ M("Il processo di vendita è scritto e uguale per tutti?",["Sì","In parte","No"])]},
+{t:"Squadra e organizzazione",d:"Le persone e come lavorano insieme.",q:[
+ M("Ognuno sa esattamente di cosa è responsabile?",["Sì, è scritto","Più o meno","No"]),
+ SC("Quante decisioni devono passare da te?","Poche","Quasi tutte"),
+ A("Chi sono le persone chiave? Cosa succede se una di loro se ne va?"),
+ M("Negli ultimi 2 anni il numero di persone è cresciuto più del fatturato?",["Sì","No","Non lo so"]),
+ SC("Quanto spesso si fanno straordinari?","Mai","Sempre"),
+ M("Misurate la produttività (ore lavorate e ore fatturate, pezzi prodotti, pratiche chiuse…)?",["Sì, con regolarità","Ogni tanto","No"]),
+ A("Ci sono persone o reparti poco produttivi? Perché secondo te?"),
+ M("Qualcuno ha premi o compensi legati ai risultati?",["Sì","Solo alcuni","No"]),
+ M("Fate riunioni periodiche con obiettivi e numeri?",["Ogni settimana","Ogni mese","Ogni tanto","Mai"]),
+ SC("Come valuti il clima e la motivazione della squadra?","Pessimo","Ottimo"),
+ A("Qual è oggi il problema principale con le persone?")]},
+{t:"Controllo dei numeri e strumenti",d:"Come vengono tenuti sotto controllo i conti e come lavorate ogni giorno.",q:[
+ M("Ogni quanto guardi i numeri dell'azienda?",["Ogni settimana","Ogni mese","Ogni tre mesi","Solo a fine anno con il commercialista","Quasi mai"]),
+ M("Chi tiene i conti?",["Il commercialista","Un'amministrazione interna","Io personalmente","Nessuno in modo preciso"]),
+ M("Sai quanto dovete fatturare ogni mese per andare in pareggio?",["Sì, con precisione","Più o meno","No"]),
+ M("Fate un budget annuale?",["Sì, e lo controlliamo durante l'anno","Sì, ma non lo controlliamo","No"]),
+ M("Usate un gestionale?",["Sì e lo usiamo bene","Sì ma poco","No, usiamo fogli Excel","No, niente"]),
+ M("Usate un CRM per contatti e trattative?",["Sì","In parte","No"]),
+ M("Le attività principali hanno procedure scritte?",["Sì","Alcune","No"]),
+ C("Quali numeri controllate regolarmente?",["Fatturato","Margini per prodotto","Margini per cliente","Incassi e liquidità","Costi","Nuovi contatti","Conversione dei preventivi","Produttività del personale","Soddisfazione dei clienti","Nessuno"]),
+ A("Ci sono problemi ricorrenti di qualità, ritardi, resi o reclami?")]},
+{t:"Tu e il tuo tempo",d:"Spesso il limite dell'azienda è il tempo di chi la guida.",q:[
+ T("Quante ore lavori a settimana?",{h:NUM}),T("Quante ore vorresti lavorare a settimana?",{h:NUM}),
+ T("Che parte del tuo tempo va nel lavoro operativo (%)?",{h:"Produrre, consegnare, rispondere, risolvere urgenze. "+NUM}),
+ M("Se sparissi per un mese, l'azienda…",["Andrebbe avanti senza problemi","Rallenterebbe","Si bloccherebbe in parte","Si fermerebbe"]),
+ A("Cosa ti ruba più tempo ogni settimana?"),
+ SC("Come stai oggi, come energia e motivazione?","A terra","Al massimo"),
+ A("Cosa vorresti smettere di fare tu in prima persona?")]},
+{t:"Ricerca del personale",solo:"Ricerca del personale",d:"Chi state cercando e come lo state cercando.",q:[
+ T("Quante persone state cercando?",{h:NUM}),A("Per quali ruoli? Indica quante persone per ogni ruolo."),
+ C("Quali canali avete utilizzato per cercarle?",["Passaparola","Annunci online (Indeed, InfoJobs, LinkedIn…)","Agenzie per il lavoro","Scuole, ITS, università","Social","Centro per l'impiego","Cartello o vetrina","Altro"]),
+ A("Con che risultato? Per ogni canale: quante candidature, quanti colloqui, quante assunzioni."),
+ M("Avete i testi degli annunci che avete pubblicato?",SINO,{h:DOC}),
+ M("Avete le statistiche degli annunci (visualizzazioni, candidature)?",SINO,{h:"Vanno bene anche gli screenshot. "+DOC})]},
+{t:"Gestione del personale",solo:"Gestione del personale",d:"Come vengono guidate, formate e organizzate le persone.",q:[
+ A("Qual è la più grande difficoltà nella gestione del personale?"),A("Qual è il tuo obiettivo? Cosa deve cambiare nella squadra, e entro quando?"),
+ T("Chi si occupa della formazione e della gestione delle persone?"),
+ M("Chi gestisce le persone ha fatto corsi su questo tema?",SINO),A("Se sì, quali corsi?"),
+ M("Esistono procedure scritte per ogni ruolo?",["Sì, per tutti i ruoli","Solo per alcuni ruoli","No"],{h:"Se ci sono, mandale al tuo coach dopo aver inviato il questionario."}),
+ M("Avete un organigramma aziendale?",SINO,{h:DOC})]},
+{t:"Per finire",d:"Il tuo punto di vista.",q:[
+ A("Secondo te, quali sono oggi i 3 problemi principali dell'azienda?",{r:1}),
+ A("Qual è il miglior risultato che avete avuto? Quando, e cosa c'era di diverso?"),
+ A("Cosa sei disposto a cambiare da subito?"),A("C'è qualcosa che non vuoi assolutamente cambiare?"),
+ C("Quali documenti puoi condividere con il coach?",["Bilanci degli ultimi 2 anni","Situazione contabile dell'anno in corso","Conto economico per prodotto o per cliente","Listino prezzi","Elenco dei clienti principali con il fatturato","Organigramma","Procedure dei ruoli","Testi e statistiche degli annunci di lavoro","Estratti conto degli ultimi 6 mesi"],{h:"Mandali al tuo coach per email o WhatsApp dopo aver inviato il questionario."}),
+ A("Vuoi aggiungere qualcosa?")]}
+]};
