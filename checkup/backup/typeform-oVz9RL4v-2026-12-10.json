@@ -77,7 +77,7 @@
    "properties": {
     "show_button": true,
     "button_text": "Inizia",
-    "description": "Questo questionario serve a capire dove si forma e dove si perde l'utile della tua azienda, per decidere dove intervenire. Ci vogliono circa 30 minuti. Usa i dati dell'ultimo bilancio o una stima: se non conosci un numero scrivi «non lo so», è un'informazione utile anche quella. Le risposte sono riservate e le legge solo il tuo coach."
+    "description": "Un check-up dell'azienda per migliorare processi e risultati. Rispondi con i dati dell'ultimo bilancio o con una stima: se un numero non lo conosci, scrivi «non lo so». Le risposte sono riservate."
    }
   }
  ],
@@ -9509,7 +9509,7 @@
   }
  ],
  "created_at": "2026-12-10T17:18:55+00:00",
- "last_updated_at": "2026-12-10T18:54:39+00:00",
+ "last_updated_at": "2026-12-10T19:06:37+00:00",
  "published_at": "2026-12-10T17:18:55+00:00",
  "_links": {
   "display": "https://vuz0i8ym5ue.typeform.com/to/oVz9RL4v",

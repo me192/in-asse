@@ -239,7 +239,7 @@ const SETTORI=[
 
 module.exports={
 titolo:"Check-up aziendale",
-descrizione:"Questo questionario serve a capire dove si forma e dove si perde l'utile della tua azienda, per decidere dove intervenire. Ci vogliono circa 30 minuti. Usa i dati dell'ultimo bilancio o una stima: se non conosci un numero scrivi «non lo so», è un'informazione utile anche quella. Le risposte sono riservate e le legge solo il tuo coach.",
+descrizione:"Un check-up dell'azienda per migliorare processi e risultati. Rispondi con i dati dell'ultimo bilancio o con una stima: se un numero non lo conosci, scrivi «non lo so». Le risposte sono riservate.",
 settori:SETTORI,
 inizio:[
  S("L'azienda","Partiamo dalle basi.",[
