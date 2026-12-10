@@ -13,3 +13,8 @@ Per modificare domande e manuale: array `S` in `index.html`, poi ripubblicare il
 Pagina pubblicata come artifact: il cliente compila le 83 domande e le invia (online se ha accesso da contributore, altrimenti con un codice PERDITA1 via WhatsApp/email); il titolare vede le risposte con l'analisi in alto. Le domande stanno in `checkup/moduli/dati.js`; `node checkup/perdita/build.js` rigenera `index.html` da `template.html`.
 
 Typeform "Check-up aziendale" (oVz9RL4v): domande per settore in `checkup/moduli/dati-settori.js`; `node checkup/moduli/typeform-settori.js` crea `typeform.json` con i salti per settore, da inviare a PUT https://api.typeform.com/forms/oVz9RL4v. (Versioni precedenti: dati-utile.js, dati-completo.js, dati.js.)
+
+## Backup
+- `checkup/backup/typeform-oVz9RL4v-2026-12-10.json`: definizione completa del Typeform pubblicato (domande, salti, tema, logo). Per ripristinarlo: PUT https://api.typeform.com/forms/oVz9RL4v con questo file, oppure POST /forms per crearne uno nuovo.
+- `checkup/backup/typeform-risposte-prova-2026-12-10.json`: la risposta di prova del 10/12.
+- Logo: `checkup/brand/logo.svg` e `logo.png` (su Typeform: images/NGNYJuPcadkE; tema Gz6XM8aF).

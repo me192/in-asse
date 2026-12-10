@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" width="720" height="240">
+  <rect width="720" height="240" fill="#ffffff"/>
+  <g transform="translate(46,28)">
+    <!-- arco rosso: la parte alta della C, che nasce dalla L -->
+    <path d="M60 92 C 60 38, 98 14, 140 14 C 162 14, 180 20, 192 30" fill="none" stroke="#e4002b" stroke-width="26" stroke-linecap="round"/>
+    <!-- L nera: asta e base, la parte bassa della C -->
+    <path d="M60 90 V 150 Q 60 170 80 170 H 196" fill="none" stroke="#111111" stroke-width="26" stroke-linecap="butt" stroke-linejoin="round"/>
+  </g>
+  <text x="282" y="122" font-family="Archivo, 'Helvetica Neue', Arial, sans-serif" font-size="62" font-weight="800" fill="#111111" letter-spacing="1">LEONE</text>
+  <text x="284" y="172" font-family="Archivo, 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="500" fill="#e4002b" letter-spacing="9">CONSULTING</text>
+</svg>

@@ -75,7 +75,7 @@ const SETTORI=[
   T("Fatturato per commesso all'anno (se lo sapete)",{h:EUR})]))]},
 {nome:"E-commerce o vendita online",sezioni:[
  S("Vendite e clienti","Visite, ordini e clienti.",[
-  T("Visite al sito al mese",{h:NUM}),T("Su 100 visite, quanti ordini (%)?",{h:NUM}),T("Valore medio di un ordine",{h:EUR}),
+  T("Visite al sito al mese",{h:NUM}),T("Su 100 visite al sito, quante diventano ordini?",{h:NUM}),T("Valore medio di un ordine",{h:EUR}),
   T("Ordini al mese",{h:NUM}),T("Che percentuale degli ordini arriva da clienti che hanno già comprato?",{h:NUM}),
   T("Quanto pesano i marketplace (Amazon, eBay, Zalando…) sul fatturato (%)?",{h:NUM}),
   C("Da dove arrivano le visite?",["Google (ricerca)","Pubblicità Google","Pubblicità Meta (Facebook, Instagram)","TikTok","Email e newsletter","Influencer","Marketplace","Diretto"]),
@@ -141,7 +141,7 @@ const SETTORI=[
  S("Commesse e clienti","Lavori, preventivi e clienti.",[
   T("Quante commesse fate in un anno?",{h:NUM}),T("Valore medio di una commessa",{h:EUR}),
   M("I vostri clienti sono soprattutto…",["Privati","Imprese","Pubblica amministrazione","Altre imprese edili (subappalto)"]),
-  T("Su 100 preventivi, quanti diventano lavori?",{h:NUM}),T("Lavori già acquisiti da fare (portafoglio ordini)",{h:EUR}),
+  T("Su 100 preventivi, quanti diventano lavori?",{h:NUM}),T("Valore dei lavori già acquisiti e ancora da fare (portafoglio ordini)",{h:EUR}),
   T("Quanto pesa il lavoro da bonus o incentivi statali sul fatturato (%)?",{h:NUM}),
   M("Quanto pesa il cliente più grande sul fatturato?",["Meno del 10%","10–20%","20–40%","Più del 40%"])]),
  S("Preventivi e margini di commessa","Il punto dove di solito si perde l'utile.",[
@@ -175,7 +175,7 @@ const SETTORI=[
  S("Materiali e produzione","I costi che crescono con quello che producete.",[
   T("Materie prime e componenti sul fatturato (%)",{h:NUM}),T("Lavorazioni esterne sul fatturato (%)",{h:NUM}),
   T("Energia per la produzione in un anno",{h:EUR}),T("Provvigioni ad agenti (%)",{h:PF}),T("Trasporti e imballi (%)",{h:PF}),
-  T("Scarti e rilavorazioni (%)",{h:NUM}),T("Su 100 ore disponibili, quante le macchine principali lavorano davvero?",{h:NUM}),
+  T("Scarti e rilavorazioni (%)",{h:NUM}),T("Su 100 ore disponibili, quante ore lavorano davvero le macchine principali?",{h:NUM}),
   T("Valore del magazzino (materie prime, semilavorati, finiti)",{h:EUR}),...FORNITORI]),
  S("I costi fissi","I costi che pagate anche se le macchine sono ferme.",FISSI("Affitto del capannone al mese",[T("Manutenzione di impianti e macchine in un anno",{h:EUR})])),
  S("Il costo del personale","Quanto costano le persone e quanto rendono.",PERS("Come sono divise le persone? Quante in produzione, quante in magazzino e logistica, quante in ufficio tecnico, vendite e amministrazione",[
