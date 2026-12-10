@@ -239,7 +239,7 @@ const SETTORI=[
 
 module.exports={
 titolo:"Check-up aziendale",
-descrizione:"Un check-up dell'azienda per migliorare processi e risultati. Rispondi con i dati dell'ultimo bilancio o con una stima: se un numero non lo conosci, scrivi «non lo so». Le risposte sono riservate.",
+descrizione:"Un check-up dell'azienda per migliorare processi e risultati.",
 settori:SETTORI,
 inizio:[
  S("L'azienda","Partiamo dalle basi.",[
