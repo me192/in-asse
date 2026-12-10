@@ -246,8 +246,11 @@ inizio:[
   T("Nome dell'azienda",{r:1}),T("Il tuo nome e il tuo ruolo",{r:1}),T("Email o telefono per ricontattarti",{r:1}),
   M("Qual è il settore principale?",SETTORI.map(s=>s.nome),{r:1,id:"settore",h:"Se fate più attività, scegli quella che pesa di più sul fatturato: le domande successive si adattano a questa risposta."}),
   A("Cosa vendete, in una frase"),T("Da quanti anni è attiva l'azienda?"),T("Quanti dipendenti avete?"),T("Quanti titolari o soci lavorano in azienda?"),
-  M("Da quanto tempo l'utile non vi soddisfa?",["Dall'ultimo anno","Da 1–2 anni","Da più di 2 anni","Da sempre"]),
-  A("Cosa avete già provato per aumentare l'utile? Con quali risultati?")]),
+  M("Qual è il problema principale che vuoi risolvere?",["Scarsità di utile","Fatturato basso","Costi troppo alti","Ricerca del personale","Gestione del personale","Mancanza di tempo libero della proprietà","Nessuno nello specifico"],{r:1,id:"problema",salta:["Nessuno nello specifico"]}),
+  A("Note sul problema (facoltativo)",{id:"problemaNote"}),
+  M("Quando è emerso il problema?",["Da 0 a 1 mese","Da 1 a 3 mesi","Da 3 a 6 mesi","Circa 1 anno","Più di 1 anno","Da sempre"],{id:"quando"}),
+  M("Hai già provato a risolverlo?",["Sì","No"],{id:"provato",salta:["No"]}),
+  A("Come hai provato a risolverlo e con quali risultati?",{id:"provatoCome"})]),
  S("Obiettivi","Dove vuoi arrivare nei prossimi 12 mesi.",[
   T("Quanto utile vuoi fare tra 12 mesi, prima delle tasse?",{h:EUR}),T("Quanto fatturato vuoi fare tra 12 mesi?",{h:EUR}),T("Quanto vuoi prendere tu dall'azienda in un anno?",{h:EUR})]),
  S("I numeri degli ultimi anni","Usa il bilancio o il conto economico. Scrivi le perdite con il segno meno (per esempio -50.000).",[
