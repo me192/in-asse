@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Check-up aziendale: fatturo tanto ma sono in perdita</title>
-<meta name="claude:search" content="Questionario di check-up per un'azienda che fattura molto ma chiude in perdita: numeri degli ultimi anni, margini, prezzi e sconti, costi, personale, vendite, controllo di gestione. Il cliente lo compila online e lo invia; il coach vede le risposte con un'analisi tecnica in alto, gli indicatori calcolati e un piano di 90 giorni. Simile a un modulo di audit o diagnosi aziendale.">
+<title>Check-up aziendale</title>
+<meta name="claude:search" content="Questionario di check-up aziendale centrato sull'utile: numeri degli ultimi anni, ricavi, prezzi e sconti, costi variabili e fissi, costo del personale, cassa e debiti, controllo di gestione. Il cliente lo compila online e lo invia; il coach vede le risposte con un'analisi tecnica in alto, gli indicatori calcolati e un piano di 90 giorni. Simile a un modulo di audit o diagnosi aziendale.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
 <style>
@@ -74,7 +74,7 @@ const quando=t=>t?new Date(t).toLocaleString("it-IT",{day:"numeric",month:"short
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const eur=n=>new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(n);
 const pc=n=>new Intl.NumberFormat("it-IT",{maximumFractionDigits:1}).format(n)+"%";
-const BOZZA="checkup-perdita-bozza";
+const BOZZA="checkup-aziendale-bozza";
 let user=null,db=null,sample=null,coach=false,uid=null;
 
 // ---------- Lettura dei numeri scritti a mano ----------
@@ -92,13 +92,13 @@ const N=(r,pre)=>numero(V(r,pre));
 function indicatori(r){
   const out=[],f1=N(r,"Fatturato dell'ultimo anno"),f0=N(r,"Fatturato dell'anno precedente"),f2=N(r,"Fatturato di due anni"),
   u1=N(r,"Risultato prima delle tasse dell'ultimo"),u0=N(r,"Risultato prima delle tasse dell'anno"),ml=N(r,"Margine lordo"),
-  cf=N(r,"Costi fissi al mese"),pers=N(r,"Costo totale del personale"),deb=N(r,"Debiti finanziari"),liq=N(r,"Liquidità"),
+  cf=N(r,"Costi fissi totali al mese"),pers=N(r,"Costo totale del personale"),deb=N(r,"Debiti finanziari"),liq=N(r,"Liquidità"),
   cred=N(r,"Crediti da incassare"),scad=N(r,"Di questi"),gi=N(r,"In media dopo quanti giorni incassate"),gp=N(r,"In media dopo quanti giorni pagate"),
   tit=N(r,"Quanto prende il titolare"),int=N(r,"Quanto pagate di interessi"),dip=N(r,"Quanti dipendenti"),sc=N(r,"Sconto medio");
   if(f1&&u1!=null)out.push(["Risultato sul fatturato",pc(u1/f1*100),"ultimo anno"]);
   if(f1&&f0)out.push(["Crescita del fatturato",pc((f1/f0-1)*100),"rispetto all'anno prima"]);
   if(f1&&f0&&u1!=null&&u0!=null)out.push(["Variazione del risultato",eur(u1-u0),"ultimo anno rispetto al precedente"]);
-  if(ml&&cf){const be=cf*12/(ml/100);out.push(["Fatturato di pareggio stimato",eur(be),"costi fissi annui ÷ margine lordo"]);if(f1)out.push(["Distanza dal pareggio",eur(f1-be),f1>=be?"sopra il pareggio: il problema è altrove":"sotto il pareggio"]);}
+  if(ml&&cf){const be=(cf*12+(pers||0))/(ml/100);out.push(["Fatturato di pareggio stimato",eur(be),pers?"(costi fissi + personale) ÷ margine lordo":"costi fissi annui ÷ margine lordo"]);if(f1)out.push(["Distanza dal pareggio",eur(f1-be),f1>=be?"sopra il pareggio: il problema è altrove":"sotto il pareggio"]);}
   if(f1&&pers)out.push(["Personale sul fatturato",pc(pers/f1*100),"costo del personale ÷ fatturato"]);
   if(f1&&cf)out.push(["Costi fissi sul fatturato",pc(cf*12/f1*100),"costi fissi annui ÷ fatturato"]);
   if(f1&&dip)out.push(["Fatturato per dipendente",eur(f1/dip),"fatturato ÷ dipendenti"]);
@@ -115,11 +115,11 @@ function testo(q,v){if(!filled(v))return "—";if(Array.isArray(v))return v.join
 // ---------- Codice di riserva (per chi non può inviare online) ----------
 async function codifica(o){
   const s=JSON.stringify(o);
-  if(window.CompressionStream){const b=await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer();let t="";new Uint8Array(b).forEach(c=>t+=String.fromCharCode(c));return "PERDITA1:"+btoa(t);}
-  return "PERDITA0:"+btoa(unescape(encodeURIComponent(s)));
+  if(window.CompressionStream){const b=await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer();let t="";new Uint8Array(b).forEach(c=>t+=String.fromCharCode(c));return "CHECKUP2:"+btoa(t);}
+  return "CHECKUP3:"+btoa(unescape(encodeURIComponent(s)));
 }
 async function decodifica(c){
-  const m=c.replace(/\s/g,"").match(/PERDITA([01]):([A-Za-z0-9+/=]+)/);if(!m)throw 0;
+  const m=c.replace(/\s/g,"").match(/(?:PERDITA|CHECKUP)([0123]):([A-Za-z0-9+/=]+)/);if(!m)throw 0;if(m[1]==="3")m[1]="0";if(m[1]==="2")m[1]="1";
   if(m[1]==="0")return JSON.parse(decodeURIComponent(escape(atob(m[2]))));
   const bin=Uint8Array.from(atob(m[2]),c=>c.charCodeAt(0));
   return JSON.parse(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text());
@@ -206,7 +206,7 @@ function lista(){
   app.innerHTML=`<h1>Risposte al check-up</h1><p class="muted">Questa pagina la vedi solo tu. Al cliente manda il link della pagina: vedrà il questionario.</p>
   <div class="row"><button id="imp">Incolla un codice ricevuto</button></div><div id="impbox"></div><div class="list" id="l"><p class="status" style="padding:16px 0">Caricamento…</p></div>`;
   $("#imp").onclick=()=>{
-    $("#impbox").innerHTML=`<div class="box"><label class="ql" for="impc">Codice ricevuto dal cliente (inizia con PERDITA)</label><textarea id="impc" class="code"></textarea><div class="row" style="margin-top:10px"><button class="pri" id="impok">Aggiungi</button><span class="status" id="imps"></span></div></div>`;
+    $("#impbox").innerHTML=`<div class="box"><label class="ql" for="impc">Codice ricevuto dal cliente (inizia con CHECKUP)</label><textarea id="impc" class="code"></textarea><div class="row" style="margin-top:10px"><button class="pri" id="impok">Aggiungi</button><span class="status" id="imps"></span></div></div>`;
     $("#impok").onclick=async()=>{try{const o=await decodifica($("#impc").value);const id="imp-"+newId();await db.collection("risposte").doc(id).set({r:o.r||{},t:o.t||Date.now(),azienda:o.azienda||"",nome:o.nome||"",fonte:"codice"});location.hash="r-"+id;}catch(e){$("#imps").textContent="Codice non valido o incompleto.";}};
   };
   let timer=setTimeout(()=>{$("#l").innerHTML='<p class="alert">Le risposte non si caricano. Ricarica la pagina.</p>';},10000);
@@ -252,7 +252,7 @@ async function scheda(id){
 function promptAI(r){
   const righe=SEZ.map((s,i)=>`## ${i+1}. ${s.t}\n`+s.q.map(q=>`- ${q.t}: ${testo(q,r[q.id])}`).join("\n")).join("\n\n");
   const ind=indicatori(r).map(([l,v,n])=>`- ${l}: ${v} (${n})`).join("\n")||"- nessuno (numeri mancanti)";
-  return `Sei un consulente aziendale esperto di piccole e medie imprese italiane, specializzato in risanamento. Questa azienda ha un fatturato alto ma chiude in perdita. Analizza il check-up compilato dal titolare e trova perché perde soldi e cosa fare.
+  return `Sei un consulente aziendale esperto di piccole e medie imprese italiane, specializzato in redditività. Analizza il check-up compilato dal titolare: trova dove si forma e dove si perde l'utile, distinguendo costi variabili e fissi, e cosa fare per aumentarlo.
 
 Regole:
 - Italiano semplice e diretto, frasi brevi.
@@ -269,7 +269,7 @@ INDICATORI CALCOLATI DAL CODICE
 ${ind}
 
 Rispondi SOLO con un oggetto JSON:
-{"sintesi":"3-5 frasi: perché perde soldi pur fatturando molto",
+{"sintesi":"3-5 frasi: perché l'utile non è quello che dovrebbe essere",
 "obiettivo":{"dichiarato":"","situazione":"","distanza":""},
 "problemi":[{"titolo":"","area":"","causa":"","evidenze":[""],"impatto":"quantificato se possibile","priorita":"alta|media|bassa"}],
 "puntiForza":[""],"datiMancanti":[""],"domande":["domande da fare al titolare nella sessione"],
@@ -290,7 +290,7 @@ const elenco=a=>a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:'
 function htmlAI(a){
   return `<p style="font-size:18px">${esc(a.sintesi)}</p>
   ${a.obiettivo.dichiarato||a.obiettivo.situazione?`<table class="stack"><thead><tr><th>Obiettivo</th><th>Situazione</th><th>Distanza</th></tr></thead><tbody><tr><td>${esc(a.obiettivo.dichiarato)}</td><td>${esc(a.obiettivo.situazione)}</td><td>${esc(a.obiettivo.distanza)}</td></tr></tbody></table>`:""}
-  <h3 style="margin-top:22px">Perché perde soldi</h3>
+  <h3 style="margin-top:22px">Cosa frena l'utile</h3>
   ${a.problemi.map((p,i)=>`<div class="prob ${p.priorita}"><p class="small muted" style="margin:0">${i+1} · Priorità ${esc(p.priorita)}${p.area?" · "+esc(p.area):""}</p><h3>${esc(p.titolo)}</h3><p><strong>Causa:</strong> ${esc(p.causa)}</p><p><strong>Impatto:</strong> ${esc(p.impatto)}</p>${p.evidenze.length?`<p class="small"><strong>Evidenze:</strong> ${p.evidenze.map(esc).join(" · ")}</p>`:""}</div>`).join("")}
   <h3 style="margin-top:22px">Piano dei primi 90 giorni</h3>
   ${a.piano.length?`<table class="stack"><thead><tr><th>Azione</th><th>Chi</th><th>Come si misura</th><th>Entro</th></tr></thead><tbody>${a.piano.map(p=>`<tr><td>${esc(p.azione)}</td><td>${esc(p.responsabile)}</td><td>${esc(p.indicatore)}</td><td>${esc(p.entro)}</td></tr>`).join("")}</tbody></table>`:'<p class="muted">—</p>'}
@@ -302,7 +302,7 @@ function htmlAI(a){
 }
 function testoTutto(doc,an){
   const r=doc.r||{},L=[`CHECK-UP — ${doc.azienda||"Azienda"}`,`${doc.nome||""} · ${quando(doc.t)}`,""],a=an?.ai;
-  if(a){L.push("ANALISI","",a.sintesi,"","PERCHÉ PERDE SOLDI");a.problemi.forEach((p,i)=>L.push(`${i+1}. ${p.titolo} (priorità ${p.priorita})`,`   Causa: ${p.causa}`,`   Impatto: ${p.impatto}`,`   Evidenze: ${p.evidenze.join("; ")}`));
+  if(a){L.push("ANALISI","",a.sintesi,"","COSA FRENA L'UTILE");a.problemi.forEach((p,i)=>L.push(`${i+1}. ${p.titolo} (priorità ${p.priorita})`,`   Causa: ${p.causa}`,`   Impatto: ${p.impatto}`,`   Evidenze: ${p.evidenze.join("; ")}`));
     L.push("","PIANO 90 GIORNI",...a.piano.map(p=>`- ${p.azione} | ${p.responsabile} | ${p.indicatore} | entro ${p.entro}`),"","NUMERI DA MONITORARE",...a.kpi.map(k=>`- ${k.nome}: oggi ${k.attuale}, obiettivo ${k.obiettivo}`),"","PUNTI DI FORZA",...a.puntiForza.map(x=>"- "+x),"","DOMANDE PER LA SESSIONE",...a.domande.map(x=>"- "+x),"","DATI DA CHIEDERE",...a.datiMancanti.map(x=>"- "+x),"");}
   const ind=indicatori(r);if(ind.length)L.push("INDICATORI",...ind.map(([l,v,n])=>`- ${l}: ${v} (${n})`),"");
   L.push("DOMANDE E RISPOSTE");SEZ.forEach((s,i)=>{L.push("",`${i+1}. ${s.t.toUpperCase()}`);s.q.forEach(q=>L.push(`- ${q.t}: ${testo(q,r[q.id])}`));});
