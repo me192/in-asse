@@ -14,7 +14,7 @@ const jump=(to,c)=>({action:"jump",details:{to:{type:"field",value:to}},conditio
 const logic=[{type:"field",ref:ini[ini.length-1].last,actions:[...blocchi.map(b=>jump(b.start,{op:"is",vars:[{type:"field",value:"settore"},{type:"choice",value:settoreChoices[b.nome]}]})),jump(blocchi[blocchi.length-1].start,{op:"always",vars:[]})]},
  ...blocchi.map(b=>({type:"field",ref:b.last,actions:[jump(fin[0].start,{op:"always",vars:[]})]}))];
 const form={title:D.titolo+" – Leone Consulting",type:"form",theme:{href:"https://api.typeform.com/themes/Gz6XM8aF"},settings:{language:"it",progress_bar:"proportion",show_progress_bar:true,is_public:true,meta:{allow_indexing:false}},
- welcome_screens:[{ref:"benvenuto",title:"*LEONE CONSULTING*\n\n"+D.titolo,properties:{description:D.descrizione,show_button:true,button_text:"Inizia"}}],
+ welcome_screens:[{ref:"benvenuto",title:D.titolo,attachment:{type:"image",href:"https://images.typeform.com/images/GSFqETzRdGHk"},properties:{description:D.descrizione,show_button:true,button_text:"Inizia"}}],
  thankyou_screens:[{ref:"grazie",title:"Grazie! Il tuo coach leggerà le risposte prima del vostro incontro.",properties:{show_button:false,share_icons:false,description:"Ricordati di mandargli per email o WhatsApp i documenti che hai indicato."}}],
  fields,logic};
 require('fs').writeFileSync(__dirname+'/typeform.json',JSON.stringify(form));
