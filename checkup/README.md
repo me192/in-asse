@@ -12,4 +12,4 @@ Per modificare domande e manuale: array `S` in `index.html`, poi ripubblicare il
 ## Check-up "fatturo tanto ma sono in perdita" (`checkup/perdita/`)
 Pagina pubblicata come artifact: il cliente compila le 83 domande e le invia (online se ha accesso da contributore, altrimenti con un codice PERDITA1 via WhatsApp/email); il titolare vede le risposte con l'analisi in alto. Le domande stanno in `checkup/moduli/dati.js`; `node checkup/perdita/build.js` rigenera `index.html` da `template.html`.
 
-Typeform "Check-up aziendale" (oVz9RL4v): `node checkup/moduli/typeform.js dati-utile.js` crea `typeform.json` (versione attuale, centrata sull'utile), da inviare a PUT https://api.typeform.com/forms/oVz9RL4v. La pagina `checkup/perdita/` usa le stesse domande.
+Typeform "Check-up aziendale" (oVz9RL4v): domande per settore in `checkup/moduli/dati-settori.js`; `node checkup/moduli/typeform-settori.js` crea `typeform.json` con i salti per settore, da inviare a PUT https://api.typeform.com/forms/oVz9RL4v. (Versioni precedenti: dati-utile.js, dati-completo.js, dati.js.)
