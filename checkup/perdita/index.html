@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check-up aziendale: fatturo tanto ma sono in perdita</title>
+<meta name="claude:search" content="Questionario di check-up per un'azienda che fattura molto ma chiude in perdita: numeri degli ultimi anni, margini, prezzi e sconti, costi, personale, vendite, controllo di gestione. Il cliente lo compila online e lo invia; il coach vede le risposte con un'analisi tecnica in alto, gli indicatori calcolati e un piano di 90 giorni. Simile a un modulo di audit o diagnosi aziendale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<style>
+/* VOICE: clinico e preciso, come una cartella diagnostica. IDEA: la scheda di un check-up.
+   COLOUR and TYPE: bianco, nero, rosso segnale, un grigio; Archivo largo per i titoli. LAYOUT: colonna unica. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mut:light-dark(#666,#a3a3a3);--line:light-dark(#ddd,#2c2c2c);--soft:light-dark(#f4f4f4,#181818);--red:#e4002b;--redsoft:light-dark(#fde8ec,#3a0a14)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.top{border-top:8px solid var(--ink);padding:18px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+.brand{font-stretch:125%;font-weight:800;font-size:18px}.brand b{color:var(--red)}
+main{max-width:820px;margin:0 auto;padding:8px max(5vw,16px) 80px}
+h1{font-stretch:125%;font-weight:800;font-size:clamp(30px,5.5vw,48px);line-height:1.05;margin:18px 0 12px;text-wrap:balance}
+h2{font-stretch:118%;font-weight:800;font-size:clamp(22px,3.5vw,28px);line-height:1.15;margin:0 0 6px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px}
+button,.btn{font:inherit;font-weight:650;font-size:15px;min-height:44px;padding:10px 16px;border-radius:4px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.pri,.btn.pri{background:var(--ink);color:var(--bg)}button.red,.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+button.ghost{border-color:var(--line)}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.q{padding:18px 0;border-bottom:1px solid var(--line)}
+.ql{display:block;font-weight:650;margin-bottom:8px}.req{color:var(--red)}
+.hint{color:var(--mut);font-size:14px;margin:-4px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts button{font-weight:500;border-color:var(--line)}
+.opts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scalel{display:flex;justify-content:space-between;max-width:330px;color:var(--mut);font-size:13px;margin-top:4px}
+.sechead{display:grid;grid-template-columns:64px 1fr;gap:4px 12px;align-items:baseline;border-top:3px solid var(--ink);padding-top:14px;margin-top:28px}
+.secn{font-stretch:125%;font-weight:800;font-size:40px;line-height:1;color:var(--red)}
+.intro{color:var(--mut);grid-column:2;margin:0}
+.bar{height:6px;background:var(--soft);margin:12px 0 4px}.bar i{display:block;height:100%;background:var(--red);transition:width .2s}
+.muted{color:var(--mut)}.small{font-size:14px}
+.err{color:var(--red);font-weight:650;margin-top:8px}
+.list{border-top:3px solid var(--ink);margin-top:18px}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:16px 4px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;text-align:left;width:100%;min-height:0;cursor:pointer;font-weight:650}
+.item:hover{background:var(--soft)}.item .m{color:var(--mut);font-size:14px;font-weight:400}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--soft)}.pill.ok{background:var(--ink);color:var(--bg)}
+.box{border:1.5px solid var(--line);border-radius:4px;padding:16px;margin:14px 0}
+.alert{background:var(--redsoft);border-left:5px solid var(--red);padding:12px 14px;margin:14px 0}
+.analisi{border:3px solid var(--ink);padding:18px;margin:18px 0}
+.analisi>h2{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.prob{border-left:5px solid var(--ink);padding:4px 0 4px 14px;margin:18px 0}.prob.alta{border-color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));margin:12px 0}
+.kpi{padding:14px;border:1px solid var(--line);margin:-1px 0 0 -1px}.kpi b{display:block;font-stretch:112%;font-size:clamp(20px,3vw,26px);white-space:nowrap}.kpi span{font-size:14px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mut);font-weight:600}
+.ans td:first-child{width:52%;color:var(--mut)}.ans td:last-child{font-weight:600;white-space:pre-wrap}
+.nonso{color:var(--red)}
+.code{font-family:ui-monospace,monospace;font-size:12px;min-height:110px;word-break:break-all}
+.status{font-size:14px;color:var(--mut)}
+@media(max-width:600px){.sechead{grid-template-columns:44px 1fr}.secn{font-size:30px}.item{grid-template-columns:1fr}.ans td{display:block;width:auto!important;border:0;padding:2px 0}.ans tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{border:0;padding:3px 0}}
+@media print{.top,.noprint{display:none!important}.analisi{border-width:2px}body{font-size:12px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">CHECK<b>·</b>UP <span class="muted" style="font-weight:500;font-stretch:100%">aziendale</span></div><nav id="nav" class="row"></nav></header>
+<main id="app"></main>
+<script>
+const DATI={"titolo":"Check-up aziendale: perché fatturo tanto ma sono in perdita?","descrizione":"Questo questionario serve a capire perché l'azienda, pur avendo un fatturato importante, chiude in perdita. Ci vogliono circa 30 minuti. Usa i dati dell'ultimo bilancio o una stima: se non conosci un numero scrivi «non lo so», è un'informazione utile anche quella. Le risposte sono riservate e le legge solo il tuo coach.","sezioni":[{"t":"L'azienda","d":"Partiamo dalle basi: chi siete e cosa fate.","q":[{"k":"testo","t":"Nome dell'azienda","r":1},{"k":"testo","t":"Il tuo nome e il tuo ruolo","r":1},{"k":"testo","t":"Email o telefono per ricontattarti","r":1},{"k":"testo","t":"Chi prende le decisioni in azienda?","h":"Tu oppure un'altra persona: in quel caso scrivi nome e ruolo."},{"k":"para","t":"Settore e cosa vendete, in una frase"},{"k":"testo","t":"Da quanti anni è attiva l'azienda?"},{"k":"testo","t":"Quanti dipendenti avete?"},{"k":"testo","t":"Quanti titolari o soci lavorano in azienda?"},{"k":"scelta","t":"I vostri clienti sono…","c":["Aziende (B2B)","Privati (B2C)","Entrambi","Pubblica amministrazione"]},{"k":"multi","t":"Dove vendete?","c":["Nella mia città","Nella mia regione","In tutta Italia","Anche all'estero","Online"]},{"k":"scelta","t":"Da quando l'azienda è in perdita?","c":["Dall'ultimo anno","Da 1–2 anni","Da più di 2 anni","Da sempre"]},{"k":"scelta","t":"Hai già provato a risolvere il problema?","c":["Sì","No"]},{"k":"para","t":"Se sì: come, e con quali risultati?"}]},{"t":"I numeri degli ultimi anni","d":"Usa il bilancio o il conto economico. Scrivi le perdite con il segno meno (per esempio -50.000).","q":[{"k":"testo","t":"Fatturato dell'ultimo anno chiuso","h":"In euro. Scrivi il numero, oppure «non lo so»."},{"k":"testo","t":"Fatturato dell'anno precedente","h":"In euro. Scrivi il numero, oppure «non lo so»."},{"k":"testo","t":"Fatturato di due anni fa","h":"In euro. Scrivi il numero, oppure «non lo so»."},{"k":"testo","t":"Risultato prima delle tasse dell'ultimo anno (utile o perdita)","h":"In euro. Scrivi il numero, oppure «non lo so»."},{"k":"testo","t":"Risultato prima delle tasse dell'anno precedente","h":"In euro. Scrivi il numero, oppure «non lo so»."},{"k":"testo","t":"Risultato prima delle tasse di due anni fa","h":"In euro. Scrivi il numero, oppure «non lo so»."},{"k":"testo","t":"Fatturato previsto per quest'anno","h":"In euro. Scrivi il numero, oppure «non lo so»."},{"k":"testo","t":"Risultato previsto per quest'anno","h":"In euro. Scrivi il numero, oppure «non lo so»."},{"k":"testo","t":"Quanto prende il titolare in un anno (compenso più prelievi)?","h":"In euro. Scrivi il numero, oppure «non lo so»."},{"k":"testo","t":"Quanto pagate di interessi e commissioni bancarie in un anno?","h":"In euro. Scrivi il numero, oppure «non lo so»."},{"k":"testo","t":"Debiti finanziari totali (mutui, finanziamenti, fidi utilizzati)","h":"In euro. Scrivi il numero, oppure «non lo so»."},{"k":"testo","t":"Liquidità disponibile oggi","h":"In euro. Scrivi il numero, oppure «non lo so»."},{"k":"testo","t":"Crediti da incassare dai clienti oggi","h":"In euro. Scrivi il numero, oppure «non lo so»."},{"k":"testo","t":"Di questi, quanti sono già scaduti?","h":"In euro. Scrivi il numero, oppure «non lo so»."},{"k":"testo","t":"In media dopo quanti giorni incassate una vendita?","h":"Scrivi il numero, oppure «non lo so»."},{"k":"testo","t":"In media dopo quanti giorni pagate i fornitori?","h":"Scrivi il numero, oppure «non lo so»."},{"k":"testo","t":"Valore del magazzino (se lo avete)","h":"In euro. Scrivi il numero, oppure «non lo so»."}]},{"t":"I margini","d":"È qui che di solito si nasconde il problema: si vende tanto, ma su ogni vendita resta poco o niente.","q":[{"k":"testo","t":"Margine lordo medio su quello che vendete (%)","h":"Prezzo di vendita meno i costi diretti (materiali, merce, lavorazioni esterne, manodopera diretta), diviso il prezzo. Scrivi il numero, oppure «non lo so»."},{"k":"scelta","t":"Sai quanto guadagni o perdi su ogni prodotto o servizio?","c":["Sì, per tutti","Solo per alcuni","No"]},{"k":"para","t":"Quali sono i 3–5 prodotti o servizi principali e quanto pesano sul fatturato, più o meno?"},{"k":"para","t":"Ci sono prodotti o servizi su cui pensi di perdere soldi? Quali?"},{"k":"scelta","t":"Sai quanto guadagni su ogni cliente importante?","c":["Sì","Solo per alcuni","No"]},{"k":"para","t":"Ci sono clienti su cui pensi di perdere soldi? Perché?"},{"k":"scelta","t":"Negli ultimi 2 anni il costo di materiali e merce rispetto al fatturato è…","c":["Aumentato molto","Aumentato poco","Rimasto uguale","Diminuito","Non lo so"]}]},{"t":"Prezzi e sconti","d":"Come si decide quanto far pagare.","q":[{"k":"scelta","t":"Quando avete aumentato i prezzi l'ultima volta?","c":["Negli ultimi 12 mesi","1–2 anni fa","Più di 2 anni fa","Mai"]},{"k":"scelta","t":"Come decidete i prezzi?","c":["Costi più un ricarico","Guardiamo la concorrenza","In base al valore per il cliente","A sensazione"]},{"k":"scelta","t":"Prima di fare un preventivo calcolate i costi?","c":["Sempre, con un calcolo preciso","A occhio","No"]},{"k":"scala","t":"Quanto spesso fate sconti per chiudere una vendita?","a":"Mai","b":"Quasi sempre"},{"k":"testo","t":"Sconto medio concesso (%)","h":"Scrivi il numero, oppure «non lo so»."},{"k":"scelta","t":"Chi può concedere sconti?","c":["Solo io","Anche i venditori, entro un limite","Chiunque, senza limiti"]},{"k":"scala","t":"Quanto spesso un lavoro o una commessa finisce per costare più del previsto?","a":"Mai","b":"Quasi sempre"},{"k":"scelta","t":"Quanto pesa il cliente più grande sul fatturato?","c":["Meno del 10%","10–20%","20–40%","Più del 40%"]},{"k":"scelta","t":"Avete contratti a prezzo bloccato con clienti importanti?","c":["Sì","No","Non lo so"]}]},{"t":"I costi","d":"Dove vanno i soldi.","q":[{"k":"para","t":"Quali sono le 5 voci di costo più grandi?"},{"k":"testo","t":"Costi fissi al mese (affitto, stipendi, utenze, leasing, consulenti…)","h":"In euro. Scrivi il numero, oppure «non lo so»."},{"k":"testo","t":"Costo totale del personale in un anno","h":"In euro. Scrivi il numero, oppure «non lo so»."},{"k":"para","t":"Quali costi sono aumentati di più negli ultimi 2 anni?"},{"k":"scelta","t":"Quando avete rinegoziato l'ultima volta con i fornitori principali?","c":["Nell'ultimo anno","1–3 anni fa","Mai"]},{"k":"para","t":"Ci sono costi che pagate per abitudine e che non portano risultati?"},{"k":"scala","t":"Quanto pesano sprechi, scarti e lavori da rifare?","a":"Per niente","b":"Moltissimo"},{"k":"para","t":"Ci sono sedi, mezzi o macchinari usati poco?"}]},{"t":"Personale e produttività","d":"Le persone sono spesso il costo più grande.","q":[{"k":"scelta","t":"Negli ultimi 2 anni il numero di persone è cresciuto più del fatturato?","c":["Sì","No","Non lo so"]},{"k":"scala","t":"Quanto spesso si fanno straordinari?","a":"Mai","b":"Sempre"},{"k":"scelta","t":"Misurate la produttività (ore lavorate e ore fatturate, pezzi prodotti, pratiche chiuse…)?","c":["Sì, con regolarità","Ogni tanto","No"]},{"k":"para","t":"Ci sono persone o reparti poco produttivi? Perché secondo te?"},{"k":"scelta","t":"Ognuno sa esattamente di cosa è responsabile?","c":["Sì, è scritto","Più o meno","No"]},{"k":"scelta","t":"Qualcuno ha premi o compensi legati ai risultati?","c":["Sì","Solo alcuni","No"]}]},{"t":"Vendite e clienti","d":"Come arrivano i clienti e cosa vendete loro.","q":[{"k":"scelta","t":"Chi si occupa delle vendite?","c":["Solo io","Io e un venditore","Una squadra commerciale","Nessuno in modo dedicato"]},{"k":"scelta","t":"Gli obiettivi di chi vende sono sul fatturato o sul margine?","c":["Sul fatturato","Sul margine","Su tutti e due","Non ci sono obiettivi"]},{"k":"multi","t":"Da dove arrivano i nuovi clienti?","c":["Passaparola","Clienti che tornano","Social","Pubblicità online","Sito e Google","Agenti o rivenditori","Fiere ed eventi","Contatto diretto (telefono, visite)","Gare e bandi"]},{"k":"testo","t":"Quanto spendete in marketing al mese?","h":"In euro. Scrivi il numero, oppure «non lo so»."},{"k":"scala","t":"Quanto spesso i clienti pagano in ritardo?","a":"Mai","b":"Sempre"},{"k":"para","t":"Ci sono clienti che non conviene più servire? Perché li tenete?"}]},{"t":"Controllo dei numeri","d":"Come vengono tenuti sotto controllo i conti.","q":[{"k":"scelta","t":"Ogni quanto guardi i numeri dell'azienda?","c":["Ogni settimana","Ogni mese","Ogni tre mesi","Solo a fine anno con il commercialista","Quasi mai"]},{"k":"scelta","t":"Chi tiene i conti?","c":["Il commercialista","Un'amministrazione interna","Io personalmente","Nessuno in modo preciso"]},{"k":"scelta","t":"Sai quanto dovete fatturare ogni mese per andare in pareggio?","c":["Sì, con precisione","Più o meno","No"]},{"k":"scelta","t":"Fate un budget annuale?","c":["Sì, e lo controlliamo durante l'anno","Sì, ma non lo controlliamo","No"]},{"k":"scelta","t":"Usate un gestionale?","c":["Sì e lo usiamo bene","Sì ma poco","No, usiamo fogli Excel","No, niente"]},{"k":"multi","t":"Quali numeri controllate regolarmente?","c":["Fatturato","Margini per prodotto","Margini per cliente","Incassi e liquidità","Costi","Produttività del personale","Nessuno"]}]},{"t":"Tu e il tuo tempo","d":"Spesso il limite dell'azienda è il tempo di chi la guida.","q":[{"k":"testo","t":"Quante ore lavori a settimana?","h":"Scrivi il numero, oppure «non lo so»."},{"k":"testo","t":"Che parte del tuo tempo va nel lavoro operativo (%)?","h":"Produrre, consegnare, rispondere, risolvere urgenze. Scrivi il numero, oppure «non lo so»."},{"k":"scelta","t":"Se sparissi per un mese, l'azienda…","c":["Andrebbe avanti senza problemi","Rallenterebbe","Si bloccherebbe in parte","Si fermerebbe"]},{"k":"scala","t":"Come stai oggi, come energia e motivazione?","a":"A terra","b":"Al massimo"}]},{"t":"Per finire","d":"Il tuo punto di vista.","q":[{"k":"para","t":"Secondo te, perché l'azienda perde soldi pur fatturando molto?","r":1},{"k":"para","t":"Qual è il miglior risultato che avete avuto? Quando, e cosa c'era di diverso?"},{"k":"testo","t":"Che risultato vuoi ottenere tra 12 mesi?","h":"Per esempio: tornare in utile di 50.000 €."},{"k":"para","t":"Cosa sei disposto a cambiare da subito?"},{"k":"para","t":"C'è qualcosa che non vuoi assolutamente cambiare?"},{"k":"multi","t":"Quali documenti puoi condividere con il coach?","c":["Bilanci degli ultimi 2 anni","Situazione contabile dell'anno in corso","Conto economico per prodotto o per cliente","Listino prezzi","Elenco dei clienti principali con il fatturato","Organigramma","Estratti conto degli ultimi 6 mesi"],"h":"Mandali al tuo coach per email o WhatsApp dopo aver inviato il questionario."},{"k":"para","t":"Vuoi aggiungere qualcosa?"}]}]};
+const SEZ=DATI.sezioni.map((s,i)=>({...s,q:s.q.map((q,j)=>({...q,id:i+"."+j}))}));
+const QS=SEZ.flatMap(s=>s.q);
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const filled=v=>v!==undefined&&v!==null&&v!==""&&!(Array.isArray(v)&&!v.length);
+const quando=t=>t?new Date(t).toLocaleString("it-IT",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"—";
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const eur=n=>new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(n);
+const pc=n=>new Intl.NumberFormat("it-IT",{maximumFractionDigits:1}).format(n)+"%";
+const BOZZA="checkup-perdita-bozza";
+let user=null,db=null,sample=null,coach=false,uid=null;
+
+// ---------- Lettura dei numeri scritti a mano ----------
+function numero(s){
+  if(typeof s!=="string")return null;let t=s.toLowerCase().replace(/€|euro|eur/g,"").trim();
+  if(!t||/non lo so|^\?$|n\.?d/.test(t))return null;
+  let mul=1;if(/(mln|milion|mio\b|\bm\b)/.test(t))mul=1e6;else if(/(\bk\b|mila|\d\s*k)/.test(t))mul=1e3;
+  const m=t.match(/[-−]?\s*\d[\d.,']*/);if(!m)return null;let x=m[0].replace(/[\s']/g,"").replace("−","-");
+  if(/,\d{1,2}$/.test(x))x=x.replace(/\./g,"").replace(",",".");else if(/\.\d{1,2}$/.test(x)&&!/\.\d{3}/.test(x))x=x.replace(/,/g,"");else x=x.replace(/[.,]/g,"");
+  const n=Number(x)*mul;return isFinite(n)?n:null;
+}
+const Q=pre=>QS.find(q=>q.t.startsWith(pre));
+const V=(r,pre)=>{const q=Q(pre);return q?r[q.id]:undefined;};
+const N=(r,pre)=>numero(V(r,pre));
+function indicatori(r){
+  const out=[],f1=N(r,"Fatturato dell'ultimo anno"),f0=N(r,"Fatturato dell'anno precedente"),f2=N(r,"Fatturato di due anni"),
+  u1=N(r,"Risultato prima delle tasse dell'ultimo"),u0=N(r,"Risultato prima delle tasse dell'anno"),ml=N(r,"Margine lordo"),
+  cf=N(r,"Costi fissi al mese"),pers=N(r,"Costo totale del personale"),deb=N(r,"Debiti finanziari"),liq=N(r,"Liquidità"),
+  cred=N(r,"Crediti da incassare"),scad=N(r,"Di questi"),gi=N(r,"In media dopo quanti giorni incassate"),gp=N(r,"In media dopo quanti giorni pagate"),
+  tit=N(r,"Quanto prende il titolare"),int=N(r,"Quanto pagate di interessi"),dip=N(r,"Quanti dipendenti"),sc=N(r,"Sconto medio");
+  if(f1&&u1!=null)out.push(["Risultato sul fatturato",pc(u1/f1*100),"ultimo anno"]);
+  if(f1&&f0)out.push(["Crescita del fatturato",pc((f1/f0-1)*100),"rispetto all'anno prima"]);
+  if(f1&&f0&&u1!=null&&u0!=null)out.push(["Variazione del risultato",eur(u1-u0),"ultimo anno rispetto al precedente"]);
+  if(ml&&cf){const be=cf*12/(ml/100);out.push(["Fatturato di pareggio stimato",eur(be),"costi fissi annui ÷ margine lordo"]);if(f1)out.push(["Distanza dal pareggio",eur(f1-be),f1>=be?"sopra il pareggio: il problema è altrove":"sotto il pareggio"]);}
+  if(f1&&pers)out.push(["Personale sul fatturato",pc(pers/f1*100),"costo del personale ÷ fatturato"]);
+  if(f1&&cf)out.push(["Costi fissi sul fatturato",pc(cf*12/f1*100),"costi fissi annui ÷ fatturato"]);
+  if(f1&&dip)out.push(["Fatturato per dipendente",eur(f1/dip),"fatturato ÷ dipendenti"]);
+  if(f1&&tit)out.push(["Compenso del titolare",pc(tit/f1*100),"sul fatturato"]);
+  if(int!=null&&f1)out.push(["Oneri finanziari",pc(int/f1*100),"sul fatturato"]);
+  if(deb!=null&&liq!=null)out.push(["Debito netto",eur(deb-liq),"debiti finanziari − liquidità"]);
+  if(cred&&scad!=null)out.push(["Crediti scaduti",pc(scad/cred*100),"sul totale dei crediti"]);
+  if(gi!=null&&gp!=null)out.push(["Giorni incasso − pagamento",(gi-gp)+" giorni",gi>gp?"finanzi i clienti":"i fornitori finanziano te"]);
+  if(sc&&ml)out.push(["Sconto sul margine",pc(sc/ml*100),"quota del margine lordo regalata con lo sconto medio"]);
+  return out;
+}
+function testo(q,v){if(!filled(v))return "—";if(Array.isArray(v))return v.join(", ");if(q.k==="scala")return v+"/5 ("+q.a+" → "+q.b+")";return String(v);}
+
+// ---------- Codice di riserva (per chi non può inviare online) ----------
+async function codifica(o){
+  const s=JSON.stringify(o);
+  if(window.CompressionStream){const b=await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer();let t="";new Uint8Array(b).forEach(c=>t+=String.fromCharCode(c));return "PERDITA1:"+btoa(t);}
+  return "PERDITA0:"+btoa(unescape(encodeURIComponent(s)));
+}
+async function decodifica(c){
+  const m=c.replace(/\s/g,"").match(/PERDITA([01]):([A-Za-z0-9+/=]+)/);if(!m)throw 0;
+  if(m[1]==="0")return JSON.parse(decodeURIComponent(escape(atob(m[2]))));
+  const bin=Uint8Array.from(atob(m[2]),c=>c.charCodeAt(0));
+  return JSON.parse(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text());
+}
+
+// ---------- Vista cliente ----------
+function campo(q,v){
+  const id="f"+q.id.replace(".","_"),lab=`<label class="ql" for="${id}">${esc(q.t)}${q.r?' <span class="req">*</span>':""}</label>${q.h?`<p class="hint">${esc(q.h)}</p>`:""}`;
+  if(q.k==="testo")return lab+`<input type="text" id="${id}" data-q="${q.id}" value="${esc(v||"")}" autocomplete="off">`;
+  if(q.k==="para")return lab+`<textarea id="${id}" data-q="${q.id}">${esc(v||"")}</textarea>`;
+  const lbl=`<p class="ql" id="${id}">${esc(q.t)}${q.r?' <span class="req">*</span>':""}</p>${q.h?`<p class="hint">${esc(q.h)}</p>`:""}`;
+  if(q.k==="scala")return lbl+`<div class="opts" role="group" aria-labelledby="${id}">${[1,2,3,4,5].map(n=>`<button type="button" data-o="${q.id}" data-v="${n}" aria-pressed="${v==n}">${n}</button>`).join("")}</div><div class="scalel"><span>1 = ${esc(q.a)}</span><span>5 = ${esc(q.b)}</span></div>`;
+  const multi=q.k==="multi";
+  return lbl+(multi?'<p class="hint">Puoi sceglierne più di una.</p>':"")+`<div class="opts" role="group" aria-labelledby="${id}">${q.c.map(o=>`<button type="button" data-o="${q.id}" data-v="${esc(o)}" data-m="${multi?1:""}" aria-pressed="${multi?(Array.isArray(v)&&v.includes(o)):v===o}">${esc(o)}</button>`).join("")}</div>`;
+}
+function vistaCliente(){
+  let st;try{st=JSON.parse(localStorage.getItem(BOZZA))||{};}catch(e){st={};}
+  let r=st.r||{},passo=st.passo??-1;
+  const salva=()=>{try{localStorage.setItem(BOZZA,JSON.stringify({r,passo}));}catch(e){}};
+  const app=$("#app");
+  function disegna(){
+    if(passo<0){
+      app.innerHTML=`<h1>${esc(DATI.titolo)}</h1><p>${esc(DATI.descrizione)}</p><p class="muted small">Le risposte restano salvate su questo dispositivo mentre compili: puoi chiudere la pagina e riprendere dopo.</p><p><button class="red" id="via">${Object.keys(r).length?"Riprendi":"Inizia"}</button></p>`;
+      $("#via").onclick=()=>{passo=0;salva();disegna();scrollTo(0,0);};return;
+    }
+    if(passo>=SEZ.length)return fine();
+    const s=SEZ[passo];
+    app.innerHTML=`<div class="bar" aria-hidden="true"><i style="width:${Math.round(passo/SEZ.length*100)}%"></i></div><p class="small muted">Sezione ${passo+1} di ${SEZ.length}</p>
+    <div class="sechead"><span class="secn">${String(passo+1).padStart(2,"0")}</span><h2>${esc(s.t)}</h2><p class="intro">${esc(s.d)}</p></div>
+    <div id="form">${s.q.map(q=>`<div class="q">${campo(q,r[q.id])}</div>`).join("")}</div>
+    <p class="err" id="err" role="alert"></p>
+    <div class="row" style="margin-top:18px"><button class="ghost" id="ind">Indietro</button><button class="pri" id="av">${passo===SEZ.length-1?"Ho finito":"Avanti"}</button></div>`;
+    const f=$("#form");
+    f.addEventListener("input",e=>{const q=e.target.dataset.q;if(q){r[q]=e.target.value;salva();}});
+    f.addEventListener("click",e=>{const b=e.target.closest("button[data-o]");if(!b)return;const q=b.dataset.o,v=QS.find(x=>x.id===q).k==="scala"?Number(b.dataset.v):b.dataset.v;
+      if(b.dataset.m){const a=Array.isArray(r[q])?[...r[q]]:[];const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);r[q]=a;b.setAttribute("aria-pressed",i<0);}
+      else{r[q]=r[q]===v?"":v;b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(r[q])===x.dataset.v));}
+      salva();});
+    $("#ind").onclick=()=>{passo--;salva();disegna();scrollTo(0,0);};
+    $("#av").onclick=()=>{const manca=s.q.filter(q=>q.r&&!filled(r[q.id]));if(manca.length){$("#err").textContent="Manca una risposta obbligatoria: "+manca.map(q=>q.t).join(", ");return;}passo++;salva();disegna();scrollTo(0,0);};
+  }
+  async function fine(){
+    app.innerHTML=`<h1>Ultimo passo: invia le risposte</h1><p>Hai risposto a ${QS.filter(q=>filled(r[q.id])).length} domande su ${QS.length}. Puoi tornare indietro a completare o correggere.</p>
+    <div class="row"><button class="ghost" id="ind">Torna alle domande</button><button class="red" id="invia">Invia al coach</button></div><div id="esito"></div>`;
+    $("#ind").onclick=()=>{passo=SEZ.length-1;salva();disegna();scrollTo(0,0);};
+    $("#invia").onclick=invia;
+  }
+  async function invia(){
+    const b=$("#invia");b.disabled=true;const es=$("#esito");es.innerHTML='<p class="status">Invio in corso…</p>';
+    const pacco={r,t:Date.now(),azienda:V(r,"Nome dell'azienda")||"",nome:V(r,"Il tuo nome")||""};
+    let ok=false;
+    try{
+      const d=await Promise.race([claude.use("db"),new Promise(res=>setTimeout(()=>res(null),12000))]);
+      const u=await Promise.race([claude.use("user"),new Promise(res=>setTimeout(()=>res(null),5000))]);
+      const id=u?await u.id():null;
+      if(d&&id){await Promise.race([d.collection("risposte").doc(id).set({...pacco,fonte:"online"}),new Promise((_,j)=>setTimeout(()=>j(0),12000))]);ok=true;}
+    }catch(e){}
+    if(ok){try{localStorage.removeItem(BOZZA);}catch(e){}
+      app.innerHTML=`<h1>Grazie, risposte inviate</h1><p>Il tuo coach le leggerà prima del vostro incontro.</p><div class="box"><h3>Documenti da mandare</h3><p>${filled(V(r,"Quali documenti"))?esc(V(r,"Quali documenti").join(", ")):"Bilanci degli ultimi 2 anni e situazione contabile dell'anno in corso"}: mandali al tuo coach per email o WhatsApp.</p></div>`;return;}
+    const code=await codifica(pacco);
+    es.innerHTML=`<div class="box"><h3>Manda questo codice al tuo coach</h3><p>Contiene tutte le tue risposte. Premi <b>Invia su WhatsApp</b> e scegli il tuo coach, oppure copialo e incollalo in una email.</p>
+    <textarea class="code" id="code" readonly>${esc(code)}</textarea>
+    <div class="row" style="margin-top:10px"><a class="btn red" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Ecco le risposte del check-up di "+(pacco.azienda||"")+":\n"+code)}">Invia su WhatsApp</a><a class="btn" href="mailto:?subject=${encodeURIComponent("Check-up aziendale "+pacco.azienda)}&body=${encodeURIComponent(code)}">Invia per email</a><button id="cp">Copia il codice</button><span class="status" id="cps"></span></div></div>`;
+    $("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(code);$("#cps").textContent="Copiato";}catch(e){$("#code").select();$("#cps").textContent="Seleziona e copia";}};
+    b.disabled=false;
+  }
+  disegna();
+}
+
+// ---------- Vista coach ----------
+let unsub=null;
+function nav(){
+  $("#nav").innerHTML=coach?`<a class="btn ghost" href="#">Risposte</a><a class="btn ghost" href="#cliente">Vedi il questionario</a>`:"";
+}
+function route(){
+  if(unsub){unsub();unsub=null;}
+  const h=location.hash.slice(1);
+  if(!coach||h==="cliente")return vistaCliente();
+  if(h.startsWith("r-"))return scheda(h.slice(2));
+  lista();
+}
+function lista(){
+  const app=$("#app");
+  app.innerHTML=`<h1>Risposte al check-up</h1><p class="muted">Questa pagina la vedi solo tu. Al cliente manda il link della pagina: vedrà il questionario.</p>
+  <div class="row"><button id="imp">Incolla un codice ricevuto</button></div><div id="impbox"></div><div class="list" id="l"><p class="status" style="padding:16px 0">Caricamento…</p></div>`;
+  $("#imp").onclick=()=>{
+    $("#impbox").innerHTML=`<div class="box"><label class="ql" for="impc">Codice ricevuto dal cliente (inizia con PERDITA)</label><textarea id="impc" class="code"></textarea><div class="row" style="margin-top:10px"><button class="pri" id="impok">Aggiungi</button><span class="status" id="imps"></span></div></div>`;
+    $("#impok").onclick=async()=>{try{const o=await decodifica($("#impc").value);const id="imp-"+newId();await db.collection("risposte").doc(id).set({r:o.r||{},t:o.t||Date.now(),azienda:o.azienda||"",nome:o.nome||"",fonte:"codice"});location.hash="r-"+id;}catch(e){$("#imps").textContent="Codice non valido o incompleto.";}};
+  };
+  let timer=setTimeout(()=>{$("#l").innerHTML='<p class="alert">Le risposte non si caricano. Ricarica la pagina.</p>';},10000);
+  unsub=db.collection("risposte").onSnapshot(snap=>{clearTimeout(timer);
+    const d=snap.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(b.t||0)-(a.t||0));
+    $("#l").innerHTML=d.length?d.map(x=>`<button class="item" data-id="${esc(x.id)}"><span>${esc(x.azienda||"Azienda senza nome")}<br><span class="m">${esc(x.nome||"")} · ${esc(quando(x.t))}</span></span><span class="m">${x.fonte==="codice"?"da codice":"online"}</span></button>`).join(""):'<p class="muted" style="padding:16px 0">Nessuna risposta per ora. Manda il link al cliente.</p>';
+    $("#l").querySelectorAll(".item").forEach(b=>b.onclick=()=>location.hash="r-"+b.dataset.id);
+  },e=>{clearTimeout(timer);$("#l").innerHTML='<p class="alert">Non riesco a leggere le risposte.</p>';});
+}
+async function scheda(id){
+  const app=$("#app");app.innerHTML='<p class="status">Caricamento…</p>';
+  let doc,an;
+  try{const[a,b]=await Promise.race([Promise.all([db.collection("risposte").doc(id).get(),db.collection("analisi").doc(id).get()]),new Promise((_,j)=>setTimeout(()=>j(0),10000))]);
+    if(!a.exists){app.innerHTML='<p class="alert">Risposta non trovata.</p><a class="btn" href="#">Torna all\'elenco</a>';return;}doc=a.data();an=b.exists?b.data():null;}
+  catch(e){app.innerHTML='<p class="alert">Non riesco a caricare. Ricarica la pagina.</p>';return;}
+  const r=doc.r||{};
+  function disegna(stato){
+    const ind=indicatori(r);
+    app.innerHTML=`<p class="noprint"><a href="#" class="small muted">← Tutte le risposte</a></p>
+    <h1>${esc(doc.azienda||"Azienda")}</h1><p class="muted">${esc(doc.nome||"")} · compilato il ${esc(quando(doc.t))}</p>
+    <div class="row noprint"><button id="cp">Copia tutto</button><button id="pr">Stampa o salva PDF</button><button class="ghost" id="del">Elimina</button><span class="status" id="st"></span></div>
+    <section class="analisi"><h2><span>Analisi</span><span class="row noprint">${sample?`<button class="ghost" id="gen" ${stato==="lavoro"?"disabled":""}>${an?.ai?"Rigenera":"Genera l'analisi"}</button>`:""}</span></h2>
+      ${stato==="lavoro"?'<p class="status">Sto analizzando le risposte, ci vuole circa un minuto…</p>':stato?`<p class="alert">${esc(stato)}</p>`:""}
+      ${an?.ai?`<p class="small muted">Scritta il ${esc(quando(an.generato))}</p>`+htmlAI(an.ai):stato==="lavoro"?"":'<p class="muted">Analisi non ancora pronta.</p>'}
+      ${ind.length?`<h3 style="margin-top:22px">Indicatori calcolati dalle risposte</h3><div class="kpis">${ind.map(([l,v,n])=>`<div class="kpi"><span>${esc(l)}</span><b>${esc(v)}</b><span>${esc(n)}</span></div>`).join("")}</div>`:""}
+    </section>
+    <h2 style="margin-top:34px">Domande e risposte</h2>
+    ${SEZ.map((s,i)=>`<div class="sechead"><span class="secn">${String(i+1).padStart(2,"0")}</span><h3>${esc(s.t)}</h3></div><table class="ans"><tbody>${s.q.map(q=>{const t=testo(q,r[q.id]);return `<tr><td>${esc(q.t)}</td><td class="${/non lo so/i.test(t)?"nonso":""}">${esc(t)}</td></tr>`;}).join("")}</tbody></table>`).join("")}`;
+    const g=$("#gen");if(g)g.onclick=genera;
+    $("#pr").onclick=()=>print();
+    $("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(testoTutto(doc,an));$("#st").textContent="Copiato";}catch(e){$("#st").textContent="Copia non riuscita";}};
+    $("#del").onclick=async()=>{if(!confirm("Eliminare queste risposte e la loro analisi?"))return;try{await db.collection("analisi").doc(id).delete().catch(()=>{});await db.collection("risposte").doc(id).delete();location.hash="";}catch(e){$("#st").textContent="Eliminazione non riuscita";}};
+  }
+  async function genera(){
+    disegna("lavoro");
+    try{const out=await sample.json(promptAI(r),{modelTier:"complex",cache:false});const ai=normalizza(out);if(!ai)throw{code:"formato"};
+      an={ai,generato:Date.now()};await db.collection("analisi").doc(id).set(JSON.parse(JSON.stringify(an)));disegna();}
+    catch(e){disegna(e?.code==="not_granted"?"Analisi non autorizzata: premi di nuovo e consenti.":e?.code==="rate_limited"?"Troppe richieste: riprova tra qualche minuto.":"Analisi non riuscita. Premi «Genera l'analisi» per riprovare.");}
+  }
+  disegna();
+  if(!an?.ai&&sample)genera();
+}
+function promptAI(r){
+  const righe=SEZ.map((s,i)=>`## ${i+1}. ${s.t}\n`+s.q.map(q=>`- ${q.t}: ${testo(q,r[q.id])}`).join("\n")).join("\n\n");
+  const ind=indicatori(r).map(([l,v,n])=>`- ${l}: ${v} (${n})`).join("\n")||"- nessuno (numeri mancanti)";
+  return `Sei un consulente aziendale esperto di piccole e medie imprese italiane, specializzato in risanamento. Questa azienda ha un fatturato alto ma chiude in perdita. Analizza il check-up compilato dal titolare e trova perché perde soldi e cosa fare.
+
+Regole:
+- Italiano semplice e diretto, frasi brevi.
+- Basati solo sui dati. Non inventare numeri: se manca un dato, dillo. Distingui evidenze e ipotesi.
+- Le risposte numeriche sono scritte a mano dal cliente: interpretale con buon senso (es. "1,2 mln").
+- "Non lo so" su un numero chiave (margini, pareggio, costi) è esso stesso un problema di controllo.
+- Cerca in particolare: margini bassi o sconosciuti, prezzi fermi e sconti, prodotti e clienti in perdita, costi fissi e personale cresciuti più del fatturato, commesse che sforano, oneri finanziari, crediti e incassi lenti, prelievi del titolare, mancanza di controllo di gestione, obiettivi commerciali sul fatturato invece che sul margine.
+- Massimo 5 problemi, ordinati per impatto sull'utile. Piano con azioni concrete e misurabili per 90 giorni.
+
+RISPOSTE
+${righe}
+
+INDICATORI CALCOLATI DAL CODICE
+${ind}
+
+Rispondi SOLO con un oggetto JSON:
+{"sintesi":"3-5 frasi: perché perde soldi pur fatturando molto",
+"obiettivo":{"dichiarato":"","situazione":"","distanza":""},
+"problemi":[{"titolo":"","area":"","causa":"","evidenze":[""],"impatto":"quantificato se possibile","priorita":"alta|media|bassa"}],
+"puntiForza":[""],"datiMancanti":[""],"domande":["domande da fare al titolare nella sessione"],
+"piano":[{"azione":"","responsabile":"","indicatore":"","entro":""}],
+"kpi":[{"nome":"","attuale":"","obiettivo":""}]}`;
+}
+function normalizza(o){
+  if(typeof o==="string"){try{o=JSON.parse(o.slice(o.indexOf("{"),o.lastIndexOf("}")+1));}catch(e){return null;}}
+  if(!o||typeof o!=="object"||!o.sintesi)return null;
+  const arr=v=>Array.isArray(v)?v:[],str=v=>typeof v==="string"?v.slice(0,3000):v==null?"":String(v).slice(0,3000);
+  return{sintesi:str(o.sintesi),obiettivo:{dichiarato:str(o.obiettivo?.dichiarato),situazione:str(o.obiettivo?.situazione),distanza:str(o.obiettivo?.distanza)},
+    problemi:arr(o.problemi).slice(0,8).map(p=>({titolo:str(p?.titolo),area:str(p?.area),causa:str(p?.causa),evidenze:arr(p?.evidenze).map(str),impatto:str(p?.impatto),priorita:["alta","media","bassa"].includes(p?.priorita)?p.priorita:"media"})),
+    puntiForza:arr(o.puntiForza).map(str),datiMancanti:arr(o.datiMancanti).map(str),domande:arr(o.domande).map(str),
+    piano:arr(o.piano).map(p=>({azione:str(p?.azione),responsabile:str(p?.responsabile),indicatore:str(p?.indicatore),entro:str(p?.entro)})),
+    kpi:arr(o.kpi).map(k=>({nome:str(k?.nome),attuale:str(k?.attuale),obiettivo:str(k?.obiettivo)}))};
+}
+const elenco=a=>a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:'<p class="muted">—</p>';
+function htmlAI(a){
+  return `<p style="font-size:18px">${esc(a.sintesi)}</p>
+  ${a.obiettivo.dichiarato||a.obiettivo.situazione?`<table class="stack"><thead><tr><th>Obiettivo</th><th>Situazione</th><th>Distanza</th></tr></thead><tbody><tr><td>${esc(a.obiettivo.dichiarato)}</td><td>${esc(a.obiettivo.situazione)}</td><td>${esc(a.obiettivo.distanza)}</td></tr></tbody></table>`:""}
+  <h3 style="margin-top:22px">Perché perde soldi</h3>
+  ${a.problemi.map((p,i)=>`<div class="prob ${p.priorita}"><p class="small muted" style="margin:0">${i+1} · Priorità ${esc(p.priorita)}${p.area?" · "+esc(p.area):""}</p><h3>${esc(p.titolo)}</h3><p><strong>Causa:</strong> ${esc(p.causa)}</p><p><strong>Impatto:</strong> ${esc(p.impatto)}</p>${p.evidenze.length?`<p class="small"><strong>Evidenze:</strong> ${p.evidenze.map(esc).join(" · ")}</p>`:""}</div>`).join("")}
+  <h3 style="margin-top:22px">Piano dei primi 90 giorni</h3>
+  ${a.piano.length?`<table class="stack"><thead><tr><th>Azione</th><th>Chi</th><th>Come si misura</th><th>Entro</th></tr></thead><tbody>${a.piano.map(p=>`<tr><td>${esc(p.azione)}</td><td>${esc(p.responsabile)}</td><td>${esc(p.indicatore)}</td><td>${esc(p.entro)}</td></tr>`).join("")}</tbody></table>`:'<p class="muted">—</p>'}
+  <h3 style="margin-top:22px">Numeri da monitorare</h3>
+  ${a.kpi.length?`<table class="stack"><thead><tr><th>Indicatore</th><th>Oggi</th><th>Obiettivo</th></tr></thead><tbody>${a.kpi.map(k=>`<tr><td>${esc(k.nome)}</td><td>${esc(k.attuale)}</td><td>${esc(k.obiettivo)}</td></tr>`).join("")}</tbody></table>`:'<p class="muted">—</p>'}
+  <h3 style="margin-top:22px">Punti di forza</h3>${elenco(a.puntiForza)}
+  <h3 style="margin-top:22px">Domande per la sessione</h3>${elenco(a.domande)}
+  <h3 style="margin-top:22px">Dati da chiedere</h3>${elenco(a.datiMancanti)}`;
+}
+function testoTutto(doc,an){
+  const r=doc.r||{},L=[`CHECK-UP — ${doc.azienda||"Azienda"}`,`${doc.nome||""} · ${quando(doc.t)}`,""],a=an?.ai;
+  if(a){L.push("ANALISI","",a.sintesi,"","PERCHÉ PERDE SOLDI");a.problemi.forEach((p,i)=>L.push(`${i+1}. ${p.titolo} (priorità ${p.priorita})`,`   Causa: ${p.causa}`,`   Impatto: ${p.impatto}`,`   Evidenze: ${p.evidenze.join("; ")}`));
+    L.push("","PIANO 90 GIORNI",...a.piano.map(p=>`- ${p.azione} | ${p.responsabile} | ${p.indicatore} | entro ${p.entro}`),"","NUMERI DA MONITORARE",...a.kpi.map(k=>`- ${k.nome}: oggi ${k.attuale}, obiettivo ${k.obiettivo}`),"","PUNTI DI FORZA",...a.puntiForza.map(x=>"- "+x),"","DOMANDE PER LA SESSIONE",...a.domande.map(x=>"- "+x),"","DATI DA CHIEDERE",...a.datiMancanti.map(x=>"- "+x),"");}
+  const ind=indicatori(r);if(ind.length)L.push("INDICATORI",...ind.map(([l,v,n])=>`- ${l}: ${v} (${n})`),"");
+  L.push("DOMANDE E RISPOSTE");SEZ.forEach((s,i)=>{L.push("",`${i+1}. ${s.t.toUpperCase()}`);s.q.forEach(q=>L.push(`- ${q.t}: ${testo(q,r[q.id])}`));});
+  return L.join("\n");
+}
+
+// ---------- Avvio ----------
+vistaCliente();
+(async()=>{
+  try{user=await claude.use("user");}catch(e){}
+  try{coach=user?!!(await user.canEdit()):false;}catch(e){coach=false;}
+  if(!coach)return;
+  try{db=await claude.use("db");}catch(e){}
+  if(!db){coach=false;return;}
+  try{sample=await claude.use("sample");}catch(e){}
+  try{uid=await user.id();}catch(e){}
+  nav();addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>

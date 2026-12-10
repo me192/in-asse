@@ -8,3 +8,6 @@ App pubblicata come artifact su claude.ai: https://claude.ai/artifact/9YgbxU2Zx7
 
 Dati: database dell'artifact, letto e scritto solo da livello Editor (`{path:"", read:"admin", write:"admin"}`).
 Per modificare domande e manuale: array `S` in `index.html`, poi ripubblicare il file.
+
+## Check-up "fatturo tanto ma sono in perdita" (`checkup/perdita/`)
+Pagina pubblicata come artifact: il cliente compila le 83 domande e le invia (online se ha accesso da contributore, altrimenti con un codice PERDITA1 via WhatsApp/email); il titolare vede le risposte con l'analisi in alto. Le domande stanno in `checkup/moduli/dati.js`; `node checkup/perdita/build.js` rigenera `index.html` da `template.html`.
