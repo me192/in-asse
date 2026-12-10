@@ -1,7 +1,7 @@
 // Uso: node typeform-settori.js -> typeform.json (PUT https://api.typeform.com/forms/oVz9RL4v)
 const D=require('./dati-settori.js');
 const fields=[];let settoreChoices={};
-const add=(s,num,pre)=>{const st=`${pre}_s${num}`;fields.push({ref:st,type:"statement",title:`${num}. ${s.t}`,...(num===1?{attachment:{type:"image",href:"https://images.typeform.com/images/NGNYJuPcadkE"}}:{}),properties:{description:s.d,button_text:"Continua",hide_marks:true}});
+const add=(s,num,pre)=>{const st=`${pre}_s${num}`;fields.push({ref:st,type:"statement",title:`${num}. ${s.t}`,properties:{description:s.d,button_text:"Continua",hide_marks:true}});
  let last=null;s.q.forEach((q,j)=>{const ref=q.id||`${pre}_${num}_${j+1}`;const f={ref,title:q.t,properties:{}};if(q.h)f.properties.description=q.h;
   if(q.k==="testo")f.type="short_text";else if(q.k==="para")f.type="long_text";
   else if(q.k==="scelta"||q.k==="multi"){f.type="multiple_choice";f.properties.choices=q.c.map((c,k)=>({ref:`${ref}_${k+1}`,label:c}));f.properties.allow_multiple_selection=q.k==="multi";f.properties.vertical_alignment=true;if(q.id==="settore")q.c.forEach((c,k)=>settoreChoices[c]=`${ref}_${k+1}`);}
@@ -13,10 +13,9 @@ let m=blocchi[0].n;const fin=D.fine.map(s=>add(s,++m,"f"));
 const jump=(to,c)=>({action:"jump",details:{to:{type:"field",value:to}},condition:c});
 const logic=[{type:"field",ref:ini[ini.length-1].last,actions:[...blocchi.map(b=>jump(b.start,{op:"is",vars:[{type:"field",value:"settore"},{type:"choice",value:settoreChoices[b.nome]}]})),jump(blocchi[blocchi.length-1].start,{op:"always",vars:[]})]},
  ...blocchi.map(b=>({type:"field",ref:b.last,actions:[jump(fin[0].start,{op:"always",vars:[]})]}))];
-const LOGO="https://images.typeform.com/images/NGNYJuPcadkE";
 const form={title:D.titolo+" – Leone Consulting",type:"form",theme:{href:"https://api.typeform.com/themes/Gz6XM8aF"},settings:{language:"it",progress_bar:"proportion",show_progress_bar:true,is_public:true,meta:{allow_indexing:false}},
- welcome_screens:[{ref:"benvenuto",title:D.titolo,attachment:{type:"image",href:LOGO},properties:{description:D.descrizione,show_button:true,button_text:"Inizia"}}],
- thankyou_screens:[{ref:"grazie",attachment:{type:"image",href:LOGO},title:"Grazie! Il tuo coach leggerà le risposte prima del vostro incontro.",properties:{show_button:false,share_icons:false,description:"Ricordati di mandargli per email o WhatsApp i documenti che hai indicato."}}],
+ welcome_screens:[{ref:"benvenuto",title:"*LEONE CONSULTING*\n\n"+D.titolo,properties:{description:D.descrizione,show_button:true,button_text:"Inizia"}}],
+ thankyou_screens:[{ref:"grazie",title:"Grazie! Il tuo coach leggerà le risposte prima del vostro incontro.",properties:{show_button:false,share_icons:false,description:"Ricordati di mandargli per email o WhatsApp i documenti che hai indicato."}}],
  fields,logic};
 require('fs').writeFileSync(__dirname+'/typeform.json',JSON.stringify(form));
 const perSettore=blocchi.map(b=>b.nome.split(" ")[0]+": "+D.settori.find(s=>s.nome===b.nome).sezioni.reduce((a,s)=>a+s.q.length,0)).join(", ");
